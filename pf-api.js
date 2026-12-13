@@ -1,7 +1,7 @@
 /* Pack & Frame: connects the site to its own backend (/api) when it is not running inside Claude. */
 (function(){
 if (window.claude && window.claude.use) return;
-const ADMIN = /admin(\.html)?$/.test(location.pathname);
+const ADMIN = !!window.PF_ADMIN || /admin(\.html)?$/.test(location.pathname);
 let pass = '';
 try { pass = sessionStorage.getItem('pfAdmin') || '' } catch (e) {}
 const hdr = (x) => { const h = Object.assign({}, x || {}); if (pass) h['x-admin'] = pass; return h };

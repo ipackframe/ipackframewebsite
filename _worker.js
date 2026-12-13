@@ -108,6 +108,15 @@ export default {
         if (t === 'image/svg+xml') h['content-security-policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
         return new Response(o.value, { headers: h });
       }
+      // Owner dashboard: only at the secret address set in ADMIN_PATH (falls back to /admin when not set)
+      const ap = /^[A-Za-z0-9_-]{6,64}$/.test(env.ADMIN_PATH || '') ? '/' + env.ADMIN_PATH : null;
+      const p = url.pathname.replace(/\/+$/, '') || '/';
+      if (ap && p === ap) {
+        const r = await env.ASSETS.fetch(new Request(new URL('/admin', url), req));
+        const h = new Headers(r.headers); h.set('cache-control', 'no-store'); h.set('x-robots-tag', 'noindex, nofollow'); h.set('referrer-policy', 'no-referrer');
+        return new Response(r.body, { status: r.status, headers: h });
+      }
+      if (ap && (p === '/admin' || p === '/admin.html')) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
       return env.ASSETS.fetch(req);
     } catch (e) { return bad('server error', 500); }
   }
