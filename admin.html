@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/pf-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack &amp; Frame dashboard</title>
+<meta name="claude:search" content="The owner dashboard for the Pack &amp; Frame website (iPack packaging, iFrame frames and wedding, Wallpapers): a back office with a black-maroon sidebar. The shop owner sees new orders and quote requests, changes their status, edits bag, wedding card, frame and wallpaper prices, hides or shows wedding website designs and sets the shop contact details shown on the site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* VOICE: calm shop back office; the numbers and the lists do the talking
+   IDEA: the shop's own order book, beside the black-maroon shop sign
+   PICTURE: four live figures on top, then the lists you act on
+   COLOUR and TYPE: white work area, ink #111, maroon #7a1230, neon rose only in the sidebar; Poppins titles, Inter body
+   LAYOUT: fixed sidebar of sections, one section at a time on the right */
+:root{color-scheme:light;--bg:#f7f6f5;--card:#fff;--ink:#111114;--mute:#5f5f66;--line:#e7e5e3;--mar:#7a1230;--neon:#ff2e63}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Poppins,Inter,sans-serif;line-height:1.15}h1{font-size:28px}h2{font-size:20px}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font:600 14px Inter,sans-serif;color:#fff;background:linear-gradient(135deg,#111114,#3a0a1a 45%,#7a1230);white-space:nowrap}
+.btn.o{background:#fff;color:var(--ink);border:1px solid #d6d4d1}.btn.s{min-height:34px;padding:0 12px;font-size:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.side a:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+input,select,textarea{font:15px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #d6d4d1;border-radius:9px;padding:8px 10px;min-height:40px;width:100%}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.tbw{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start;padding:12px;border-radius:12px;background:#fff7f9;border:1px dashed #7a123055}
+.tbw>div:first-child{display:grid;gap:6px}.tink{display:flex;align-items:center;gap:8px;font-size:13px}.tink input{width:40px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px}
+.tbc{position:relative;touch-action:none;cursor:crosshair;user-select:none;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px #0002}.tbc img{display:block;width:100%;pointer-events:none}
+.tbx{position:absolute;border:2px dashed #ff2e63;background:#ff2e6314;display:grid;place-items:center;text-align:center;font:600 11px/1.3 Inter,sans-serif;pointer-events:none}
+.row.rvw{grid-template-columns:1fr 1fr 90px auto}.row.wkr{grid-template-columns:minmax(0,1.2fr) 1fr auto;align-items:center}
+@media(max-width:700px){.tbw{grid-template-columns:1fr}.row.rvw,.row.wkr{grid-template-columns:1fr}}
+.tkg label.tg,#v-banners .hd label.tg{display:flex!important;flex-direction:row;align-items:center;gap:8px;font-weight:600}.tkg label.tg input,#v-banners .hd label.tg input{width:18px!important;height:18px!important;min-height:0!important;margin:0;flex:none}
+.tkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.tkg .w2{grid-column:1/-1}.tkb{display:flex;gap:8px;align-items:center}
+@media(max-width:800px){.tkg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:linear-gradient(180deg,#08080a 0%,#2a0912 60%,#6a1030 100%);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .logo{font:800 24px Poppins,Inter,sans-serif;letter-spacing:-.04em;padding:4px 12px 18px;text-shadow:0 0 6px #ff2e63aa,0 0 18px #ff2e6355;text-decoration:none}.side .logo span{color:var(--neon)}
+.side a.t{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;color:#ece6e9;text-decoration:none;font:500 15px Poppins,Inter,sans-serif}
+.side a.t:hover{color:#ff6b93;text-shadow:0 0 10px #ff2e6399}
+.side a.t[aria-current=page]{background:#ffffff14;color:#fff;box-shadow:inset 3px 0 0 var(--neon)}
+.side a.t i{font-style:normal;font-size:12px;min-width:22px;height:22px;border-radius:11px;background:var(--neon);display:grid;place-items:center;padding:0 6px;box-shadow:0 0 10px #ff2e6388}
+.side .back{margin-top:auto;font-size:14px;color:#ffb3c6;padding:10px 12px}
+main{padding:28px clamp(16px,3vw,40px);display:grid;gap:22px;align-content:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.status{font-size:13px;color:var(--mute)}.status b{color:var(--mar)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;z-index:5}.side .logo{padding:6px 10px;font-size:22px}.side a.t{flex:none}.side .back{margin:0;flex:none;align-self:center}}
+</style>
+<div class="app">
+<nav class="side" aria-label="Dashboard">
+<a class="logo" href="#overview">Pack <span>&amp;</span> Frame</a>
+<a class="t" href="#overview" data-v="overview">Overview</a>
+<a class="t" href="#orders" data-v="orders">Orders <i id="nO" hidden></i></a>
+<a class="t" href="#quotes" data-v="quotes">Quote requests <i id="nQ" hidden></i></a>
+<a class="t" href="#track" data-v="track">Order tracking</a>
+<a class="t" href="#products" data-v="products">Products &amp; prices</a>
+<a class="t" href="#designs" data-v="designs">Wedding websites</a>
+<a class="t" href="#frames" data-v="frames">Frames &amp; acrylic</a>
+<a class="t" href="#walls" data-v="walls">Wallpapers</a>
+<a class="t" href="#banners" data-v="banners">Banners &amp; offers</a>
+<a class="t" href="#reviews" data-v="reviews">Reviews &amp; our work</a>
+<a class="t" href="#settings" data-v="settings">Shop details</a>
+<button type="button" class="instb" hidden style="margin-top:auto;min-height:44px;border-radius:12px;border:1px solid #ff2e6388;background:#ffffff12;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 12px">Install as desktop app</button>
+<a class="back" href="index.html" style="margin-top:8px">← View website</a>
+</nav>
+<main>
+<div class="top"><h1 id="title">Overview</h1><span class="status" id="st">Connecting…</span></div>
+<div class="box" id="off" hidden><h2>Dashboard is offline</h2><p style="margin:0">The shop data can't be reached in this view. Check your internet connection, then reload this page.</p></div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:4px}
+.kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi b{font:700 clamp(24px,3vw,32px)/1.1 Poppins,Inter,sans-serif;white-space:nowrap}.kpi small{font-size:13px;color:var(--mute)}
+.kpi.h{background:linear-gradient(135deg,#111114,#3a0a1a 55%,#7a1230);color:#fff;border:0}.kpi.h span,.kpi.h small{color:#f1d6de}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+<section id="v-overview" data-view>
+<div style="display:grid;gap:18px">
+<div class="kpis">
+<div class="kpi h"><span>New orders</span><b id="kO">0</b><small id="kO2">waiting for you</small></div>
+<div class="kpi"><span>New quote requests</span><b id="kQ">0</b><small id="kQ2">not answered yet</small></div>
+<div class="kpi"><span>Order value</span><b id="kV">₹0</b><small>all orders, not cancelled</small></div>
+<div class="kpi"><span>Products on the site</span><b id="kP">0</b><small>bags, cards, designs</small></div>
+</div>
+<div class="two">
+<div class="box"><div class="hd"><h2>Latest orders</h2><a class="btn o s" href="#orders">All orders</a></div><div id="rO"></div></div>
+<div class="box"><div class="hd"><h2>Latest quote requests</h2><a class="btn o s" href="#quotes">All requests</a></div><div id="rQ"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap;font-weight:600}
+.tbl select{min-height:34px;padding:4px 8px;font-size:13px;width:auto}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#ff2e6318;color:var(--mar);white-space:nowrap}
+.empty{padding:22px;text-align:center;color:var(--mute);border:1px dashed #d6d4d1;border-radius:12px}
+.mini{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.mini:last-child{border:0}.mini small{color:var(--mute)}
+.filt{display:flex;gap:6px;flex-wrap:wrap}.filt button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d6d4d1;background:#fff;font:600 13px Inter;cursor:pointer;color:var(--ink)}.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em;text-align:left!important}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute);font-size:12px;font-weight:600}}
+</style>
+<section id="v-orders" data-view hidden><div class="box"><div class="hd"><div class="filt" id="fO"></div><span class="note">Orders come from the cart's "Place order".</span></div><div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th style="text-align:right">Total</th><th>Status</th><th></th></tr></thead><tbody id="tO"></tbody></table></div><div id="eO"></div></div></section>
+
+<section id="v-quotes" data-view hidden><div class="box"><div class="hd"><div class="filt" id="fQ"></div><span class="note">Requests come from the website's "Request a quote" form.</span></div><div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Date</th><th>Customer</th><th>Product</th><th style="text-align:right">Qty</th><th>Details</th><th>Status</th><th></th></tr></thead><tbody id="tQ"></tbody></table></div><div id="eQ"></div></div></section>
+
+<style>
+.rows{display:grid;gap:8px}
+.row{display:grid;gap:8px;align-items:end}
+.row.bag{grid-template-columns:150px minmax(0,1.3fr) minmax(0,1.5fr) 110px auto}
+.row.wed{grid-template-columns:minmax(0,1.5fr) 150px 130px auto}
+.row.sz{grid-template-columns:90px 1fr 1fr}
+.row.wp{grid-template-columns:minmax(0,1fr) 140px}
+.row .x{min-height:40px;width:40px;padding:0;border-radius:50%}
+.save{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.row.bag,.row.wed{grid-template-columns:1fr 1fr}.row.bag .x,.row.wed .x{justify-self:start}}
+</style>
+<section id="v-track" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><h2>Add or update an order</h2><p class="note" style="margin:0">Customers type the order number on the home page ("Track your order") and see the status you set here. Website orders get a number like PF-48213 automatically (shown in Orders). For WhatsApp or phone orders, make a number here and send it to the customer.</p>
+<form id="tkF" class="tkg"><label>Order number<input id="tkNo" required placeholder="PF-12345"></label><label>What it is (customer sees this)<input id="tkIt" placeholder="500 D-cut bags, pink logo"></label><label>Status<select id="tkSt"></select></label><label class="w2">Note for the customer (optional)<input id="tkNt" placeholder="Proof sent on WhatsApp"></label><div class="tkb"><button class="btn" type="submit">Save status</button><button class="btn o s" type="button" id="tkNew">New number</button></div></form><span class="note" id="mT" role="status"></span></div>
+<div class="box"><div class="hd"><h2>Orders being tracked</h2></div><div id="tkL"></div></div>
+</div></section>
+
+<section id="v-products" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><div class="hd"><h2>iPack · Bags</h2><button class="btn o s" id="addBag" type="button">+ Add bag</button></div><div class="rows" id="pBags"></div></div>
+<div class="box"><div class="hd"><h2>iFrame · Printed wedding cards</h2><button class="btn o s" id="addWed" type="button">+ Add card</button></div><p class="note" style="margin:0">Price is per 100 cards. Card image: <b>1000 × 1400 px</b> (portrait 5:7), JPG or PNG. Without an image, the card borrows the look of a website design.</p><div class="rows" id="pWeds"></div></div>
+<div class="box"><h2>iFrame · Frame &amp; acrylic prices</h2><div class="rows" id="pSz"></div></div>
+<div class="save"><button class="btn" id="svP" type="button">Save products &amp; prices</button><span class="note" id="mP" role="status"></span></div>
+</div></section>
+
+<style>
+.dz{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.dc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:grid}
+.dc .cv{height:120px;display:grid;place-items:center;font:500 22px/1.1 Georgia,serif;font-style:italic;text-align:center}
+.dc .b{padding:12px;display:grid;gap:8px}.dc .b label{grid-template-columns:auto 1fr;align-items:center;gap:8px}
+.dc .tg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}.dc .tg input{width:20px;min-height:20px;accent-color:var(--mar)}
+.dc.off{opacity:.55}
+</style>
+<style>
+.dz{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dc .cv{height:170px;background-color:#f1efed;background-size:cover;background-position:center top;font:500 18px/1.2 Poppins,sans-serif;padding:10px;text-align:center}
+.dc .b{gap:8px}.dc .b label{display:grid;grid-template-columns:none;gap:4px}.dc .b .tg{display:flex}
+.upr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.upr small{color:var(--mute);font-size:12px;width:100%}
+.vh{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+label.btn{position:relative;color:var(--ink)}
+.up{display:grid;gap:8px}.upb{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;cursor:pointer;color:var(--ink);font-size:14px;position:relative}
+.ut{display:grid;place-items:center;border-radius:10px;background:#f1efed center/cover no-repeat;border:1px dashed #cfcdca;font-size:12px;color:var(--mute);text-align:center}
+.upb b{display:block}.upb small{display:block;color:var(--mute);font-size:12px;margin:2px 0 8px}
+.hint{padding:12px 14px;border-radius:12px;background:#fff6f8;border:1px solid #ff2e6333;font-size:14px}
+.cat-h{grid-column:1/-1;font:600 16px Poppins,sans-serif;margin-top:6px}
+</style>
+<section id="v-designs" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><div class="hd"><h2>iFrame · Digital wedding website designs</h2><button class="btn o s" id="addTpl" type="button">+ Add design</button></div>
+<p class="hint" style="margin:0">Cover image: <b>1080 × 1920 px</b> (a phone screenshot of the wedding site, 9:16). A longer screenshot is fine, it scrolls in the preview. Add a live demo link if the site is online. Delete the sample designs you don't want.</p>
+<datalist id="tplStyles"></datalist><div class="dz" id="pTpl"></div></div>
+<div class="save"><button class="btn" id="svD" type="button">Save wedding website designs</button><span class="note" id="mD" role="status"></span></div>
+</div></section>
+
+<section id="v-frames" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><div class="hd"><h2>iFrame · Frame &amp; acrylic designs</h2><button class="btn o s" id="addFr" type="button">+ Add design</button></div>
+<p class="hint" style="margin:0">Design image: <b>1200 × 1600 px</b> (portrait 3:4), JPG or PNG. The website shows it on a wall, as a frame or acrylic, in its category. Type a new category name to make a new one.</p>
+<datalist id="frCats"></datalist><div class="dz" id="pFr"></div></div>
+<div class="save"><button class="btn" id="svF" type="button">Save frame designs</button><span class="note" id="mF" role="status"></span></div>
+</div></section>
+
+<section id="v-walls" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><div class="hd"><h2>Wallpapers</h2><button class="btn o s" id="addWl" type="button">+ Add wallpaper</button></div>
+<p class="hint" style="margin:0">Wallpaper image: <b>2000 × 2000 px</b> square, as a seamless repeating tile, JPG or PNG. The website repeats it across a room wall. Price is the digital download price.</p>
+<datalist id="wlCats"></datalist><div class="dz" id="pWl"></div></div>
+<div class="save"><button class="btn" id="svW" type="button">Save wallpapers</button><span class="note" id="mW" role="status"></span></div>
+</div></section>
+
+<style>
+.bn{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px 14px;align-items:end;padding:16px;border:1px solid var(--line);border-radius:14px;border-left-width:8px}
+.bn .w2{grid-column:2/4}.bn .tg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);align-self:center}.bn .tg input{width:20px;min-height:20px;accent-color:var(--mar)}
+@media(max-width:820px){.bn{grid-template-columns:1fr 1fr}.bn .w2{grid-column:1/-1}}
+</style>
+<section id="v-banners" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><div class="hd"><h2>Home page banners</h2><button class="btn o s" id="addBn" type="button">+ Add banner</button></div><p class="note" style="margin:0">These slide on the home page under "Offers &amp; news". The button takes people to the shop you pick.</p>
+<p class="hint" style="margin:0">Banner images: website <b>1600 × 400 px</b> (4:1), mobile <b>1080 × 540 px</b> (2:1), JPG or PNG under 1 MB. With an image, the title, text and button show on top of the image, on the left side (at the bottom on phones). Keep that side of the image plain and dark, with no words in it. Want the image alone, with your own text in it? Leave Title empty. No mobile image? The website one is used, cropped to fit.</p><div class="rows" id="pBn" style="gap:12px"></div></div>
+<div class="save"><button class="btn" id="svB" type="button">Save banners</button><span class="note" id="mB" role="status"></span></div>
+<div class="box"><div class="hd"><h2>Wedding combo offer (home page)</h2><label class="tg"><input type="checkbox" id="cbOn"> Show on home page</label></div><p class="note" style="margin:0">A combo box with a live countdown to the end date. Until you save, a sample combo shows.</p>
+<div class="tkg"><label>Small tag<input id="cbTag" placeholder="Wedding season offer"></label><label>Title<input id="cbT" placeholder="Wedding Combo"></label><label>Combo price ₹<input id="cbP" type="number" min="0" inputmode="numeric"></label><label>Normal price ₹ (crossed out)<input id="cbW" type="number" min="0" inputmode="numeric"></label><label>Offer ends on<input id="cbE" type="date"></label><label class="w2">What's included (one per line)<textarea id="cbI" rows="4"></textarea></label></div>
+<div class="save"><button class="btn" id="svC" type="button">Save combo</button><span class="note" id="mC" role="status"></span></div></div>
+</div></section>
+
+<section id="v-reviews" data-view hidden><div style="display:grid;gap:18px">
+<div class="box"><div class="hd"><h2>Customer reviews</h2><button class="btn o s" id="addRv" type="button">+ Add review</button></div><p class="note" style="margin:0">Shown on the home page under "What customers say". Until you save your own, sample reviews are shown.</p><div class="rows" id="pRv"></div></div>
+<div class="box"><div class="hd"><h2>Our recent work (photos)</h2><button class="btn o s" id="addWk" type="button">+ Add photo</button></div><p class="hint" style="margin:0">Photos of jobs you delivered: <b>1200 × 900 px</b> (4:3), JPG or PNG. Shown on the home page.</p><div class="rows" id="pWk"></div></div>
+<div class="save"><button class="btn" id="svR" type="button">Save reviews &amp; photos</button><span class="note" id="mR" role="status"></span></div>
+</div></section>
+
+<section id="v-settings" data-view hidden><div class="box" style="max-width:760px">
+<h2>Shop details</h2><p class="note" style="margin:0">Shown in the website footer.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px" id="pInfo">
+<label>Shop name<input data-k="name" placeholder="Pack &amp; Frame"></label>
+<label>Phone<input data-k="phone" type="tel"></label>
+<label>WhatsApp number<input data-k="whatsapp" type="tel" placeholder="91 98xxxxxxxx"><small class="note">Customers' "Send on WhatsApp" messages go to this number.</small></label>
+<label>Email<input data-k="email" type="email"></label>
+<label style="grid-column:1/-1">Address<input data-k="address"></label>
+<label>Instagram<input data-k="instagram" placeholder="@yourshop"></label>
+</div>
+<div class="save"><button class="btn" id="svS" type="button">Save shop details</button><span class="note" id="mS" role="status"></span></div>
+</div></section>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+(+n||0).toLocaleString('en-IN');
+const when=t=>{const d=new Date(+t||0);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})};
+
+/* defaults: the same starting catalogue as the website */
+const D={
+bags:[{t:'Non-woven',n:'D-cut non-woven bag',d:'70 GSM, one-colour print',p:6},{t:'Non-woven',n:'W-cut non-woven bag',d:'Grocery size, 60 GSM',p:4},{t:'Courier',n:'Tamper-proof courier bag',d:'With POD pocket, 60 micron',p:3},{t:'Courier',n:'Printed courier bag',d:'Your logo, 12×16 in',p:5},{t:'Kraft paper',n:'Twisted handle kraft bag',d:'Brown, 120 GSM',p:12},{t:'Kraft paper',n:'Flat handle kraft bag',d:'Brown or white, food safe',p:9}],
+weds:[{n:'Classic gold',p:1800,k:'classic'},{n:'Floral blush',p:1800,k:'floral'},{n:'Minimal ivory',p:1600,k:'ivory'},{n:'Traditional maroon',p:2200,k:'noir'},{n:'Botanical green',p:1800,k:'garden'},{n:'Royal navy',p:2000,k:'navy'}],
+sizes:[[399,549],[599,849],[999,1399],[1799,2499],[2999,3999]],
+wps:[['w1','Floral bloom',299,'Floral','#fbeef2'],['w2','Geometric series',249,'Geometric','#b08d57'],['w3','Kids sky',349,'Kids','#8ecae6'],['w4','Tropical leaves',399,'Floral','#2f5d4a'],['w5','Arabic arches',299,'Geometric','#1f3b33'],['w6','Royal damask',349,'Classic','#5c0f24']],
+frames:[['d1','Om','Devotional','#e0812f'],['d2','Cross of light','Devotional','#9fc3e6'],['d3','Crescent','Devotional','#1f6b5a'],['d4','Lotus calm','Devotional','#f7a8b8'],['d5','Misty hills','Nature','#3f6b5a'],['d6','Ocean waves','Nature','#2f86b8'],['d7','Golden arcs','Abstract','#c8955c'],['d8','Terrazzo','Abstract','#f6efe6'],['d9','Home sweet home','Quotes','#fbf8f3']],
+TS:{classic:'Classic',floral:'Floral',royal:'Royal',kerala:'Traditional',nikah:'Nikah',church:'Christian',rose:'Floral',noir:'Royal',ivory:'Minimal',haldi:'Traditional',garden:'Floral',navy:'Classic'},
+tpls:[['classic','Classic gold',2999,'linear-gradient(#fffaf0,#f3e7cc)','#6d5320'],['floral','Floral blush',3499,'#fff1f4','#8a1f45'],['royal','Royal night',3999,'radial-gradient(circle at 50% 0,#4a0d22,#0d0d10 70%)','#f1d79a'],['kerala','Kerala kasavu',3499,'linear-gradient(#fffaf0 0 80%,#c9a54a 80% 86%,#fffaf0 86%)','#5a3d0c'],['nikah','Nikah emerald',3499,'linear-gradient(#0f3b33,#1f6b5a)','#f1d79a'],['church','Church white',2999,'radial-gradient(circle at 50% 30%,#fff 0 30%,#dbe7f3 80%)','#24405e'],['rose','Rose script',3299,'linear-gradient(160deg,#fde2e4,#f7a8b8)','#7a1230'],['noir','Black & maroon',3999,'linear-gradient(160deg,#0b0b0d,#4a0d22 70%,#7a1230)','#ffd6e0'],['ivory','Minimal ivory',2499,'linear-gradient(#fbfaf7,#f1eee8)','#222'],['haldi','Marigold haldi',2999,'#fff3d6','#8a3b00'],['garden','Botanical green',3299,'#eef3ec','#24453a'],['navy','Royal navy',3499,'linear-gradient(#14213d,#1f3a68)','#f1d79a']]};
+const SZ=['A5','A4','A3','A2','A1'],BT=['Non-woven','Courier','Kraft paper'];
+const OS=['New','Confirmed','In production','Delivered','Cancelled'],QS=['New','Replied','Won','Lost'];
+
+let db=null,cat=null,catReady=false,orders=[],quotes=[],fo='All',fq='All';
+/* working copies the forms edit */
+let W={bags:[],weds:[],sizes:[],wps:{},tpls:{},info:{},banners:[],tplList:[],frames:[],walls:[],reviews:[],work:[]};
+const idOk=v=>/^[A-Za-z0-9_-]{6,120}$/.test(v||'')?v:'';const burl=id=>idOk(id)?'/_blob/'+id:'';
+const safeUrl=v=>/^https:\/\/[^\s"'<>]+$/.test(v||'')?v:'';let assets=null;
+const DB=[{on:true,tag:'Wedding season',t:'Your whole wedding, from one place',s:'Printed cards, a digital wedding website, a couple photo frame and return-gift bags in one package.',b:'Ask about the package',go:'iframe',th:'maroon'},{on:true,tag:'For shops',t:'Shop Starter Kit',s:'Labels, boxes and printed bags with your logo. Free design mockup before printing.',b:'Get a quote',go:'ipack',th:'black'},{on:true,tag:'New designs',t:'Fresh wallpaper designs',s:'See each one on a wall before you buy. Download the HD file or get it printed.',b:'Browse wallpapers',go:'wallpapers',th:'gold'}];
+const BSH=[['home','Home page'],['ipack','iPack'],['iframe','iFrame'],['wallpapers','Wallpapers']],BCL=[['maroon','Maroon','#7a1230'],['black','Black','#111114'],['pink','Pink','#ff2e63'],['gold','Gold','#c9a54a']];
+const fromCat=()=>{const c=cat||{};
+W.bags=(Array.isArray(c.bags)&&c.bags.length?c.bags:D.bags).map(b=>({...b}));
+W.weds=(Array.isArray(c.weds)&&c.weds.length?c.weds:D.weds).map(w=>({...w}));
+W.sizes=D.sizes.map((x,i)=>{const y=Array.isArray(c.sizes)&&c.sizes[i];return [+(y&&y[0])||x[0],+(y&&y[1])||x[1]]});
+W.wps={};D.wps.forEach(([id,,p])=>W.wps[id]=+(c.wps&&c.wps[id]&&c.wps[id].p)||p);
+W.tpls={};D.tpls.forEach(([id,,p])=>{const o=c.tpls&&c.tpls[id]||{};W.tpls[id]={p:+o.p||p,hide:!!o.hide}});
+W.info={...(c.info||{})};
+W.tplList=Array.isArray(c.tplList)?c.tplList.map(o=>({...o})):D.tpls.map(([id,n,p])=>{const o=c.tpls&&c.tpls[id]||{};return {id,n,s:D.TS[id]||'Other',p:+o.p||p,hide:!!o.hide,img:'',demo:''}});
+W.frames=Array.isArray(c.frames)?c.frames.map(o=>({...o})):D.frames.map(([id,n,k])=>({id,n,k,img:''}));
+W.walls=Array.isArray(c.wallsList)?c.wallsList.map(o=>({...o})):D.wps.map(([id,n,p,k])=>({id,n,k,p:+(c.wps&&c.wps[id]&&c.wps[id].p)||p,img:''}));W.banners=(Array.isArray(c.banners)?c.banners:DB).map(b=>({...b}));W.reviews=(Array.isArray(c.reviews)?c.reviews:[]).map(o=>({...o}));W.work=(Array.isArray(c.work)?c.work:[]).map(o=>({...o}))};
+
+/* ---------- views ---------- */
+const titles={overview:'Overview',orders:'Orders',quotes:'Quote requests',products:'Products & prices',designs:'Wedding website designs',frames:'Frame & acrylic designs',walls:'Wallpapers',banners:'Banners & offers',track:'Order tracking',reviews:'Reviews & our work',settings:'Shop details'};
+const route=()=>{const v=titles[location.hash.slice(1)]?location.hash.slice(1):'overview';
+document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+v);
+document.querySelectorAll('.side a.t').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+$('#title').textContent=titles[v]};
+addEventListener('hashchange',route);
+
+/* ---------- overview ---------- */
+const drawOver=()=>{const nO=orders.filter(o=>o.status==='New').length,nQ=quotes.filter(q=>q.status==='New').length;
+$('#kO').textContent=nO;$('#kQ').textContent=nQ;$('#kV').textContent=rs(orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+(+o.total||0),0));
+$('#kP').textContent=W.bags.length+W.weds.length+W.tplList.filter(o=>!o.hide).length+W.frames.length+W.walls.length;
+$('#nO').textContent=nO;$('#nO').hidden=!nO;$('#nQ').textContent=nQ;$('#nQ').hidden=!nQ;
+$('#rO').innerHTML=orders.slice(0,5).map(o=>`<div class="mini"><b>${esc(o.name)}</b><span class="n" style="font-weight:600">${rs(o.total)}</span><small>${when(o.at)} · ${(o.items||[]).length} item(s)</small><span class="pill">${esc(o.status)}</span></div>`).join('')||'<div class="empty">No orders yet.</div>';
+$('#rQ').innerHTML=quotes.slice(0,5).map(q=>`<div class="mini"><b>${esc(q.name)}</b><span class="pill">${esc(q.status)}</span><small>${when(q.at)} · ${esc(q.product)}${q.qty?' · '+esc(q.qty)+' pcs':''}</small><span></span></div>`).join('')||'<div class="empty">No quote requests yet.</div>'};
+
+/* ---------- orders and quotes ---------- */
+const filt=(el,list,cur)=>{el.innerHTML=['All',...list].map(s=>`<button type="button" aria-pressed="${s===cur}" data-f="${s}">${s}</button>`).join('')};
+const sel=(list,v,id,kind)=>`<select data-st="${kind}:${esc(id)}" aria-label="Status">${list.map(s=>`<option${s===v?' selected':''}>${s}</option>`).join('')}</select>`;
+const drawOrders=()=>{filt($('#fO'),OS,fo);const l=orders.filter(o=>fo==='All'||o.status===fo);
+$('#tO').innerHTML=l.map(o=>`<tr><td data-l="Date">${when(o.at)}${o.no?`<br><b>${esc(o.no)}</b>`:''}</td><td data-l="Customer"><b>${esc(o.name)}</b><br><span class="note">${esc(o.phone)}${o.email?' · '+esc(o.email):''}</span></td><td data-l="Items">${(o.items||[]).map(i=>esc(i.n)).join('<br>')}</td><td data-l="Total" class="n">${rs(o.total)}</td><td data-l="Status">${sel(OS,o.status,o.id,'orders')}</td><td><button class="btn o s" type="button" data-trk="${esc(o.id)}">Track</button> <button class="btn o s" data-del="orders:${esc(o.id)}" type="button">Delete</button></td></tr>`).join('');
+$('#eO').innerHTML=l.length?'':'<div class="empty">No orders here yet.</div>'};
+const drawQuotes=()=>{filt($('#fQ'),QS,fq);const l=quotes.filter(q=>fq==='All'||q.status===fq);
+$('#tQ').innerHTML=l.map(q=>`<tr><td data-l="Date">${when(q.at)}</td><td data-l="Customer"><b>${esc(q.name)}</b><br><span class="note">${esc(q.phone)}</span></td><td data-l="Product">${esc(q.product)}</td><td data-l="Qty" class="n">${q.qty?esc(q.qty):'–'}</td><td data-l="Details" style="max-width:280px;white-space:pre-wrap">${esc(q.details)}</td><td data-l="Status">${sel(QS,q.status,q.id,'quotes')}</td><td><button class="btn o s" data-del="quotes:${esc(q.id)}" type="button">Delete</button></td></tr>`).join('');
+$('#eQ').innerHTML=l.length?'':'<div class="empty">No quote requests here yet.</div>'};
+$('#fO').onclick=e=>{const f=e.target.dataset.f;if(f){fo=f;drawOrders()}};
+$('#fQ').onclick=e=>{const f=e.target.dataset.f;if(f){fq=f;drawQuotes()}};
+document.addEventListener('change',e=>{const s=e.target.dataset.st;if(!s||!db)return;const [k,id]=s.split(':');db.collection(k).doc(id).update({status:e.target.value}).catch(()=>{$('#st').textContent='Could not save that status.'})});
+document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d||!db)return;const [k,id]=d.dataset.del.split(':');
+if(d.dataset.sure){db.collection(k).doc(id).delete().catch(()=>{})}else{d.dataset.sure='1';d.textContent='Sure?';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='Delete'}},3000)}});
+
+/* ---------- products ---------- */
+const drawProducts=()=>{
+$('#pBags').innerHTML=W.bags.map((b,i)=>`<div class="row bag"><label>Type<select data-b="${i}:t">${BT.map(t=>`<option${t===b.t?' selected':''}>${t}</option>`).join('')}</select></label><label>Name<input data-b="${i}:n" value="${esc(b.n)}"></label><label>Details<input data-b="${i}:d" value="${esc(b.d)}"></label><label>₹ per piece<input data-b="${i}:p" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(b.p)}"></label><button class="btn o x" type="button" data-rb="${i}" aria-label="Remove ${esc(b.n)}">✕</button></div>`).join('');
+$('#pWeds').innerHTML=W.weds.map((w,i)=>`<div class="row wed"><label>Card name<input data-w="${i}:n" value="${esc(w.n)}"></label><label>Look<select data-w="${i}:k">${D.tpls.map(([id,n])=>`<option value="${id}"${id===w.k?' selected':''}>${esc(n)}</option>`).join('')}</select></label><label>₹ per 100<input data-w="${i}:p" type="number" min="0" inputmode="numeric" value="${esc(w.p)}"></label><button class="btn o x" type="button" data-rw="${i}" aria-label="Remove ${esc(w.n)}">✕</button><div style="grid-column:1/-1">${upl('wd',i,'img',w.img,'Card image','1000 × 1400 px (5:7)','5/7')}</div>${burl(w.img)?tbox(w,i):''}</div>`).join('');
+$('#pSz').innerHTML=SZ.map((s,i)=>`<div class="row sz"><b style="align-self:center">${s}</b><label>Frame ₹<input data-z="${i}:0" type="number" min="0" inputmode="numeric" value="${W.sizes[i][0]}"></label><label>Acrylic ₹<input data-z="${i}:1" type="number" min="0" inputmode="numeric" value="${W.sizes[i][1]}"></label></div>`).join('');
+0};
+$('#v-products').addEventListener('input',e=>{const t=e.target,v=t.value;let m;
+if(m=t.dataset.b){const [i,k]=m.split(':');W.bags[i][k]=k==='p'?+v:v}
+else if(m=t.dataset.w){const [i,k]=m.split(':');W.weds[i][k]=k==='p'?+v:v}
+else if(m=t.dataset.z){const [i,k]=m.split(':');W.sizes[i][k]=+v}
+$('#mP').textContent='Unsaved changes'});
+$('#v-products').addEventListener('click',e=>{const a=e.target.closest('[data-rb],[data-rw]');if(!a)return;
+if(a.dataset.rb)W.bags.splice(+a.dataset.rb,1);else W.weds.splice(+a.dataset.rw,1);drawProducts();$('#mP').textContent='Unsaved changes'});
+$('#addBag').onclick=()=>{W.bags.push({t:'Non-woven',n:'',d:'',p:0});drawProducts();$('#pBags').lastElementChild.querySelector('[data-b$=":n"]').focus()};
+$('#addWed').onclick=()=>{W.weds.push({n:'',p:1800,k:'classic'});drawProducts();$('#pWeds').lastElementChild.querySelector('input').focus()};
+
+/* ---------- designs ---------- */
+/* ---------- image uploads (shared) ---------- */
+const upl=(k,i,key,id,title,size,ratio)=>{const u=burl(id);return `<div class="up"><label class="upb"><span class="ut" style="aspect-ratio:${ratio};${u?`background-image:url('${u}')`:''}">${u?'':'No image'}</span><span><b>${title}</b><small>${size}</small><span class="btn o s">${u?'Replace image':'Upload image'}</span></span><input type="file" accept="image/png,image/jpeg,image/webp" class="vh" data-up="${k}:${i}:${key}"></label>${u?`<button type="button" class="btn o s" style="justify-self:start" data-clr="${k}:${i}:${key}">Remove image</button>`:''}</div>`};
+const thumb=(id,fb)=>{const u=burl(id);return u?`background-image:url('${u}')`:`background:${fb}`};
+const cardUp=(k,i,id,size)=>`<div class="upr"><label class="btn o s">${burl(id)?'Replace image':'Upload image'}<input type="file" accept="image/png,image/jpeg,image/webp" class="vh" data-up="${k}:${i}:img"></label>${burl(id)?`<button type="button" class="btn o s" data-clr="${k}:${i}:img">Remove</button>`:''}<small>${size}</small></div>`;
+const TBG=Object.fromEntries(D.tpls.map(([id,,,bg,ink])=>[id,[bg,ink]])),FBG=Object.fromEntries(D.frames.map(x=>[x[0],x[3]])),WBG=Object.fromEntries(D.wps.map(x=>[x[0],x[4]]));
+const opts=(el,list)=>{$(el).innerHTML=[...new Set(list.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')};
+const drawDesigns=()=>{opts('#tplStyles',['Classic','Floral','Royal','Traditional','Nikah','Christian','Minimal',...W.tplList.map(o=>o.s)]);
+$('#pTpl').innerHTML=W.tplList.map((o,i)=>{const bg=TBG[o.id]||['#f3e7e0','#3a0a1a'];return `<div class="dc${o.hide?' off':''}"><div class="cv" style="${thumb(o.img,bg[0])};color:${bg[1]}">${burl(o.img)?'':esc(o.n)}</div><div class="b">
+${cardUp('tpl',i,o.img,'1080 × 1920 px')}
+<label>Design name<input data-f="tpl:${i}:n" value="${esc(o.n)}"></label>
+<label>Style<input data-f="tpl:${i}:s" list="tplStyles" value="${esc(o.s)}"></label>
+<label>Price ₹<input data-f="tpl:${i}:p" type="number" min="0" inputmode="numeric" value="${esc(o.p)}"></label>
+<label>Live demo link<input data-f="tpl:${i}:demo" type="url" placeholder="https://…" value="${esc(o.demo||'')}"></label>
+<label class="tg"><input type="checkbox" data-f="tpl:${i}:show"${o.hide?'':' checked'}>Show on website</label>
+<button type="button" class="btn o s" data-rm="tpl:${i}">Delete design</button></div></div>`}).join('')||'<div class="empty">No designs. Add one.</div>'};
+const drawFrames=()=>{opts('#frCats',['Devotional','Nature','Abstract','Quotes',...W.frames.map(o=>o.k)]);const ks=[...new Set(W.frames.map(o=>o.k||'Other'))];
+$('#pFr').innerHTML=ks.map(k=>`<div class="cat-h">${esc(k)} <span class="note">(${W.frames.filter(o=>(o.k||'Other')===k).length})</span></div>`+W.frames.map((o,i)=>[o,i]).filter(([o])=>(o.k||'Other')===k).map(([o,i])=>`<div class="dc"><div class="cv" style="${thumb(o.img,FBG[o.id]||'#e6e2dc')};height:200px">${burl(o.img)?'':'<span style="background:#fffd;border-radius:6px;padding:2px 8px;font-size:14px">Sample: '+esc(o.n)+'</span>'}</div><div class="b">
+${cardUp('fr',i,o.img,'1200 × 1600 px')}
+<label>Design name<input data-f="fr:${i}:n" value="${esc(o.n)}"></label>
+<label>Category<input data-f="fr:${i}:k" list="frCats" value="${esc(o.k)}"></label>
+<button type="button" class="btn o s" data-rm="fr:${i}">Delete design</button></div></div>`).join('')).join('')||'<div class="empty">No designs. Add one.</div>'};
+const drawWalls=()=>{opts('#wlCats',['Floral','Geometric','Kids','Classic',...W.walls.map(o=>o.k)]);
+$('#pWl').innerHTML=W.walls.map((o,i)=>`<div class="dc"><div class="cv" style="${burl(o.img)?`background:url('${burl(o.img)}') 0 0/33% auto repeat`:`background:${WBG[o.id]||'#e6e2dc'}`}">${burl(o.img)?'':'<span style="background:#fffd;border-radius:6px;padding:2px 8px;font-size:14px">Sample: '+esc(o.n)+'</span>'}</div><div class="b">
+${cardUp('wl',i,o.img,'2000 × 2000 px tile')}
+<label>Wallpaper name<input data-f="wl:${i}:n" value="${esc(o.n)}"></label>
+<label>Category<input data-f="wl:${i}:k" list="wlCats" value="${esc(o.k)}"></label>
+<label>Download price ₹<input data-f="wl:${i}:p" type="number" min="0" inputmode="numeric" value="${esc(o.p)}"></label>
+<button type="button" class="btn o s" data-rm="wl:${i}">Delete wallpaper</button></div></div>`).join('')||'<div class="empty">No wallpapers. Add one.</div>'};
+
+const tbox=(w,i)=>{const b=w.box||{x:12,y:22,w:76,h:56};return `<div class="tbw" style="grid-column:1/-1"><div><b>Where the customer's text goes</b><small class="note">Drag on the card to draw the box for names, date and venue. Customers type their details and they appear inside this box, on the website and in the PDF.</small><label class="tink">Text colour<input type="color" data-w="${i}:ink" value="${/^#[0-9a-f]{6}$/i.test(w.ink||'')?w.ink:'#6d5320'}"></label></div><div class="tbc" data-tb="${i}"><img src="${burl(w.img)}" alt="" draggable="false"><div class="tbx" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;color:${w.ink||'#6d5320'}"><span>Names<br>&amp;<br>date · venue</span></div></div></div>`};
+let tbd=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.tbc');if(!c)return;e.preventDefault();const r=c.getBoundingClientRect();tbd={c,r,i:+c.dataset.tb,x0:(e.clientX-r.left)/r.width*100,y0:(e.clientY-r.top)/r.height*100};c.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!tbd)return;const {r,x0,y0,c,i}=tbd,cl=v=>Math.min(100,Math.max(0,v)),x1=cl((e.clientX-r.left)/r.width*100),y1=cl((e.clientY-r.top)/r.height*100);const b={x:+Math.min(x0,x1).toFixed(1),y:+Math.min(y0,y1).toFixed(1),w:+Math.abs(x1-x0).toFixed(1),h:+Math.abs(y1-y0).toFixed(1)};if(b.w<8||b.h<8)return;W.weds[i].box=b;const bx=c.querySelector('.tbx');Object.assign(bx.style,{left:b.x+'%',top:b.y+'%',width:b.w+'%',height:b.h+'%'});$('#mP').textContent='Unsaved changes'});
+document.addEventListener('pointerup',()=>{tbd=null});
+const drawRv=()=>{$('#pRv').innerHTML=W.reviews.map((o,i)=>`<div class="row rvw"><label>Name<input data-f="rv:${i}:n" value="${esc(o.n)}"></label><label>Place / shop<input data-f="rv:${i}:p" value="${esc(o.p)}" placeholder="Bakery, Kozhikode"></label><label>Stars<select data-f="rv:${i}:r">${[5,4,3,2,1].map(n=>`<option${+o.r===n?' selected':''}>${n}</option>`).join('')}</select></label><button class="btn o x" type="button" data-rm="rv:${i}" aria-label="Remove review">✕</button><label style="grid-column:1/-1">Review<textarea data-f="rv:${i}:t" rows="2">${esc(o.t)}</textarea></label></div>`).join('')||'<div class="empty">No reviews yet. Sample reviews show on the website until you add yours.</div>'};
+const drawWk=()=>{$('#pWk').innerHTML=W.work.map((o,i)=>`<div class="row wkr">${upl('wk',i,'img',o.img,'Photo','1200 × 900 px','4/3')}<label>Caption<input data-f="wk:${i}:c" value="${esc(o.c)}" placeholder="500 printed bags for a bakery"></label><button class="btn o x" type="button" data-rm="wk:${i}" aria-label="Remove photo">✕</button></div>`).join('')||'<div class="empty">No photos yet. Sample photos show on the website until you add yours.</div>'};
+$('#addRv').onclick=()=>{W.reviews.push({n:'',p:'',r:5,t:''});drawRv();dirtyK('rv')};
+$('#addWk').onclick=()=>{W.work.push({img:'',c:''});drawWk();dirtyK('wk')};
+$('#svR').onclick=()=>saveCat({reviews:W.reviews.map(o=>({n:String(o.n||'').trim(),p:String(o.p||'').trim(),r:Math.min(5,Math.max(1,+o.r||5)),t:String(o.t||'').trim()})).filter(o=>o.t),work:W.work.map(o=>({img:idOk(o.img),c:String(o.c||'').trim()})).filter(o=>o.img)},$('#mR'));
+const LST={tpl:()=>W.tplList,fr:()=>W.frames,wl:()=>W.walls,wd:()=>W.weds,bn:()=>W.banners,rv:()=>W.reviews,wk:()=>W.work},DRAW={tpl:()=>drawDesigns(),fr:()=>drawFrames(),wl:()=>drawWalls(),wd:()=>drawProducts(),bn:()=>drawBn(),rv:()=>drawRv(),wk:()=>drawWk()},MSG={rv:'#mR',wk:'#mR',tpl:'#mD',fr:'#mF',wl:'#mW',wd:'#mP',bn:'#mB'};
+const dirtyK=k=>$(MSG[k]).textContent='Unsaved changes';
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const [k,i,key]=f.split(':'),o=LST[k]()[+i];if(!o)return;
+if(key==='show'){o.hide=!e.target.checked;e.target.closest('.dc').classList.toggle('off',o.hide)}else o[key]=key==='p'&&k!=='rv'?+e.target.value:e.target.value;dirtyK(k)});
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f&&f.split(':')[2]==='k'){DRAW[f.split(':')[0]]()}});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){const [k,i]=r.dataset.rm.split(':');if(r.dataset.sure){LST[k]().splice(+i,1);DRAW[k]();dirtyK(k)}else{r.dataset.sure='1';r.textContent='Tap again to delete';setTimeout(()=>{if(r.isConnected){delete r.dataset.sure;DRAW[k]()}},3000)}return}
+const c=e.target.closest('[data-clr]');if(c){const [k,i,key]=c.dataset.clr.split(':');LST[k]()[+i][key]='';DRAW[k]();dirtyK(k)}});
+document.addEventListener('change',async e=>{const u=e.target.dataset.up;if(!u)return;const file=e.target.files&&e.target.files[0];if(!file)return;const [k,i,key]=u.split(':'),m=$(MSG[k]);
+if(!assets){m.textContent='Sign in to the dashboard again to upload images.';return}
+if(!/^image\/(png|jpeg|webp)$/.test(file.type)){m.textContent='Pick a JPG, PNG or WebP image.';return}
+if(file.size>8e6){m.textContent='That image is over 8 MB. Save it smaller and try again.';return}
+m.textContent='Uploading '+file.name+'…';try{const r=await assets.upload(file);const o=LST[k]()[+i];if(o){o[key]=r.id;DRAW[k]();dirtyK(k);m.textContent='Uploaded. Press Save to show it on the website.'}}catch(err){m.textContent='Upload failed: '+(err&&err.message?err.message:'try again')}});
+$('#addTpl').onclick=()=>{W.tplList.unshift({id:'t'+Date.now().toString(36),n:'New design',s:'Classic',p:2999,hide:false,img:'',demo:''});drawDesigns();dirtyK('tpl');$('#pTpl').querySelector('input[data-f$=":n"]').select()};
+$('#addFr').onclick=()=>{W.frames.unshift({id:'f'+Date.now().toString(36),n:'New design',k:'Devotional',img:''});drawFrames();dirtyK('fr');$('#pFr').querySelector('input[data-f$=":n"]').select()};
+$('#addWl').onclick=()=>{W.walls.unshift({id:'w'+Date.now().toString(36),n:'New wallpaper',k:'Floral',p:299,img:''});drawWalls();dirtyK('wl');$('#pWl').querySelector('input[data-f$=":n"]').select()};
+
+/* ---------- banners ---------- */
+const drawBn=()=>{$('#pBn').innerHTML=W.banners.map((b,i)=>{const col=(BCL.find(c=>c[0]===b.th)||BCL[0])[2];return `<div class="bn" style="border-left-color:${col}">
+<label class="tg"><input type="checkbox" data-bn="${i}:on"${b.on!==false?' checked':''}>Show</label>
+<label>Small tag<input data-bn="${i}:tag" value="${esc(b.tag)}" placeholder="Offer"></label>
+<label>Title<input data-bn="${i}:t" value="${esc(b.t)}"></label>
+<button class="btn o x" type="button" data-rbn="${i}" aria-label="Remove banner">✕</button>
+<span></span><label class="w2">Text<textarea data-bn="${i}:s" rows="2">${esc(b.s)}</textarea></label><span></span>
+<span></span><label>Button text<input data-bn="${i}:b" value="${esc(b.b)}"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Goes to<select data-bn="${i}:go">${BSH.map(([v,n])=>`<option value="${v}"${v===b.go?' selected':''}>${n}</option>`).join('')}</select></label>
+<label>Colour<select data-bn="${i}:th">${BCL.map(([v,n])=>`<option value="${v}"${v===b.th?' selected':''}>${n}</option>`).join('')}</select></label></div><span></span>
+<span></span><div class="w2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">${upl('bn',i,'img',b.img,'Website banner','1600 × 400 px','4/1')}${upl('bn',i,'imgM',b.imgM,'Mobile banner','1080 × 540 px','2/1')}</div><span></span></div>`}).join('')||'<div class="empty">No banners. Add one.</div>'};
+$('#pBn').addEventListener('input',e=>{const m=e.target.dataset.bn;if(!m)return;const [i,k]=m.split(':');W.banners[i][k]=k==='on'?e.target.checked:e.target.value;if(k==='th')drawBn();$('#mB').textContent='Unsaved changes'});
+$('#pBn').addEventListener('change',e=>{const m=e.target.dataset.bn;if(m&&m.endsWith(':th')){const [i]=m.split(':');W.banners[i].th=e.target.value;drawBn()}});
+$('#pBn').addEventListener('click',e=>{const r=e.target.closest('[data-rbn]');if(r){W.banners.splice(+r.dataset.rbn,1);drawBn();$('#mB').textContent='Unsaved changes'}});
+$('#addBn').onclick=()=>{if(W.banners.length>=8){$('#mB').textContent='Up to 8 banners.';return}W.banners.push({on:true,tag:'Offer',t:'',s:'',b:'See more',go:'home',th:'maroon'});drawBn();$('#pBn').lastElementChild.querySelector('[data-bn$=":t"]').focus()};
+$('#svB').onclick=()=>saveCat({banners:W.banners.map(b=>({on:b.on!==false,tag:String(b.tag||'').trim(),t:String(b.t||'').trim(),s:String(b.s||'').trim(),b:String(b.b||'').trim(),go:b.go,th:b.th,img:idOk(b.img),imgM:idOk(b.imgM)})).filter(b=>b.t||b.img)},$('#mB'));
+
+/* ---------- settings ---------- */
+const drawInfo=()=>document.querySelectorAll('#pInfo [data-k]').forEach(i=>{if(document.activeElement!==i)i.value=W.info[i.dataset.k]||''});
+$('#pInfo').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){W.info[k]=e.target.value;$('#mS').textContent='Unsaved changes'}});
+
+/* ---------- saving: one catalogue document ---------- */
+let saving=false;
+const saveCat=(part,msg)=>{if(!db||!catReady){msg.textContent='Still loading the saved data, try again in a moment.';return}
+if(saving)return;saving=true;msg.textContent='Saving…';
+const next={...(cat||{}),...part};
+db.doc('site/catalog').set(next).then(()=>{msg.textContent='Saved. The website shows it now.'}).catch(e=>{msg.textContent=e&&e.code==='invalid_argument'?'Only the owner can save changes.':'Could not save. Try again.'}).finally(()=>{saving=false})};
+$('#svP').onclick=()=>saveCat({bags:W.bags.filter(b=>b.n.trim()).map(b=>({t:b.t,n:b.n.trim(),d:b.d.trim(),p:+b.p||0})),weds:W.weds.filter(w=>w.n.trim()).map(w=>({n:w.n.trim(),p:+w.p||0,k:w.k,img:idOk(w.img),...(w.box?{box:w.box}:{}),...(/^#[0-9a-f]{6}$/i.test(w.ink||'')?{ink:w.ink}:{})})),sizes:W.sizes.map(x=>[+x[0]||0,+x[1]||0])},$('#mP'));
+$('#svD').onclick=()=>{if(!W.tplList.some(o=>!o.hide)){$('#mD').textContent='Keep at least one design shown on the website.';return}saveCat({tplList:W.tplList.map(o=>({id:o.id,n:String(o.n||'').trim()||'Design',s:String(o.s||'').trim()||'Other',p:+o.p||0,hide:!!o.hide,img:idOk(o.img),demo:safeUrl(String(o.demo||'').trim())}))},$('#mD'))};
+$('#svF').onclick=()=>saveCat({frames:W.frames.map(o=>({id:o.id,n:String(o.n||'').trim()||'Design',k:String(o.k||'').trim()||'Other',img:idOk(o.img)}))},$('#mF'));
+$('#svW').onclick=()=>saveCat({wallsList:W.walls.map(o=>({id:o.id,n:String(o.n||'').trim()||'Wallpaper',k:String(o.k||'').trim()||'Other',p:+o.p||0,img:idOk(o.img)}))},$('#mW'));
+$('#svS').onclick=()=>saveCat({info:Object.fromEntries(Object.entries(W.info).map(([k,v])=>[k,String(v).trim()]))},$('#mS'));
+
+
+/* ---------- tracking ---------- */
+const TST=['Received','Designing','Printing','Ready','Delivered'];let tracks=[];
+$('#tkSt').innerHTML=TST.map(s=>`<option>${s}</option>`).join('');
+const genNo=()=>'PF-'+String(Math.floor(10000+Math.random()*90000));
+const tkNo=v=>{v=String(v||'').trim().toUpperCase().replace(/\s+/g,'');return /^PF-?\d+$/.test(v)?v.replace(/^PF-?/,'PF-'):v};
+$('#tkNew').onclick=()=>{$('#tkNo').value=genNo();$('#tkIt').value='';$('#tkNt').value='';$('#tkSt').value='Received';$('#tkIt').focus()};
+const tkSave=(no,d)=>{if(!db){$('#mT').textContent='Sign in to the dashboard again to save.';return Promise.resolve()}if(!/^[A-Z0-9-]{3,30}$/.test(no)){$('#mT').textContent='Use letters, numbers and - only.';return Promise.resolve()}return db.doc('track/'+no).set({no,...d,upd:Date.now()}).then(()=>{$('#mT').textContent='Saved. The customer sees '+d.status+' now.'}).catch(()=>{$('#mT').textContent='Could not save. Try again.'})};
+$('#tkF').onsubmit=e=>{e.preventDefault();const no=tkNo($('#tkNo').value);tkSave(no,{item:$('#tkIt').value.trim(),status:$('#tkSt').value,note:$('#tkNt').value.trim()})};
+const drawTk=()=>{$('#tkL').innerHTML=tracks.length?`<div style="overflow-x:auto"><table class="tbl stack"><thead><tr><th>Order</th><th>What</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${tracks.map(t=>`<tr><td><b>${esc(t.no||t.id)}</b></td><td>${esc(t.item||'')}${t.note?`<br><span class="note">${esc(t.note)}</span>`:''}</td><td><select data-tk="${esc(t.id)}">${TST.map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td class="note">${when(t.upd)}</td><td><button class="btn o s" type="button" data-tke="${esc(t.id)}">Edit</button> <button class="btn o s" data-del="track:${esc(t.id)}" type="button">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nothing tracked yet. Add an order above.</div>'};
+document.addEventListener('change',e=>{const id=e.target.dataset.tk;if(!id)return;const t=tracks.find(x=>x.id===id);if(t)tkSave(id,{item:t.item||'',note:t.note||'',status:e.target.value})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tke],[data-trk]');if(!b)return;if(b.dataset.tke){const t=tracks.find(x=>x.id===b.dataset.tke);if(!t)return;$('#tkNo').value=t.no||t.id;$('#tkIt').value=t.item||'';$('#tkNt').value=t.note||'';$('#tkSt').value=t.status||'Received'}else{const o=orders.find(x=>x.id===b.dataset.trk);if(!o)return;location.hash='track';$('#tkNo').value=o.no||genNo();$('#tkIt').value=(o.items||[]).map(i=>i.n).join(', ');$('#tkSt').value=(tracks.find(t=>t.id===o.no)||{}).status||'Received'}scrollTo({top:0,behavior:'smooth'})});
+/* ---------- combo ---------- */
+const drawCb=()=>{const c=(cat&&cat.combo)||{};$('#cbOn').checked=c.on!==false;$('#cbTag').value=c.tag||'Wedding season offer';$('#cbT').value=c.t||'Wedding Combo';$('#cbP').value=c.price||6999;$('#cbW').value=c.was||9499;$('#cbE').value=c.ends||'';$('#cbI').value=(c.items||['Animated digital wedding website with link + QR','200 printed wedding cards with envelopes','Couple photo frame, 12 × 18 in']).join('\n')};
+['#cbOn','#cbTag','#cbT','#cbP','#cbW','#cbE','#cbI'].forEach(k=>$(k).addEventListener('input',()=>{$('#mC').textContent='Unsaved changes'}));
+$('#svC').onclick=()=>saveCat({combo:{on:$('#cbOn').checked,tag:$('#cbTag').value.trim(),t:$('#cbT').value.trim()||'Wedding Combo',price:+$('#cbP').value||0,was:+$('#cbW').value||0,ends:$('#cbE').value,items:$('#cbI').value.split('\n').map(x=>x.trim()).filter(Boolean)}},$('#mC'));
+
+const drawAll=()=>{drawOver();drawOrders();drawQuotes();drawTk()};
+fromCat();drawProducts();drawDesigns();drawFrames();drawWalls();drawBn();drawRv();drawWk();drawCb();drawInfo();drawAll();route();
+
+/* ---------- connect ---------- */
+(async()=>{const tm=setTimeout(()=>{$('#st').textContent='Data can\'t be reached yet.'},10000);
+try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+try{assets=db?await window.claude.use('assets'):null}catch(e){assets=null}
+if(!db){clearTimeout(tm);$('#st').textContent='Offline';$('#off').hidden=false;return}
+const live=()=>{clearTimeout(tm);$('#st').innerHTML='<b>●</b> Live'};
+db.doc('site/catalog').onSnapshot(sn=>{if(!sn.metadata.fromCache){catReady=true;live()}cat=sn.exists?sn.data():null;
+const dirty=['#mP','#mD','#mS','#mB','#mF','#mW','#mR','#mC'].some(m=>/^(Unsaved|Uploaded|Uploading)/.test($(m).textContent));if(!dirty){fromCat();drawProducts();drawDesigns();drawFrames();drawWalls();drawBn();drawRv();drawWk();drawCb();drawInfo()}drawOver()},()=>{clearTimeout(tm);$('#st').textContent='Could not load the shop data.'});
+const sub=(k,set)=>db.collection(k).orderBy('at','desc').limit(500).onSnapshot(sn=>{if(!sn.metadata.fromCache)live();set(sn.docs.map(d=>({id:d.id,...d.data()})));drawAll()},()=>{});
+sub('orders',l=>orders=l);sub('quotes',l=>quotes=l);db.collection('track').orderBy('upd','desc').limit(500).onSnapshot(sn=>{tracks=sn.docs.map(d=>({id:d.id,...d.data()}));drawTk()},()=>{})})();
+}
+
+/* ---------- install as desktop app (Claude desktop app only) ---------- */
+(async()=>{try{if(!window.claude||!window.claude.use)return;const d=await window.claude.use('desktop');const I=d&&d.install;if(!I)return;const st=await I.state();
+document.querySelectorAll('.instb').forEach(b=>{if(st==='available'){b.hidden=false;b.onclick=()=>I.request().catch(()=>{})}else if(st==='installed'&&I.open){b.hidden=false;b.textContent='Open the desktop app';b.onclick=()=>I.open()}})}catch(e){}})();
+</script>
+</body>
+</html>

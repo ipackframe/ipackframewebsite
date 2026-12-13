@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<script>if(window.parent!==window)document.documentElement.classList.add('emb')</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPack 3D mockup</title>
+<meta name="claude:search" content="A 3D packaging mockup tool for a print shop: pick a tuck-end box, a paper carry bag or a poly courier bag, set its size, upload artwork made on the cut line and see it on the cut line and as a folded 3D model you can rotate all the way round. Black and neon pink theme, like a packaging configurator or box designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f5,#0d0d10);--card:light-dark(#fff,#17171c);--ink:light-dark(#141418,#f2f2f5);--mut:light-dark(#5d5d68,#a3a3ad);--line:light-dark(#e2e1e6,#2a2a32);--pink:#ff2e63;--stage:#121216}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#0b0b0d;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font:800 22px Poppins,sans-serif}header b span{color:var(--pink)}
+header p{margin:0;color:#b9b9c2;font-size:14px}
+main{max-width:1320px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h1{font:700 clamp(24px,3.4vw,34px)/1.1 Poppins,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.stage{position:relative;background:radial-gradient(circle at 50% 40%,#2a2a33,var(--stage) 70%);border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-height:72vh;width:100%}
+.stage canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+#flat{position:absolute;inset:0;background:#f7f6f2;display:none}
+.stage.cut #flat{display:block}
+.tabs{position:absolute;top:12px;left:12px;display:flex;gap:4px;background:#0009;padding:4px;border-radius:999px;z-index:2}
+.tabs button{border:0;background:none;color:#ddd;font:600 14px Inter;padding:8px 14px;border-radius:999px;min-height:36px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pink);color:#fff}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#ffffffa8;font-size:13px;pointer-events:none}
+.stage.cut .hint{color:#555}
+.drop{position:absolute;inset:0;border:3px dashed var(--pink);border-radius:16px;display:none;place-items:center;color:#fff;font:700 20px Poppins;background:#ff2e6333;z-index:3}
+.stage.over .drop{display:grid}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.bar label{display:flex;align-items:center;gap:10px;flex:1 1 240px;font-weight:600;font-size:14px}
+input[type=range]{flex:1;accent-color:var(--pink);height:44px}
+button,.btn{font:600 15px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+aside{display:flex;flex-direction:column;gap:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+section h2{font:700 16px Poppins,sans-serif;margin:0 0 10px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prods button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;font-size:13px;line-height:1.2}
+.prods button[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
+.prods svg{width:34px;height:34px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input[type=number],input[type=text],select{font:16px Inter;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+select{margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:9px;padding:3px;background:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;position:relative}
+.btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.faces{display:grid;gap:6px;margin-top:4px}
+.face{display:flex;align-items:center;gap:10px;font-size:14px}
+.face span{flex:1}
+.face .th{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg) center/cover no-repeat;flex:none}
+.face .btn{padding:8px 12px;min-height:40px;font-size:14px}
+.x{border:0;background:none;color:var(--mut);padding:6px;min-height:40px}
+.steps{margin:0 0 12px;padding-left:20px;font-size:14px;color:var(--mut)}.steps li{margin:2px 0}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+#done{display:none;margin-top:10px;font-size:14px;background:#ff2e6314;border:1px solid #ff2e6355;padding:10px;border-radius:10px}
+html.emb header,html.emb h1,html.emb .sub{display:none}html.emb body{background:transparent}html.emb main{padding:0 0 4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>i<span>Pack</span></b><p>3D mockup · see your design on the box or bag before we print</p></header>
+<main>
+<div>
+<h1>See your packaging in 3D</h1>
+<p class="sub">Pick a product and size, upload your artwork on the cut line, then drag to turn it all the way round.</p>
+<div class="stage" id="stage">
+ <div class="tabs" role="group" aria-label="View"><button type="button" id="v3d" aria-pressed="true">3D view</button><button type="button" id="vcut" aria-pressed="false">Cut line</button></div>
+ <canvas id="flat" aria-label="Cut line with your design"></canvas>
+ <div class="hint" id="hint">Drag to rotate · scroll or pinch to zoom · drop your artwork here</div>
+ <div class="drop">Drop your artwork</div>
+</div>
+<div class="bar">
+ <label for="fold">Flat <input type="range" id="fold" min="0" max="100" value="100"> Folded</label>
+ <button type="button" id="play">Fold it</button>
+ <button type="button" id="spin" aria-pressed="true">Stop turning</button>
+</div>
+</div>
+
+<aside>
+<section>
+ <h2>1. Product</h2>
+ <div class="prods" id="prods"></div>
+</section>
+<section>
+ <h2>2. Size (mm)</h2>
+ <select id="preset" aria-label="Ready sizes"></select>
+ <div class="dims" id="dims"></div>
+</section>
+<section>
+ <h2>3. Your artwork</h2>
+ <ol class="steps"><li>Download the blank cut line for this size.</li><li>Put your design on it (Illustrator, CorelDRAW, Canva, Photoshop).</li><li>Save as PNG or JPG at the same size and upload it here.</li></ol>
+ <div class="row"><button type="button" id="tpl">Download blank cut line (SVG)</button></div>
+ <div class="row"><span class="btn pri">Upload your artwork<input type="file" id="sheet" accept="image/png,image/jpeg,image/webp,image/svg+xml"></span><button type="button" class="x" id="nosheet">Remove</button></div>
+ <p class="note" id="fsz"></p>
+</section>
+<section>
+ <h2>4. Material and quote</h2>
+ <div class="seg" id="mats"></div>
+ <div class="row" style="margin-top:12px"><div class="f" style="flex:1"><label for="qty">Quantity (min 100)</label><input type="number" id="qty" min="100" step="50" value="100"></div></div>
+ <button type="button" class="pri" id="quote" style="width:100%">Request a quote for this design</button>
+ <div id="done" role="status"></div>
+</section>
+<p class="note">Sample cut lines and sizes. Until you upload, a sample design is shown.</p>
+</aside>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const $=id=>document.getElementById(id);
+const EMB=window.parent!==window;
+if(EMB){const send=()=>parent.postMessage({ipack:'h',h:document.querySelector('main').getBoundingClientRect().bottom+scrollY+6},'*');const ro2=new ResizeObserver(send);ro2.observe(document.querySelector('main')||document.body);addEventListener('load',send)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+
+/* ---------- product cut lines ----------
+ Each node is one panel of the cut line, in mm, printed side facing you.
+ rect:[x0,y0,x1,y1] or poly:[[x,y],...]; hinge = fold line to its parent:
+ {x,y,ax:'x'|'y',a:degrees,s:start,e:end of fold animation}. inner = tucks inside. */
+const R=(x0,y0,x1,y1)=>({rect:[x0,y0,x1,y1]});
+function box(L,W,H){
+ const G=Math.min(15,L*.3),T=Math.min(16,W*.45),D=Math.min(W*.6,H*.45);
+ const dust=(x0,x1,y,dir)=>({poly:[[x0,y],[x0,y+dir*D*.75],[x0+W*.3,y+dir*D],[x1-2,y+dir*D],[x1,y+dir*3]],inner:1});
+ const tuck=(x0,x1,y,dir)=>({poly:[[x0,y],[x0+2,y+dir*T*.7],[x0+T*.5,y+dir*T],[x1-T*.5,y+dir*T],[x1-2,y+dir*T*.7],[x1,y]],inner:1});
+ const side=(x0,face)=>({...R(x0,0,x0+W,H),face,kids:[
+   {...dust(x0,x0+W,H,1),h:{x:x0,y:H,ax:'x',a:-90,s:.62,e:.76}},
+   {...dust(x0,x0+W,0,-1),h:{x:x0,y:0,ax:'x',a:90,s:.32,e:.46}}]});
+ const l=side(2*L+W,'left');
+ l.kids.push({poly:[[2*L+2*W,0],[2*L+2*W+G,5],[2*L+2*W+G,H-5],[2*L+2*W,H]],inner:1,h:{x:2*L+2*W,y:0,ax:'y',a:90,s:0,e:.28}});
+ const back={...R(L+W,0,2*L+W,H),face:'back',h:{x:L+W,y:0,ax:'y',a:90,s:0,e:.3},kids:[
+   {...l,h:{x:2*L+W,y:0,ax:'y',a:90,s:0,e:.3}},
+   {...R(L+W,H,2*L+W,H+W),face:'top',rot:180,h:{x:L+W,y:H,ax:'x',a:-90,s:.76,e:.92},kids:[
+     {...tuck(L+W,2*L+W,H+W,1),h:{x:L+W,y:H+W,ax:'x',a:-90,s:.82,e:1}}]}]};
+ const r=side(L,'right');r.kids.push(back);
+ return {...R(0,0,L,H),face:'front',kids:[
+  {...r,h:{x:L,y:0,ax:'y',a:90,s:0,e:.3}},
+  {...R(0,-W,L,0),face:'bottom',h:{x:0,y:0,ax:'x',a:90,s:.46,e:.6},kids:[
+    {...tuck(0,L,-W,-1),h:{x:0,y:-W,ax:'x',a:90,s:.5,e:.66}}]}]};
+}
+function bag(L,W,H){
+ const G=15;
+ const hd=(x0)=>({handle:[x0+L*.3,x0+L*.7,H]});
+ const left={...R(2*L+W,0,2*L+2*W,H),face:'side',h:{x:2*L+W,y:0,ax:'y',a:90,s:0,e:.5},kids:[
+  {poly:[[2*L+2*W,0],[2*L+2*W+G,5],[2*L+2*W+G,H-5],[2*L+2*W,H]],inner:1,h:{x:2*L+2*W,y:0,ax:'y',a:90,s:0,e:.45}}]};
+ const back={...R(L+W,0,2*L+W,H),...hd(L+W),face:'back',h:{x:L+W,y:0,ax:'y',a:90,s:0,e:.5},kids:[left]};
+ return {...R(0,0,L,H),...hd(0),face:'front',kids:[
+  {...R(L,0,L+W,H),face:'side',h:{x:L,y:0,ax:'y',a:90,s:0,e:.5},kids:[back]},
+  {...R(0,-W,L,0),face:'bottom',h:{x:0,y:0,ax:'x',a:90,s:.55,e:1}}]};
+}
+function courier(W,H,F){
+ const amp=Math.min(W,H)*.035;
+ const b=(u,v)=>u<=0||u>=1||v<=0||v>=1?0:amp*Math.sin(Math.PI*u)**.5*Math.sin(Math.PI*v)**.5;
+ return {...R(0,0,W,H),face:'front',disp:(x,y)=>b(x/W,y/H),kids:[
+  {...R(W,0,2*W,H),face:'back',disp:(x,y)=>b((x-W)/W,y/H),h:{x:W,y:0,ax:'y',a:180,s:0,e:.6},kids:[
+   {...R(W,H,2*W,H+F),face:'flap',rot:180,disp:(x,y)=>b((2*W-x)/W,(2*H-y)/H)+1.2,h:{x:W,y:H,ax:'x',a:-180,s:.6,e:1}}]}]};
+}
+const PRODUCTS={
+ box:{name:'Tuck-end box',dims:['Length','Width','Height'],make:box,
+  presets:[['Cosmetic / perfume',60,60,150],['Small product',100,60,140],['Cake slice',120,90,80],['Shoe-box size',300,180,110]],
+  faces:[['front','Front'],['back','Back'],['left','Left side'],['right','Right side'],['top','Top lid'],['bottom','Bottom']],
+  mats:[['White board','#f4f2ee',.75],['Kraft','#b98a5a',.85]],icon:'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>'},
+ bag:{name:'Carry bag',dims:['Width','Gusset','Height'],make:bag,
+  presets:[['Small',200,80,250],['Medium',250,100,330],['Large',320,120,420]],
+  faces:[['front','Front'],['back','Back'],['side','Sides'],['bottom','Bottom']],
+  mats:[['Kraft paper','#b98a5a',.9],['White paper','#f4f2ee',.8],['Non-woven','#eeeeee',1]],icon:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'},
+ courier:{name:'Poly courier bag',dims:['Width','Height','Flap'],make:courier,
+  presets:[['Small',190,250,40],['Medium',250,330,45],['Large',350,450,50]],
+  faces:[['front','Front'],['back','Back'],['flap','Flap']],
+  mats:[['Glossy poly','#3a3a40',.35],['Matte poly','#3a3a40',.8]],icon:'<path d="M5 4h14v17H5z"/><path d="M5 4l7 6 7-6"/>'}
+};
+
+/* ---------- state ---------- */
+const S={p:'box',d:[100,60,140],bg:'#ff2e63',logo:null,brand:'Your Brand',faces:{},sheet:null,mat:0,fold:1,spin:true};
+const img=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)});
+
+/* ---------- three.js scene ---------- */
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,4/3,1,20000);
+const ctl=new OrbitControls(cam,renderer.domElement);
+ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=2;ctl.enablePan=false;
+scene.add(new THREE.HemisphereLight(0xffffff,0x444455,1.6));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun,sun.target);
+const fill=new THREE.DirectionalLight(0xffffff,.8);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.35}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const wrap=new THREE.Group();scene.add(wrap);
+const tex=new THREE.CanvasTexture(document.createElement('canvas'));
+tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const outMat=new THREE.MeshStandardMaterial({map:tex,roughness:.6,side:THREE.FrontSide});
+const inMat=new THREE.MeshStandardMaterial({color:'#f4f2ee',roughness:.9,side:THREE.BackSide});
+const handleMat=new THREE.MeshStandardMaterial({color:'#222',roughness:.7});
+let tree,nodes=[],bounds,size=1;
+
+function walk(n,f,p){f(n,p);(n.kids||[]).forEach(k=>walk(k,f,n))}
+function pts(n){const r=n.rect;return r?[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]]:n.poly}
+function geo(n){
+ const [mx,my,MX,MY]=bounds,sw=MX-mx,sh=MY-my;let g;
+ if(n.rect&&n.disp){
+  const [x0,y0,x1,y1]=n.rect;g=new THREE.PlaneGeometry(x1-x0,y1-y0,40,40);g.translate((x0+x1)/2,(y0+y1)/2,0);
+  const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,n.disp(p.getX(i),p.getY(i)));
+ }else{
+  const s=new THREE.Shape(pts(n).map(([x,y])=>new THREE.Vector2(x,y)));g=new THREE.ShapeGeometry(s);
+  if(n.inner)g.translate(0,0,-.8);
+ }
+ const p=g.attributes.position,uv=g.attributes.uv;
+ for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)-mx)/sw,(p.getY(i)-my)/sh);
+ g.computeVertexNormals();return g;
+}
+function build(){
+ wrap.clear();nodes=[];
+ tree=PRODUCTS[S.p].make(...S.d);
+ let mx=1e9,my=1e9,MX=-1e9,MY=-1e9;
+ walk(tree,n=>pts(n).forEach(([x,y])=>{mx=Math.min(mx,x);my=Math.min(my,y);MX=Math.max(MX,x);MY=Math.max(MY,y)}));
+ bounds=[mx,my,MX,MY];
+ walk(tree,(n,par)=>{
+  const h=n.h||{x:0,y:0},ph=par?.h||{x:0,y:0};
+  n.g=new THREE.Group();n.g.position.set(h.x-(par?ph.x:0),h.y-(par?ph.y:0),0);
+  (par?par.g:wrap).add(n.g);
+  const g=geo(n);g.translate(-h.x,-h.y,0);
+  const a=new THREE.Mesh(g,outMat),b=new THREE.Mesh(g,inMat);a.castShadow=b.castShadow=true;n.g.add(a,b);
+  if(n.handle){
+   const [x0,x1,y]=n.handle,w=x1-x0,c=new THREE.CubicBezierCurve3(new THREE.Vector3(x0,y-12,1.5),new THREE.Vector3(x0-w*.05,y+w*.55,3),new THREE.Vector3(x1+w*.05,y+w*.55,3),new THREE.Vector3(x1,y-12,1.5));
+   const t=new THREE.Mesh(new THREE.TubeGeometry(c,40,S.p==='bag'?3:2.5,10),handleMat);t.position.set(-h.x,-h.y,0);t.castShadow=true;n.g.add(t);
+  }
+  nodes.push(n);
+ });
+ size=Math.max(MX-mx,MY-my);
+ compose();pose();frame(true);
+}
+function pose(){
+ for(const n of nodes){if(!n.h)continue;const {s=0,e=1,a,ax}=n.h;const t=ease(clamp((S.fold-s)/(e-s),0,1));
+  n.g.rotation.set(0,0,0);n.g.rotation[ax]=THREE.MathUtils.degToRad(a*t);}
+ wrap.position.set(0,0,0);wrap.updateMatrixWorld(true);
+ const bb=new THREE.Box3().setFromObject(wrap),c=bb.getCenter(new THREE.Vector3());
+ wrap.position.set(-c.x,-bb.min.y,-c.z);
+ ground.scale.setScalar(size*4);
+ const r=size;sun.position.set(r*.8,r*2,r*1.2);sun.target.position.set(0,0,0);
+ const sc=sun.shadow.camera;sc.left=sc.bottom=-r*1.2;sc.right=sc.top=r*1.2;sc.near=1;sc.far=r*6;sc.updateProjectionMatrix();
+ fill.position.set(-r,r*.5,-r);
+ ctl.target.set(0,(bb.max.y-bb.min.y)/2,0);
+}
+function frame(reset){
+ const bb=new THREE.Box3().setFromObject(wrap),s=bb.getSize(new THREE.Vector3()).length();
+ if(reset){const d=s/2/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*1.15;cam.position.copy(new THREE.Vector3(.5,.38,1).normalize().multiplyScalar(d)).add(ctl.target);}
+ cam.near=s/50;cam.far=s*30;cam.updateProjectionMatrix();
+}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();drawFlat()}
+new ResizeObserver(resize).observe(stage);
+
+/* ---------- print sheet (the texture) ---------- */
+const sheetCv=tex.image;
+function compose(){
+ const [mx,my,MX,MY]=bounds,k=2048/Math.max(MX-mx,MY-my);
+ const nw=Math.round((MX-mx)*k),nh=Math.round((MY-my)*k);if(nw!==sheetCv.width||nh!==sheetCv.height){sheetCv.width=nw;sheetCv.height=nh;tex.dispose()}
+ const c=sheetCv.getContext('2d');c.fillStyle=S.bg;c.fillRect(0,0,sheetCv.width,sheetCv.height);
+ if(S.sheet){c.drawImage(S.sheet,0,0,sheetCv.width,sheetCv.height);}
+ else for(const n of nodes){
+  if(!n.face||!n.rect)continue;
+  const [x0,y0,x1,y1]=n.rect,w=(x1-x0)*k,h=(y1-y0)*k;
+  c.save();c.translate((x0-mx)*k+w/2,(MY-y1)*k+h/2);if(n.rot)c.rotate(Math.PI);
+  const im=S.faces[n.face];
+  if(im){const q=Math.max(w/im.width,h/im.height);c.beginPath();c.rect(-w/2,-h/2,w,h);c.clip();c.drawImage(im,-im.width*q/2,-im.height*q/2,im.width*q,im.height*q);}
+  else{
+   const main=['front','back','top','flap'].includes(n.face),m=Math.min(w,h);
+   const txt=S.brand.trim(),fs=Math.min(m*(main?.16:.11),w*.8/Math.max(4,txt.length*.6));
+   let ly=0;
+   if(S.logo){const lw=m*(main?.55:.4),q=Math.min(lw/S.logo.width,lw/S.logo.height),iw=S.logo.width*q,ih=S.logo.height*q;
+    ly=txt&&main?-fs*.7:0;c.drawImage(S.logo,-iw/2,ly-ih/2,iw,ih);ly+=ih/2+fs*.9;}
+   if(txt&&(main||!S.logo)){c.fillStyle=contrast(S.bg);c.font=`800 ${fs}px Poppins,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,0,ly);}
+  }
+  c.restore();
+ }
+ tex.needsUpdate=true;drawFlat();
+ $('fsz').textContent=`Cut line size: ${Math.round(MX-mx)} × ${Math.round(MY-my)} mm. Export your artwork at exactly this size (the same page size as the blank cut line file), so it lines up.`;
+}
+function contrast(hex){const v=parseInt(hex.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#111':'#fff'}
+
+/* ---------- cut line view ---------- */
+const flat=$('flat');
+function drawFlat(){
+ if(!bounds||!stage.classList.contains('cut'))return;
+ const dpr=Math.min(devicePixelRatio,2),W=flat.clientWidth,H=flat.clientHeight;flat.width=W*dpr;flat.height=H*dpr;
+ const c=flat.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,W,H);
+ const [mx,my,MX,MY]=bounds,pad=40,k=Math.min((W-pad*2)/(MX-mx),(H-pad*2-30)/(MY-my)),ox=(W-(MX-mx)*k)/2,oy=(H-(MY-my)*k)/2;
+ const P=([x,y])=>[ox+(x-mx)*k,oy+(MY-y)*k];
+ c.save();c.beginPath();for(const n of nodes){pts(n).forEach((p,i)=>c[i?'lineTo':'moveTo'](...P(p)));c.closePath();}
+ c.clip();c.drawImage(sheetCv,ox,oy,(MX-mx)*k,(MY-my)*k);c.restore();
+ c.lineWidth=1.6;c.strokeStyle='#e0004d';
+ for(const n of nodes){c.beginPath();pts(n).forEach((p,i)=>c[i?'lineTo':'moveTo'](...P(p)));c.closePath();c.stroke();}
+ c.setLineDash([6,4]);c.strokeStyle='#1f6fff';c.lineWidth=2;
+ walk(tree,(n,par)=>{if(!n.h)return;const ps=pts(n),on=ps.filter(([x,y])=>n.h.ax==='y'?Math.abs(x-n.h.x)<.01:Math.abs(y-n.h.y)<.01);
+  if(on.length<2)return;const v=on.map(p=>n.h.ax==='y'?p[1]:p[0]),a=Math.min(...v),b=Math.max(...v);
+  c.beginPath();c.moveTo(...P(n.h.ax==='y'?[n.h.x,a]:[a,n.h.y]));c.lineTo(...P(n.h.ax==='y'?[n.h.x,b]:[b,n.h.y]));c.stroke();});
+ c.setLineDash([]);c.fillStyle='#333';c.font='600 13px Inter,sans-serif';c.textAlign='right';
+ c.fillText(`Flat size ${Math.round(MX-mx)} × ${Math.round(MY-my)} mm`,W-16,28);c.textAlign='left';
+ c.fillStyle='#e0004d';c.fillText('— cut',16,H-16);c.fillStyle='#1f6fff';c.fillText('- - fold',70,H-16);
+}
+
+function svgTpl(){
+ const [mx,my,MX,MY]=bounds,w=MX-mx,h=MY-my,P=([x,y])=>`${(x-mx).toFixed(2)},${(MY-y).toFixed(2)}`;
+ let cut='',fold='';
+ for(const n of nodes)cut+=`<polygon points="${pts(n).map(P).join(' ')}"/>`;
+ walk(tree,n=>{if(!n.h)return;const on=pts(n).filter(([x,y])=>n.h.ax==='y'?Math.abs(x-n.h.x)<.01:Math.abs(y-n.h.y)<.01);if(on.length<2)return;
+  const v=on.map(p=>n.h.ax==='y'?p[1]:p[0]),a=Math.min(...v),b=Math.max(...v),A=n.h.ax==='y'?[n.h.x,a]:[a,n.h.y],B=n.h.ax==='y'?[n.h.x,b]:[b,n.h.y];
+  fold+=`<line x1="${P(A).split(',')[0]}" y1="${P(A).split(',')[1]}" x2="${P(B).split(',')[0]}" y2="${P(B).split(',')[1]}"/>`});
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w.toFixed(2)}mm" height="${h.toFixed(2)}mm" viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}"><title>iPack ${PRODUCTS[S.p].name} ${S.d.join('x')} mm cut line</title><g id="cut" fill="none" stroke="#e0004d" stroke-width="0.3">${cut}</g><g id="fold" fill="none" stroke="#1f6fff" stroke-width="0.3" stroke-dasharray="2 1.2">${fold}</g></svg>`;
+}
+let dl=null;(async()=>{try{if(window.claude?.use)dl=await window.claude.use('downloads')}catch{}})();
+$('tpl').onclick=async()=>{const name=`ipack-${S.p}-${S.d.join('x')}mm-cutline.svg`;
+ if(dl){try{await dl.save({filename:name,data:svgTpl()})}catch{}return}
+ const u=URL.createObjectURL(new Blob([svgTpl()],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+/* ---------- UI ---------- */
+const prods=$('prods');
+prods.innerHTML=Object.entries(PRODUCTS).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="${k===S.p}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${p.icon}</svg>${p.name}</button>`).join('');
+prods.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.p=b.dataset.p;S.sheet=null;S.mat=0;S.d=PRODUCTS[S.p].presets[1]?.slice(1)||PRODUCTS[S.p].presets[0].slice(1);ui();build()};
+function ui(){
+ const P=PRODUCTS[S.p];
+ prods.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.p));
+ $('preset').innerHTML=P.presets.map((p,i)=>`<option value="${i}">${p[0]}: ${p.slice(1).join(' × ')}</option>`).join('')+'<option value="c">Custom size</option>';
+ const pi=P.presets.findIndex(p=>p.slice(1).join()===S.d.join());$('preset').value=pi<0?'c':pi;
+ $('dims').innerHTML=P.dims.map((d,i)=>`<div class="f"><label for="d${i}">${d}</label><input type="number" id="d${i}" min="10" max="1000" value="${S.d[i]}"></div>`).join('');
+ $('mats').innerHTML=P.mats.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===S.mat}">${m[0]}</button>`).join('');
+ mat();
+}
+function mat(){const m=PRODUCTS[S.p].mats[S.mat];inMat.color.set(m[1]);outMat.roughness=m[2];handleMat.color.set(S.p==='bag'&&S.mat===0?'#8a5f37':'#1b1b1f');
+ $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.mat))}
+$('mats').onclick=e=>{const b=e.target.closest('button');if(b){S.mat=+b.dataset.m;mat()}};
+$('preset').onchange=e=>{const v=e.target.value;if(v==='c')return;S.d=PRODUCTS[S.p].presets[v].slice(1);ui();build()};
+$('dims').oninput=()=>{const v=[0,1,2].map(i=>clamp(+$('d'+i).value||0,10,1000));if(v.some(x=>!x))return;S.d=v;$('preset').value='c';build()};
+$('sheet').onchange=async e=>{const f=e.target.files[0];if(f){S.sheet=await img(f);compose()}};
+$('nosheet').onclick=()=>{S.sheet=null;$('sheet').value='';compose()};
+$('fold').oninput=e=>{anim=null;S.fold=e.target.value/100;pose()};
+let anim=null;
+$('play').onclick=()=>{const to=S.fold>.5?0:1;anim={from:S.fold,to,t0:performance.now()};$('play').textContent=to?'Unfold it':'Fold it'};
+const syncPlay=()=>$('play').textContent=S.fold>.5?'Unfold it':'Fold it';
+$('spin').onclick=()=>{S.spin=!S.spin;ctl.autoRotate=S.spin;$('spin').textContent=S.spin?'Stop turning':'Turn it';$('spin').setAttribute('aria-pressed',S.spin)};
+const view=cut=>{stage.classList.toggle('cut',cut);$('v3d').setAttribute('aria-pressed',!cut);$('vcut').setAttribute('aria-pressed',cut);$('hint').textContent=cut?'Your design on the cut line':'Drag to rotate · scroll or pinch to zoom · drop your artwork here';drawFlat()};
+$('v3d').onclick=()=>view(false);$('vcut').onclick=()=>view(true);
+stage.addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('over')});
+stage.addEventListener('dragleave',()=>stage.classList.remove('over'));
+stage.addEventListener('drop',async e=>{e.preventDefault();stage.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){S.sheet=await img(f);compose()}});
+$('quote').onclick=()=>{const q=Math.max(100,+$('qty').value||100);$('qty').value=q;const P=PRODUCTS[S.p];
+ if(EMB){parent.postMessage({ipack:'quote',product:P.name,size:S.d.join(' × ')+' mm',mat:P.mats[S.mat][0],qty:q,art:!!S.sheet},'*');return}
+ const d=$('done');d.style.display='block';d.textContent=`${P.name}, ${S.d.join(' × ')} mm, ${P.mats[S.mat][0]}, ${q} pcs. Preview only: sending quotes from this page is not connected yet.`};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){S.spin=true;$('spin').click()}
+
+function loop(now){
+ if(anim){const t=clamp((now-anim.t0)/2200,0,1);S.fold=anim.from+(anim.to-anim.from)*t;$('fold').value=S.fold*100;pose();if(t>=1){anim=null;syncPlay()}}
+ ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop);
+}
+ui();build();resize();syncPlay();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
