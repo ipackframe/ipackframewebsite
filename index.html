@@ -506,7 +506,7 @@ h2.t{font-family:Poppins,Inter,sans-serif;font-weight:700}
 <div class="rph">
 <span class="rbtn ra"></span><span class="rbtn rb"></span><span class="rbtn rc"></span><span class="rbtn rp"></span>
 <div class="rscr" data-wbuild role="button" tabindex="0" aria-label="Create your digital wedding">
-<iframe class="rf" src="wedding/sage.html" title="Sample animated wedding website" tabindex="-1" loading="lazy"></iframe>
+<iframe class="rf" src="wedding/royal-red.html" title="Sample animated wedding website" tabindex="-1" loading="lazy"></iframe>
 <span class="risl"></span>
 <div class="rsb"><b>9:41</b><i><svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></i></div>
 <div class="rov">
@@ -1432,7 +1432,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#qvs').hidden)closeQ(
 const VIEWS=['home','ipack','iframe','wallpapers'],TITLES={home:'Pack & Frame',ipack:'iPack · Pack & Frame',iframe:'iFrame · Pack & Frame',wallpapers:'Wallpapers · Pack & Frame'};
 let curV='';
 const closeMenus=()=>document.querySelectorAll('.hdr.open').forEach(h=>{h.classList.remove('open');h.querySelector('.mb')?.setAttribute('aria-expanded',false)});
-const show=()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';closeMenus();if(v===curV)return;curV=v;
+const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,v=VIEWS.includes(h)?h:'home';closeMenus();if(v===curV)return;curV=v;
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.v!==v);document.title=TITLES[v];scrollTo(0,0)};
 addEventListener('hashchange',show);
 const jump=id=>{const el=document.getElementById(id);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))};
