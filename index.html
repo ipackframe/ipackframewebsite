@@ -501,23 +501,32 @@ h2.t{font-family:Poppins,Inter,sans-serif;font-weight:700}
 <div class="head" style="align-items:center"><div><p class="eb">Wedding</p><h2 class="t">Digital Wedding Invitations</h2></div></div>
 <div id="wtab" hidden></div><div id="wcardp" hidden></div>
 <div id="wweb" style="display:grid;gap:22px">
-<div class="aw aw2">
-<ul class="rchips" aria-hidden="true"><li>💌 Envelope reveal</li><li>⏳ Live countdown</li><li>📍 Venue map</li><li>✅ WhatsApp RSVP</li><li>🔗 Your link + QR</li></ul>
+<div class="dw">
+<div class="dwt">
+<span class="einv-tag">Wedding invitation on WhatsApp</span>
+<h3>Send your wedding card as a link</h3>
+<p class="dwl">Guests open it on their phone. They see your names, photos, date, venue map and a countdown, and reply on WhatsApp.</p>
+<p class="dwp">From <b>₹299</b> <span>· pay once · ready in minutes</span></p>
+<ol class="dws">
+<li><i>1</i><span><b>Pick a design</b>Muslim, Hindu or Christian</span></li>
+<li><i>2</i><span><b>Type your details</b>Names, date, venue, photos</span></li>
+<li><i>3</i><span><b>Share your link</b>On WhatsApp, with a QR code for print</span></li>
+</ol>
+<button type="button" class="btn dwgo" data-wbuild>Start my wedding card →</button>
+<p class="dwr">Or go straight to: <button type="button" class="lnk" data-wbuild data-wrelgo="muslim">Muslim</button> · <button type="button" class="lnk" data-wbuild data-wrelgo="hindu">Hindu</button> · <button type="button" class="lnk" data-wbuild data-wrelgo="christian">Christian</button> designs</p>
+</div>
+<div class="dwph">
 <div class="rph">
 <span class="rbtn ra"></span><span class="rbtn rb"></span><span class="rbtn rc"></span><span class="rbtn rp"></span>
-<div class="rscr" data-wbuild role="button" tabindex="0" aria-label="Create your digital wedding">
+<div class="rscr" data-wbuild role="button" tabindex="0" aria-label="See a sample digital wedding invitation and start yours">
 <iframe class="rf" src="wedding/royal-red.html" title="Sample animated wedding website" tabindex="-1" loading="lazy"></iframe>
 <span class="risl"></span>
 <div class="rsb"><b>9:41</b><i><svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></i></div>
-<div class="rov">
-<span class="einv-tag">New · Animated</span>
-<h3>Create your digital wedding</h3>
-<p>Your own wedding website, like this one. Share one link and QR with every guest.</p>
-<span class="btn rgo">Create now, it's quick →</span>
-<small>Muslim · Hindu · Christian designs</small>
+<div class="rov dwov"><span>👆 Live sample · tap to try</span></div>
 </div>
 </div>
 </div>
+<ul class="dwf" aria-label="What your guests get"><li>💌 Opens like an envelope</li><li>⏳ Countdown to the day</li><li>📍 Venue on Google Maps</li><li>✅ RSVP on WhatsApp</li><li>🔗 Link + QR code</li></ul>
 </div>
 <div class="einv" hidden><div><span class="einv-tag">E-invite</span><h3>Digital Wedding Invitation Website</h3><p>Your own wedding page with names, date and venue. Guests open it from one WhatsApp link, see the countdown, find the venue on the map and reply by RSVP.</p></div>
 <ul class="einv-f"><li><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></b>Live countdown</li><li><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></b>RSVP replies</li><li><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></b>Venue map</li><li><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></b>Photos &amp; music</li></ul></div>
@@ -1151,6 +1160,27 @@ addEventListener('hashchange',route);route();
 .lbF b{font:700 11px Inter;color:#3a2410}
 .kitb{display:inline-block;padding:3px 10px;border-radius:999px;background:#ff2e63;color:#fff;font:600 11.5px Poppins,Inter,sans-serif}
 .kitgo{background:#ff2e63;border-color:#ff2e63;color:#fff;justify-content:center;min-height:48px}
+
+/* simpler digital wedding intro 2026-12-17 */
+.dw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(22px,4vw,52px);border-radius:24px;background:linear-gradient(135deg,#fbf6ee,#f3e7d6);border:1px solid #ead9c0}
+.dwt{display:grid;gap:14px;justify-items:start;color:#3a0a1a}
+.dwt .einv-tag{margin:0}
+.dwt h3{margin:0!important;font:800 clamp(30px,4.2vw,46px)/1.08 Poppins,Inter,sans-serif!important;letter-spacing:-.02em;color:#3a0a1a!important}
+.dwl{margin:0!important;font-size:17px;line-height:1.5;color:#5a3a44!important;max-width:520px}
+.dwp{margin:0!important;font-size:17px;color:#3a0a1a!important}.dwp b{font-size:28px;color:var(--mar)}.dwp span{color:#7a5a62}
+.dws{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;width:100%;max-width:520px}
+.dws li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 6px 18px #3a0a1a12}
+.dws i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mar);color:#f6e3b4;font:700 16px Inter,sans-serif;font-style:normal}
+.dws span{display:grid;gap:2px;font-size:14.5px;color:#6a4a52}.dws b{font-size:16.5px;color:#3a0a1a}
+.dwgo{margin-top:6px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--mar)!important;color:#fff!important;border:0!important;font:700 17px Inter,sans-serif;box-shadow:0 12px 26px #7a123044;animation:rpulse 2.2s ease-in-out infinite}
+.dwgo:hover{background:#5c0d24!important}
+.dwr{margin:0!important;font-size:14.5px;color:#6a4a52!important}.dwr .lnk{font:inherit;font-weight:700;color:var(--mar);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dwph{display:flex;justify-content:center}
+.dwov{padding:0 0 26px!important;background:none!important;pointer-events:none}.dwov span{padding:9px 16px;border-radius:999px;background:#000a;color:#fff;font:600 13.5px Inter,sans-serif;backdrop-filter:blur(6px)}
+.dwf{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.dwf li{padding:9px 15px;border-radius:999px;background:#fff;color:#3a0a1a;font:600 13.5px Inter,sans-serif;box-shadow:0 6px 16px #3a0a1a14}
+@media(max-width:860px){.dw{grid-template-columns:1fr;padding:22px 16px;gap:22px}.dwt{justify-items:stretch;text-align:left}.dwt .einv-tag{justify-self:start}.dwgo{width:100%}.dwph .rph{width:min(250px,66vw);border-radius:42px;padding:8px}.dwph .rscr{border-radius:35px}.dwf{gap:8px}.dwf li{padding:7px 12px;font-size:12.5px}.dwl,.dwp{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.dwgo{animation:none}}
 </style>
 <script>
 {
@@ -1744,6 +1774,9 @@ if(document.readyState==='complete')collect();else addEventListener('load',colle
 /* keep ticking briefly after a reveal ends so the card joins the drift without a jump */
 
 })();
+</script>
+<script>/* open the wedding builder straight at a wedding type */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wrelgo]');if(!b)return;const r=b.dataset.wrelgo;setTimeout(()=>{const x=document.querySelector('.wrel [data-rel='+r+']');if(x)x.click()},60)});
 </script>
 </body>
 </html>
