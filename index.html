@@ -1190,18 +1190,18 @@ const weds=[{n:'Classic gold',p:1800,k:'classic'},{n:'Floral blush',p:1800,k:'fl
 /* ---------- wedding website builder ---------- */
 const F={pf:"'Playfair Display',serif",gv:"'Great Vibes',cursive",cg:"'Cormorant Garamond',serif",mc:"Marcellus,serif"};
 const nmS=t=>`font-family:${F[t.f]};font-style:${t.f==='pf'||t.f==='cg'?'italic':'normal'}${t.f==='gv'?';font-size:1.25em':''}`;
-const tpls=[{id:'classic',n:'Classic gold',s:'Classic',f:'pf',p:2999,hd:'linear-gradient(#fffaf0,#f3e7cc)',ink:'#6d5320',bg:'#fffdf7',ac:'#9a7b2f',fg:'#fff'},
-{id:'floral',n:'Floral blush',s:'Floral',f:'pf',p:3499,hd:'radial-gradient(circle at 14% 74%,#f4b6c6 0 10%,transparent 11%),radial-gradient(circle at 86% 82%,#f7cdd8 0 12%,transparent 13%),radial-gradient(circle at 58% 97%,#9cc5a8 0 8%,transparent 9%),#fff1f4',ink:'#8a1f45',bg:'#fff8fa',ac:'#a3264f',fg:'#fff'},
-{id:'royal',n:'Royal night',s:'Royal',f:'pf',p:3999,hd:'radial-gradient(circle at 50% 0,#4a0d22,#0d0d10 70%)',ink:'#f1d79a',bg:'#141416',ac:'#c9a54a',fg:'#141416'},
-{id:'kerala',n:'Kerala kasavu',s:'Traditional',f:'mc',p:3499,hd:'linear-gradient(#fffaf0 0 86%,#c9a54a 86% 90%,#fffaf0 90% 93%,#c9a54a 93% 95%,#fffaf0 95%)',ink:'#5a3d0c',bg:'#fffaf0',ac:'#b8902e',fg:'#fff'},
-{id:'nikah',n:'Nikah emerald',s:'Nikah',f:'mc',p:3499,hd:'radial-gradient(circle at 50% 112%,transparent 0 38%,#c9a54a 39% 41%,transparent 42%),linear-gradient(#0f3b33,#1f6b5a)',ink:'#f1d79a',bg:'#0f2b26',ac:'#c9a54a',fg:'#0f2b26'},
-{id:'church',n:'Church white',s:'Christian',f:'cg',p:2999,hd:'radial-gradient(circle at 50% 30%,#fff 0 30%,#dbe7f3 80%)',ink:'#24405e',bg:'#f7fafd',ac:'#3c6a99',fg:'#fff'},
-{id:'rose',n:'Rose script',s:'Floral',f:'gv',p:3299,hd:'linear-gradient(160deg,#fde2e4,#f7a8b8)',ink:'#7a1230',bg:'#fff7f9',ac:'#c8215d',fg:'#fff'},
-{id:'noir',n:'Black & maroon',s:'Royal',f:'pf',p:3999,hd:'linear-gradient(160deg,#0b0b0d,#4a0d22 70%,#7a1230)',ink:'#ffd6e0',bg:'#111114',ac:'#ff2e63',fg:'#fff'},
-{id:'ivory',n:'Minimal ivory',s:'Minimal',f:'cg',p:2499,hd:'linear-gradient(#fbfaf7,#f1eee8)',ink:'#222',bg:'#fff',ac:'#222',fg:'#fff'},
-{id:'haldi',n:'Marigold haldi',s:'Traditional',f:'gv',p:2999,hd:'radial-gradient(circle at 16% 76%,#ffb703 0 9%,transparent 10%),radial-gradient(circle at 84% 84%,#fb8500 0 10%,transparent 11%),radial-gradient(circle at 52% 98%,#ffb703 0 8%,transparent 9%),#fff3d6',ink:'#8a3b00',bg:'#fffaf0',ac:'#e76f00',fg:'#fff'},
-{id:'garden',n:'Botanical green',s:'Floral',f:'cg',p:3299,hd:'radial-gradient(ellipse 30% 40% at 6% 88%,#4f8a6b 0 98%,transparent),radial-gradient(ellipse 26% 36% at 96% 94%,#2f5d4a 0 98%,transparent),#eef3ec',ink:'#24453a',bg:'#f7faf6',ac:'#3f6b5a',fg:'#fff'},
-{id:'navy',n:'Royal navy',s:'Classic',f:'mc',p:3499,hd:'linear-gradient(#14213d,#1f3a68)',ink:'#f1d79a',bg:'#101a30',ac:'#c9a54a',fg:'#101a30'}];
+const tpls=[{id:'classic',n:'Classic gold',s:'Classic',f:'pf',p:299,hd:'linear-gradient(#fffaf0,#f3e7cc)',ink:'#6d5320',bg:'#fffdf7',ac:'#9a7b2f',fg:'#fff'},
+{id:'floral',n:'Floral blush',s:'Floral',f:'pf',p:349,hd:'radial-gradient(circle at 14% 74%,#f4b6c6 0 10%,transparent 11%),radial-gradient(circle at 86% 82%,#f7cdd8 0 12%,transparent 13%),radial-gradient(circle at 58% 97%,#9cc5a8 0 8%,transparent 9%),#fff1f4',ink:'#8a1f45',bg:'#fff8fa',ac:'#a3264f',fg:'#fff'},
+{id:'royal',n:'Royal night',s:'Royal',f:'pf',p:399,hd:'radial-gradient(circle at 50% 0,#4a0d22,#0d0d10 70%)',ink:'#f1d79a',bg:'#141416',ac:'#c9a54a',fg:'#141416'},
+{id:'kerala',n:'Kerala kasavu',s:'Traditional',f:'mc',p:349,hd:'linear-gradient(#fffaf0 0 86%,#c9a54a 86% 90%,#fffaf0 90% 93%,#c9a54a 93% 95%,#fffaf0 95%)',ink:'#5a3d0c',bg:'#fffaf0',ac:'#b8902e',fg:'#fff'},
+{id:'nikah',n:'Nikah emerald',s:'Nikah',f:'mc',p:349,hd:'radial-gradient(circle at 50% 112%,transparent 0 38%,#c9a54a 39% 41%,transparent 42%),linear-gradient(#0f3b33,#1f6b5a)',ink:'#f1d79a',bg:'#0f2b26',ac:'#c9a54a',fg:'#0f2b26'},
+{id:'church',n:'Church white',s:'Christian',f:'cg',p:299,hd:'radial-gradient(circle at 50% 30%,#fff 0 30%,#dbe7f3 80%)',ink:'#24405e',bg:'#f7fafd',ac:'#3c6a99',fg:'#fff'},
+{id:'rose',n:'Rose script',s:'Floral',f:'gv',p:329,hd:'linear-gradient(160deg,#fde2e4,#f7a8b8)',ink:'#7a1230',bg:'#fff7f9',ac:'#c8215d',fg:'#fff'},
+{id:'noir',n:'Black & maroon',s:'Royal',f:'pf',p:399,hd:'linear-gradient(160deg,#0b0b0d,#4a0d22 70%,#7a1230)',ink:'#ffd6e0',bg:'#111114',ac:'#ff2e63',fg:'#fff'},
+{id:'ivory',n:'Minimal ivory',s:'Minimal',f:'cg',p:249,hd:'linear-gradient(#fbfaf7,#f1eee8)',ink:'#222',bg:'#fff',ac:'#222',fg:'#fff'},
+{id:'haldi',n:'Marigold haldi',s:'Traditional',f:'gv',p:299,hd:'radial-gradient(circle at 16% 76%,#ffb703 0 9%,transparent 10%),radial-gradient(circle at 84% 84%,#fb8500 0 10%,transparent 11%),radial-gradient(circle at 52% 98%,#ffb703 0 8%,transparent 9%),#fff3d6',ink:'#8a3b00',bg:'#fffaf0',ac:'#e76f00',fg:'#fff'},
+{id:'garden',n:'Botanical green',s:'Floral',f:'cg',p:329,hd:'radial-gradient(ellipse 30% 40% at 6% 88%,#4f8a6b 0 98%,transparent),radial-gradient(ellipse 26% 36% at 96% 94%,#2f5d4a 0 98%,transparent),#eef3ec',ink:'#24453a',bg:'#f7faf6',ac:'#3f6b5a',fg:'#fff'},
+{id:'navy',n:'Royal navy',s:'Classic',f:'mc',p:349,hd:'linear-gradient(#14213d,#1f3a68)',ink:'#f1d79a',bg:'#101a30',ac:'#c9a54a',fg:'#101a30'}];
 let tp=0,wsf='All',wshow=8,wpi=0;const dt=new Date();dt.setMonth(dt.getMonth()+3);
 $('#wdt').value=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
 const feats=()=>[...document.querySelectorAll('#wfeat input:checked')].map(x=>x.value);
