@@ -1469,7 +1469,7 @@ const OFF=new Set((document.documentElement.dataset.off||'').split(/\s+/).filter
 const SOLO=(()=>{const m=/^\/(ipack|iframe|wallpapers)\/?$/.exec(location.pathname),x=document.documentElement.dataset.solo||(m&&m[1])||'';if(!VIEWS.includes(x)||x==='home')return '';document.documentElement.dataset.solo=x;return x})();
 const setShops=o=>{OFF.clear();['ipack','iframe','wallpapers'].forEach(k=>{if(o[k]===false)OFF.add(k)});const d=[...OFF].join(' ');if(d)document.documentElement.dataset.off=d;else delete document.documentElement.dataset.off;curV='';show()};
 const closeMenus=()=>document.querySelectorAll('.hdr.open').forEach(h=>{h.classList.remove('open');h.querySelector('.mb')?.setAttribute('aria-expanded',false)});
-const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,v=SOLO||(VIEWS.includes(h)&&!OFF.has(h)?h:'home');closeMenus();if(v===curV)return;curV=v;
+const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,so=SOLO&&!OFF.has(SOLO)?SOLO:'',v=so||(VIEWS.includes(h)&&!OFF.has(h)?h:'home');if(so)document.documentElement.dataset.solo=so;else delete document.documentElement.dataset.solo;closeMenus();if(v===curV)return;curV=v;
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.v!==v);document.title=TITLES[v];scrollTo(0,0)};
 addEventListener('hashchange',show);
 const jump=id=>{const el=document.getElementById(id);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))};
