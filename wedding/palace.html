@@ -154,10 +154,10 @@ const pose=(e)=>{const n=e._c.length,v=e._v,o=e._o,off=v<=0||o>=1;e.style.visibi
   let a=Math.min(1,Math.max(0,v*1.75-f*.75));a=1-Math.pow(1-a,3);let b=Math.min(1,Math.max(0,o*1.6-f*.6));b*=b;
   const A=e.dataset.b==='day'?.3:e.classList.contains('fit')?1:.6,q=(1-a)*A,x=q*wave(i+3)*.9+b*wave(i+9)*.5,y=q*(1.1+.5*wave(i+5))-b*(.9+.5*wave(i+7)),t=q*wave(i+1)*38-b*wave(i+2)*22;
   c.style.opacity=(a*(1-b)).toFixed(3);c.style.transform=a===1&&!b?'none':`translate(${x.toFixed(3)}em,${y.toFixed(3)}em) rotate(${t.toFixed(1)}deg) scale(${(1+.35*q).toFixed(3)})`})};
-const split=(e,s)=>{s=String(s);if(calm.matches){e.textContent=s;return}if(e._s===s)return;e._s=s;e.textContent='';
+const split=(e,s)=>{s=String(s);if(window.PFL)s=PFL.tr(s);if(calm.matches){e.textContent=s;return}if(e._s===s)return;e._s=s;e.textContent='';
  const h=document.createElement('span');h.className='sr';h.textContent=s;e.append(h);e._c=[];
  s.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){e.append(/\n/.test(w)?document.createElement('br'):' ');return}
-  const b=document.createElement('span');b.className='w';b.ariaHidden='true';
+  const b=document.createElement('span');b.className='w';b.ariaHidden='true';b.dataset.pflSkip='';
   for(const g of /^[\u0000-\u024f\u2010-\u2027]+$/.test(w)?[...w]:[w]){const c=document.createElement('span');c.className='ch';c.textContent=g;b.append(c);e._c.push(c)}e.append(b)});
  if(e._v===undefined){e._v=e._o=0;SP.push(e)}pose(e)};
 const letters=(n,dt)=>{const H=innerHeight,k=1-Math.exp(-dt*7),Y0=scrollY,left=G.max-Y0;
@@ -261,7 +261,8 @@ const reveal=t=>{const H=innerHeight;WIN.forEach((w,i)=>{const tp=w._y-scrollY;i
  if(i===2){$('c1').style.transform=`translateX(${(-78*sm(q,.45,1)+2.5*Math.sin(t*.25)).toFixed(2)}%)`;$('c2').style.transform=`translateX(${(82*sm(q,.45,1)+2.5*Math.sin(t*.21+2)).toFixed(2)}%)`;$('c1').style.opacity=$('c2').style.opacity=1-.55*sm(q,.6,1)}})};
 G.ok=1;const ro=new ResizeObserver(()=>{if(!st.clientWidth)return;size();fit();roll()});ro.observe(st);
 document.fonts?.ready.then(fit);history.scrollRestoration='manual';
-document.querySelectorAll('#s2 .tx>*,#s4 .tx>p:not(#sec),#s6 .fit,#s5 .sp').forEach(e=>{if(!e.classList.contains('rule')){e.classList.add('sp');if(!e.dataset.b)split(e,e.textContent)}});
+document.querySelectorAll('#s2 .tx>*,#s4 .tx>p:not(#sec),#s6 .fit,#s5 .sp').forEach(e=>{if(!e.classList.contains('rule')){e.classList.add('sp');if(!e.dataset.b){e.dataset.o=e.textContent;split(e,e.textContent)}}});
+window.PFLre=()=>document.querySelectorAll('[data-o]').forEach(e=>split(e,e.dataset.o));
 [...document.querySelectorAll('#s2 .sp')].forEach((e,i)=>e._d=[0,450,1100,1350,2000][i]);
 shut();draw();roll();requestAnimationFrame(tick);
 const PI=[...document.querySelectorAll('#w>img,.cl')];Promise.all(PI.map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>st.classList.add('ready'));setInterval(count,1000);
@@ -287,4 +288,5 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.da
 try{parent!==window&&parent.postMessage({type:'wed-ready'},location.origin)}catch(e){}
 }
 </script>
+<script src="lang.js"></script>
 </body></html>
