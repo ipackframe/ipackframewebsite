@@ -39,7 +39,7 @@ button{cursor:pointer}
 </style></head><body>
 <style>
 #s2 .tx{color:#123a2f;left:18%;width:64%;top:19%}
-#s3 .tx{color:#123a2f;left:25%;width:50%;top:22%}
+#s3 .tx{color:#123a2f;left:25%;width:50%;top:25%}
 #s4 .tx{color:#3d2a12;left:48%;width:43%;top:16.5%}
 #s4 #sec{left:30%;width:44%;top:67.5%;margin:0;font-variant-numeric:lining-nums}
 #s5 .tx{left:24%;width:54%;top:15%}
@@ -50,7 +50,12 @@ button{cursor:pointer}
 .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;will-change:transform}
 .win b{position:absolute;left:0;right:0;top:40%;text-align:center;font-weight:400;font-size:21cqw;line-height:1;color:#1d4a3d}
 #wm b{top:39%;font-size:17cqw;color:#6b5a35}
-#sC .tx{color:#123a2f;width:30.5%;top:61.6%}#sC .cg{left:12.8%}#sC .cb{left:58%}#sC .s{font-size:3.5cqw;line-height:1.3}
+#sC .tx{color:#123a2f;width:30.5%;top:65.5%}#sC .cg{left:12.8%}#sC .cb{left:58%}
+#sC #det{left:50%;width:calc(min(100vw,56.22svh)*.93);transform:translateX(-50%);top:87.6%;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:2.6cqw 1cqw;border:1px solid #b8924a;border-radius:2.5cqw;background:#fbf4e6f0;box-shadow:0 1.5cqw 5cqw #5a3f1240;overflow-wrap:break-word}
+#det>div{padding:0 1.8cqw}#det>div+div{border-left:1px solid #b8924a80}
+#det .dl{font-size:2.7cqw;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2c;font-weight:600;margin-bottom:.6cqw}
+#det .dn{font-size:4.2cqw;font-weight:600;line-height:1.22;margin-bottom:.9cqw}
+#det .s{font-size:3.5cqw;line-height:1.32}
 #sM .tx{left:17%;width:66%;top:59%}#sM .m{margin-top:1cqw}
 .cl{position:absolute;pointer-events:none;will-change:transform}#c1{width:88%;left:-8%;top:33%}#c2{width:74%;left:38%;top:13%}
 #more{container-type:inline-size;position:relative;padding:4px 9% 26px;text-align:center;background:linear-gradient(rgb(5,33,26),#06201a)}#more h2{margin:0 0 10px;font:400 10cqw/1.2 'Pinyon Script',cursive;color:#f0d596}#more>p:not(#made){margin:0 0 34px;font-size:4.9cqw;line-height:1.55;white-space:pre-line}#more #made{position:static}
@@ -111,8 +116,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 <span class="fit n" data-b="groom" data-z="18"></span><p class="m">&amp;</p><span class="fit n" data-b="bride" data-z="18"></span>
 <div class="rule"></div><p class="m" data-b="dlong"></p></div></section>
 <section class="sc" id="sC" aria-label="The couple" style="top:14.3024%"><div class="win" id="wg" style="left:10.426%;top:14.773%;width:34.894%;height:44.079%"><b class="n"></b><img hidden alt="Groom"></div><div class="win" id="wb" style="left:55.638%;top:14.773%;width:34.468%;height:44.079%"><b class="n"></b><img hidden alt="Bride"></div>
-<div class="tx cg"><p class="s" data-b="lg"></p><span class="fit n" data-one data-b="groom" data-z="9.6"></span><p class="s" data-b="gp"></p></div>
-<div class="tx cb"><p class="s" data-b="lb"></p><span class="fit n" data-one data-b="bride" data-z="9.6"></span><p class="s" data-b="bp"></p></div></section>
+<div class="tx cg"><span class="fit n" data-one data-b="groom" data-z="11"></span></div>
+<div class="tx cb"><span class="fit n" data-one data-b="bride" data-z="11"></span></div>
+<div class="tx" id="det"><div><p class="dl">The Groom</p><p class="dn" data-b="lg"></p><p class="s" data-b="gp"></p></div><div><p class="dl">The Bride</p><p class="dn" data-b="lb"></p><p class="s" data-b="bp"></p></div></div></section>
 <section class="sc" id="s3" aria-label="Sunlit marble arch" style="top:28.6047%"><div class="tx">
 <span class="fit" data-b="event" data-z="9"></span><div class="rule"></div>
 <p style="font-size:21cqw;line-height:1" data-b="day"></p><p class="m" data-b="my"></p><p class="s" data-b="wt"></p>
@@ -180,7 +186,7 @@ const draw=()=>{
  $('seal').textContent=ini(o.groom)+'·'+ini(o.bride);
  const l=v('maplink');$('map').href=/^https:\/\//i.test(l)?l:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.venue);
  $('map').hidden=!l&&!o.venue;$('cmp').hidden=!o.from;const rl=v('rmaplink');$('rmap').href=/^https:\/\//i.test(rl)?rl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.rvenue);$('rmap').hidden=!rl&&!o.rvenue;
- for(const k of['gp','bp']){const e=document.querySelector('#sC [data-b='+k+']'),n=o[k].length;e.style.fontSize=n>64?'2.7cqw':n>42?'3.05cqw':''}
+ for(const k of['gp','bp','lg','lb']){const e=document.querySelector('#det [data-b='+k+']'),n=o[k].length,L=k[0]==='l'?[34,24,'3.5cqw','3.9cqw']:[80,56,'3cqw','3.25cqw'];e.style.fontSize=n>L[0]?L[2]:n>L[1]?L[3]:''}
  count();fit()};
 const count=()=>{const a=String(V.date||'').split('-').map(Number),b=(V.time||'00:00').split(':').map(Number),ok=a.length===3;
  const s=ok?Math.max(0,Math.floor((new Date(a[0],a[1]-1,a[2],b[0],b[1])-Date.now())/1e3)):0,n=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60];
@@ -271,7 +277,7 @@ const okUrl=u=>typeof u==='string'&&(/^(blob:|https:\/\/|\/_blob\/)/.test(u)||/^
 const t1=(d,k)=>String(d[k]||'').trim(),joinC=(...a)=>a.filter(Boolean).join(', '),dmo=s=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return a?`${+a[3]} ${M[a[2]-1]}`:''};
 window.render=(d,o)=>{d=d||{};const s=k=>t1(d,k),city=s('city'),nv=s('nvenue'),wv=s('wvenue'),map=/^https:\/\//i.test(s('map'))?s('map'):'',story=s('story'),long=story.length>70;
  Object.assign(V,{groom:s('groom')||'Groom',bride:s('bride')||'Bride',date:s('date'),time:s('ntime'),venue:joinC(nv||wv||'Venue to be announced',city),maplink:nv&&wv&&nv!==wv?'':map,
-  gl:s('groomFull')||'Groom',bl:s('brideFull')||'Bride',gp:s('gpar')?'Son of '+joinC(s('gpar'),s('gfrom')):s('gfrom'),bp:s('bpar')?'Daughter of '+joinC(s('bpar'),s('bfrom')):s('bfrom'),
+  gl:s('groomFull')||'Groom',bl:s('brideFull')||'Bride',gp:s('gpar')?'Son of '+[s('gpar'),s('gfrom')].filter(Boolean).join('\n'):s('gfrom'),bp:s('bpar')?'Daughter of '+[s('bpar'),s('bfrom')].filter(Boolean).join('\n'):s('bfrom'),
   moon:'Written in the stars',story:long?'Two families, one beautiful day':story||'Two families, one beautiful day',
   rtitle:s('wtime')||wv?'Walima':'Celebrate with us',rtimei:s('wtime'),rvenue:joinC(wv||nv,city),rmaplink:map,
   extra:[s('mtime')&&'Mehendi '+tm(s('mtime')),s('dress')&&'Dress code: '+s('dress')].filter(Boolean).join('\n'),
