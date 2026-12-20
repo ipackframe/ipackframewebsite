@@ -4,7 +4,13 @@
 (()=>{
 const LS=['ml','ta','te','kn','hi','ar'],IX=Object.fromEntries(LS.map((l,i)=>[l,i]));
 const NM={en:'English',ml:'മലയാളം',ta:'தமிழ்',te:'తెలుగు',kn:'ಕನ್ನಡ',hi:'हिन्दी',ar:'العربية'};
-const FONT={ml:'Noto Serif Malayalam',ta:'Noto Serif Tamil',te:'Noto Serif Telugu',kn:'Noto Serif Kannada',hi:'Noto Serif Devanagari',ar:'Amiri'};
+const FONTS={en:[null,['Playfair Display','Playfair+Display:wght@400;700'],['Cormorant Garamond','Cormorant+Garamond:wght@400;600'],['Poppins','Poppins:wght@400;600']],
+ml:[['Noto Serif Malayalam','Noto+Serif+Malayalam:wght@400;700'],['Manjari','Manjari:wght@400;700'],['Gayathri','Gayathri:wght@400;700'],['Anek Malayalam','Anek+Malayalam:wght@400;600']],
+ta:[['Noto Serif Tamil','Noto+Serif+Tamil:wght@400;700'],['Mukta Malar','Mukta+Malar:wght@400;700'],['Hind Madurai','Hind+Madurai:wght@400;600'],['Catamaran','Catamaran:wght@400;700']],
+te:[['Noto Serif Telugu','Noto+Serif+Telugu:wght@400;700'],['Hind Guntur','Hind+Guntur:wght@400;600'],['Mandali','Mandali'],['Ramaraja','Ramaraja']],
+kn:[['Noto Serif Kannada','Noto+Serif+Kannada:wght@400;700'],['Baloo Tamma 2','Baloo+Tamma+2:wght@400;700'],['Hubballi','Hubballi'],['Anek Kannada','Anek+Kannada:wght@400;600']],
+hi:[['Noto Serif Devanagari','Noto+Serif+Devanagari:wght@400;700'],['Tiro Devanagari Hindi','Tiro+Devanagari+Hindi'],['Hind','Hind:wght@400;600'],['Mukta','Mukta:wght@400;700']],
+ar:[['Amiri','Amiri:wght@400;700'],['Noto Naskh Arabic','Noto+Naskh+Arabic:wght@400;700'],['Cairo','Cairo:wght@400;700'],['Tajawal','Tajawal:wght@400;700']]};
 /* whole phrases: english (lower case) -> [ml, ta, te, kn, hi, ar] */
 const T={
 'you have mail from':['നിങ്ങൾക്കൊരു ക്ഷണം','உங்களுக்கு ஒரு அழைப்பு','మీకు ఒక ఆహ్వానం','ನಿಮಗೊಂದು ಆಹ್ವಾನ','आपके लिए एक निमंत्रण','لديك دعوة من'],
@@ -43,7 +49,7 @@ const T={
 'families met':['കുടുംബങ്ങൾ കണ്ടു','குடும்பங்கள் சந்திப்பு','కుటుంబాల కలయిక','ಕುಟುಂಬಗಳ ಭೇಟಿ','परिवारों की मुलाक़ात','لقاء العائلتين'],
 'engaged':['വിവാഹ നിശ്ചയം','நிச்சயதார்த்தம்','నిశ్చితార్థం','ನಿಶ್ಚಿತಾರ್ಥ','सगाई','الخطوبة'],
 'the engagement':['വിവാഹ നിശ്ചയം','நிச்சயதார்த்தம்','నిశ్చితార్థం','ನಿಶ್ಚಿತಾರ್ಥ','सगाई','الخطوبة'],
-'counting down':['ദിവസങ്ങൾ എണ്ണുന്നു','நாட்களை எண்ணுகிறோம்','రోజులు లెక్కిస్తున్నాము','ದಿನಗಳ ಎಣಿಕೆ','उलटी गिनती','العد التنازلي'],
+'counting down':['കാത്തിരിപ്പ്','காத்திருப்பு','ఎదురుచూపు','ಕಾಯುವಿಕೆ','इंतज़ार','العد التنازلي'],
 'counting down to':['ഇനി ദിവസങ്ങൾ മാത്രം','இன்னும் சில நாட்களில்','ఇంకా కొన్ని రోజుల్లో','ಇನ್ನು ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ','उलटी गिनती','العد التنازلي إلى'],
 'counting the days':['ദിവസങ്ങൾ എണ്ണുന്നു','நாட்களை எண்ணுகிறோம்','రోజులు లెక్కిస్తున్నాము','ದಿನಗಳ ಎಣಿಕೆ','दिन गिन रहे हैं','نعدّ الأيام'],
 'until our blessed day':['ഞങ്ങളുടെ അനുഗൃഹീത ദിനം വരെ','எங்கள் ஆசீர்வதிக்கப்பட்ட நாள் வரை','మా శుభదినం వరకు','ನಮ್ಮ ಶುಭದಿನದವರೆಗೆ','हमारे शुभ दिन तक','حتى يومنا المبارك'],
@@ -163,6 +169,7 @@ const T={
 "we cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our son's wedding.":['ഞങ്ങളുടെ മകന്റെ വിവാഹ ശുഭമുഹൂർത്തത്തിൽ കുടുംബസമേതം പങ്കെടുത്ത് അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം അഭ്യർത്ഥിക്കുന്നു.','எங்கள் மகனின் திருமண சுப நிகழ்வில் தாங்கள் குடும்பத்துடன் வருகை தந்து ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.','మా కుమారుని వివాహ శుభ సందర్భంలో మీరు కుటుంబ సమేతంగా విచ్చేసి ఆశీర్వదించవలసిందిగా సాదరంగా ఆహ్వానిస్తున్నాము.','ನಮ್ಮ ಮಗನ ವಿವಾಹದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ ತಾವು ಕುಟುಂಬ ಸಮೇತ ಆಗಮಿಸಿ ಆಶೀರ್ವದಿಸಬೇಕೆಂದು ಆತ್ಮೀಯವಾಗಿ ಕೋರುತ್ತೇವೆ.','हमारे सुपुत्र के शुभ विवाह के अवसर पर आप सपरिवार पधारकर आशीर्वाद दें, ऐसी हमारी विनम्र प्रार्थना है।','يسعدنا دعوتكم مع العائلة والأصدقاء لحضور حفل زفاف ابننا ومشاركتنا الفرحة والدعاء.'],
 "we cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our wedding.":['ഞങ്ങളുടെ വിവാഹ ശുഭമുഹൂർത്തത്തിൽ കുടുംബസമേതം പങ്കെടുത്ത് അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം അഭ്യർത്ഥിക്കുന്നു.','எங்கள் திருமண சுப நிகழ்வில் தாங்கள் குடும்பத்துடன் வருகை தந்து ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.','మా వివాహ శుభ సందర్భంలో మీరు కుటుంబ సమేతంగా విచ్చేసి ఆశీర్వదించవలసిందిగా సాదరంగా ఆహ్వానిస్తున్నాము.','ನಮ್ಮ ವಿವಾಹದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ ತಾವು ಕುಟುಂಬ ಸಮೇತ ಆಗಮಿಸಿ ಆಶೀರ್ವದಿಸಬೇಕೆಂದು ಆತ್ಮೀಯವಾಗಿ ಕೋರುತ್ತೇವೆ.','हमारे शुभ विवाह के अवसर पर आप सपरिवार पधारकर आशीर्वाद दें, ऐसी हमारी विनम्र प्रार्थना है।','يسعدنا دعوتكم مع العائلة والأصدقاء لحضور حفل زفافنا ومشاركتنا الفرحة والدعاء.'],
 'with hearts full of joy and gratitude, we invite you to share in one of the most special days of our lives. your presence will make our celebration complete.':['ആഹ്ലാദവും നന്ദിയും നിറഞ്ഞ മനസ്സോടെ, ഞങ്ങളുടെ ജീവിതത്തിലെ ഏറ്റവും വിശേഷപ്പെട്ട ദിനത്തിലേക്ക് നിങ്ങളെ ക്ഷണിക്കുന്നു. നിങ്ങളുടെ സാന്നിധ്യം ഞങ്ങളുടെ ആഘോഷം പൂർണ്ണമാക്കും.','மகிழ்ச்சியும் நன்றியும் நிறைந்த உள்ளத்துடன், எங்கள் வாழ்வின் மிகச் சிறப்பான நாளில் பங்கேற்க உங்களை அழைக்கிறோம். உங்கள் வருகை எங்கள் கொண்டாட்டத்தை முழுமையாக்கும்.','ఆనందం, కృతజ్ఞతలతో నిండిన హృదయాలతో, మా జీవితంలోని అత్యంత ప్రత్యేకమైన రోజుకు మిమ్మల్ని ఆహ్వానిస్తున్నాము. మీ రాక మా వేడుకను సంపూర్ణం చేస్తుంది.','ಸಂತೋಷ ಮತ್ತು ಕೃತಜ್ಞತೆ ತುಂಬಿದ ಮನಸ್ಸಿನಿಂದ, ನಮ್ಮ ಬದುಕಿನ ಅತ್ಯಂತ ವಿಶೇಷ ದಿನಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ನಮ್ಮ ಸಂಭ್ರಮವನ್ನು ಪೂರ್ಣಗೊಳಿಸುತ್ತದೆ.','ख़ुशी और कृतज्ञता से भरे दिल से, हम आपको अपने जीवन के सबसे ख़ास दिन में आमंत्रित करते हैं। आपकी उपस्थिति हमारे उत्सव को पूर्ण करेगी।','بقلوب ملؤها الفرح والامتنان، ندعوكم لمشاركتنا أحد أجمل أيام حياتنا. حضوركم يكمل فرحتنا.'],
+'शुभ विवाह':['ശുഭ വിവാഹം','சுப விவாகம்','శుభ వివాహం','ಶುಭ ವಿವಾಹ','शुभ विवाह','زفاف سعيد'],
 'counting':['എണ്ണുന്നു','எண்ணுகிறோம்','లెక్కింపు','ಎಣಿಕೆ','गिनती','العد']
 };
 /* words replaced inside longer text (dates, events) */
@@ -226,25 +233,33 @@ function nodeTr(n){const p=n.parentElement;if(!p||SKIP.test(p.tagName)||p.closes
  if(t!==o){p.classList.add('pfl-t');if(/^\s*[A-Z]\s*[&·+]\s*[A-Z]\s*$/.test(o))p.classList.add('pfl-mono')}else if(st.cur==='en')p.classList.remove('pfl-t')}
 function attrTr(e){for(const a of ['placeholder']){if(!e.hasAttribute(a))continue;const k='pfl'+a;if(!e.dataset[k]||e.getAttribute(a)!==e.dataset[k+'t'])e.dataset[k]=e.getAttribute(a);const t=st.cur&&st.cur!=='en'?tr(e.dataset[k]):e.dataset[k];e.setAttribute(a,t);e.dataset[k+'t']=t}}
 function walk(root){busy=true;try{if(root.nodeType===3){nodeTr(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))nodeTr(n);if(root.querySelectorAll)root.querySelectorAll('[placeholder]').forEach(attrTr)}finally{busy=false}}
-const mo=new MutationObserver(ms=>{if(busy||!st.lang)return;busy=true;try{for(const m of ms){if(m.type==='characterData')nodeTr(m.target);else m.addedNodes.forEach(n=>{busy=false;walk(n);busy=true})}}finally{busy=false;mo.takeRecords()}});
+const mo=new MutationObserver(ms=>{if(busy||!st.lang)return;busy=true;try{for(const m of ms){if(m.type==='characterData')nodeTr(m.target);else m.addedNodes.forEach(n=>{busy=false;walk(n);busy=true})}}finally{busy=false;mo.takeRecords()}fit()});
 /* fonts, switch */
-function css(){if(document.getElementById('pflcss'))return;const s=document.createElement('style');s.id='pflcss';s.textContent=`html[data-pfl]:not([data-pfl=en]) [data-t=inviteMl]{display:none!important}.pfl-mono{font-size:.72em!important;white-space:nowrap}.pfl-t{letter-spacing:0!important;font-family:var(--pflf),serif!important}html[data-pfl=ar] .pfl-t{unicode-bidi:plaintext}.pflsw{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483000;display:flex;gap:2px;padding:3px;border-radius:999px;background:#000a;backdrop-filter:blur(6px);box-shadow:0 4px 14px #0004}.pflsw button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font:600 12.5px/1.2 system-ui,sans-serif;color:#fff;white-space:nowrap}.pflsw button[aria-pressed=true]{background:#fff;color:#111}.pflsw button:focus-visible{outline:2px solid #fff}`;document.head.appendChild(s)}
-function font(l){if(!FONT[l])return;const id='pflf-'+l;if(!document.getElementById(id)){const k=document.createElement('link');k.id=id;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+FONT[l].replace(/ /g,'+')+':wght@400;600;700&display=swap';document.head.appendChild(k)}document.documentElement.style.setProperty('--pflf',`"${FONT[l]}"`)}
+function css(){if(document.getElementById('pflcss'))return;const s=document.createElement('style');s.id='pflcss';s.textContent=`html[data-pfl]:not([data-pfl=en]) [data-t=inviteMl]{display:none!important}.pfl-mono{font-size:.72em!important;white-space:nowrap}.pfl-t{letter-spacing:0!important}html[data-pff] body *:not(svg):not(svg *):not(.pflsw):not(.pflsw *){font-family:var(--pflf),serif!important}html[data-pfl=ar] .pfl-t{unicode-bidi:plaintext}.pflsw{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483000;display:flex;gap:2px;padding:3px;border-radius:999px;background:#000a;backdrop-filter:blur(6px);box-shadow:0 4px 14px #0004}.pflsw button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font:600 12.5px/1.2 system-ui,sans-serif;color:#fff;white-space:nowrap}.pflsw button[aria-pressed=true]{background:#fff;color:#111}.pflsw button:focus-visible{outline:2px solid #fff}`;document.head.appendChild(s)}
+function font(l,n){const F=(FONTS[l]||[])[n|0],H=document.documentElement;if(!F){delete H.dataset.pff;H.style.removeProperty('--pflf');return}
+ const id='pflf-'+F[0].replace(/ /g,'');if(!document.getElementById(id)){const k=document.createElement('link');k.id=id;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+F[1]+'&display=swap';k.onload=()=>{document.fonts&&document.fonts.ready.then(fit)};document.head.appendChild(k)}
+ H.style.setProperty('--pflf',`"${F[0]}"`);H.dataset.pff=F[0]}
+/* keep translated text compact: scale down big lines a little, then shrink anything that still overflows its box */
+let ft=0;function fit(){clearTimeout(ft);ft=setTimeout(()=>{if(!st.lang||st.cur==='en')return;busy=true;try{for(const e of document.querySelectorAll('.pfl-t')){if(e.classList.contains('pfl-mono')||(e.parentElement&&e.parentElement.closest('.pfl-t')))continue;e.style.zoom='';e.style.fontWeight='';const fs=parseFloat(getComputedStyle(e).fontSize)||16;let z=fs>=40?.8:fs>=26?.86:fs>=15?.93:1;e.style.zoom=z;e.style.fontWeight=fs>=18?'700':'';
+ if(e.clientWidth>0)while(z>.56&&e.scrollWidth>e.clientWidth+1){z-=.05;e.style.zoom=z}}}finally{busy=false;mo.takeRecords()}},120)}
 function sw(){let b=document.querySelector('.pflsw');if(!st.bi||!st.lang){b&&b.remove();return}
  if(!b){b=document.createElement('div');b.className='pflsw';b.setAttribute('role','group');b.setAttribute('aria-label','Language');b.addEventListener('click',e=>{const x=e.target.closest('[data-l]');if(x)use(x.dataset.l,1)});document.body.appendChild(b)}
  b.innerHTML=[st.lang,'en'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${st.cur===l}">${NM[l]}</button>`).join('')}
-function use(l,re){st.cur=l;document.documentElement.dataset.pfl=l;document.documentElement.lang=l;if(l!=='en')font(l);walk(document.body);sw();if(window.PFLre)try{PFLre()}catch(e){}if(re&&last&&typeof window.render==='function'){try{window.render(last,{})}catch(e){}}try{dispatchEvent(new Event('resize'))}catch(e){}}
+function use(l,re){st.cur=l;document.documentElement.dataset.pfl=l;document.documentElement.lang=l;font(l,st.font);walk(document.body);sw();if(window.PFLre)try{PFLre()}catch(e){}if(re&&last&&typeof window.render==='function'){try{window.render(last,{})}catch(e){}}try{dispatchEvent(new Event('resize'))}catch(e){}fit()}
 function set(d){d=d||{};last=d;const l=IX[d.lang]!==undefined?d.lang:'';const L=d.L&&typeof d.L==='object'?d.L:{};
- const map=[];const add=(a,b)=>{a=String(a||'').trim();b=String(b||'').trim();if(a&&b&&a!==b)map.push([a,b])};
+ const SC={ml:/[\u0D00-\u0D7F]/,ta:/[\u0B80-\u0BFF]/,te:/[\u0C00-\u0C7F]/,kn:/[\u0C80-\u0CFF]/,hi:/[\u0900-\u097F]/,ar:/[\u0600-\u06FF]/},alien=v=>Object.keys(SC).some(k=>k!==l&&SC[k].test(v));
+ const map=[];const add=(a,b)=>{a=String(a||'').trim();b=String(b||'').trim();if(a&&b&&a!==b&&!alien(b))map.push([a,b])};
  for(const k in L){if(k==='bc'){const A=String(d.bc||'').split(/\n/),B=String(L.bc||'').split(/\n/);A.forEach((a,j)=>add(a,B[j]))}else add(d[k],L[k])}
  map.sort((a,b)=>b[0].length-a[0].length);
  const seg=s=>{try{return[...new Intl.Segmenter(l,{granularity:'grapheme'}).segment(s)][0].segment}catch(e){return s[0]}};
  const g=String(d.groom||'').trim(),b=String(d.bride||'').trim(),gL=String(L.groom||'').trim(),bL=String(L.bride||'').trim();
  const ini=g&&b&&gL&&bL&&g[0].toUpperCase()!==b[0].toUpperCase()?[[g[0].toUpperCase(),seg(gL)],[b[0].toUpperCase(),seg(bL)]]:[];
- const was=st.lang;st={lang:l,bi:!!d.bi&&!!l,cur:st.cur,map,ini};
- if(!l){if(was){st.cur='en';walk(document.body);st.lang='';sw();delete document.documentElement.dataset.pfl}return}
+ const was=st.lang;st={lang:l,bi:!!d.bi&&!!l,cur:st.cur,map,ini,font:Math.max(0,Math.min(3,parseInt(d.font)||0))};
+ if(!l){if(was){st.cur='en';walk(document.body);st.lang='';sw();delete document.documentElement.dataset.pfl}css();font('en',st.font);return}
  css();mo.observe(document.body,{subtree:true,childList:true,characterData:true});
  use(st.bi&&was===l&&st.cur?st.cur:l,1)}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data;if(m&&m.type==='wed')setTimeout(()=>set(m.data),0)});
-window.PFL={set,tr:s=>tr(s)};
+addEventListener('resize',()=>fit());
+try{const z=document.createElement('style');z.textContent='[data-t=inviteMl]{display:none!important}';document.head.appendChild(z)}catch(e){}
+window.PFL={FONTS,set,tr:s=>tr(s)};
 })();
