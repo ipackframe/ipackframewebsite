@@ -18,7 +18,9 @@ async function init(env) {
 }
 function same(a, b) { if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
 async function sha(s) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
-const isAdmin = (req, env) => !!env.ADMIN_PASS && same(req.headers.get('x-admin') || '', env.ADMIN_PASS);
+// TEMPORARY (test preview only, remove before merging to main): no password while ADMIN_PASS is not set, only on this branch's preview address.
+const TEST_HOST = 'claude-project-thread-aapfse.ipackframewebsite.pages.dev';
+const isAdmin = (req, env) => (!env.ADMIN_PASS && new URL(req.url).hostname === TEST_HOST) || (!!env.ADMIN_PASS && same(req.headers.get('x-admin') || '', env.ADMIN_PASS));
 function path(p) { const m = /^([a-z]+)\/([A-Za-z0-9_-]{1,120})$/.exec(p || ''); return m && COLS[m[1]] ? [m[1], m[2]] : null; }
 const newId = () => Date.now().toString(36) + crypto.randomUUID().replace(/-/g, '').slice(0, 12);
 async function getDoc(env, c, i) { return env.DB.prepare('SELECT data, ekey FROM docs WHERE col=? AND id=?').bind(c, i).first(); }

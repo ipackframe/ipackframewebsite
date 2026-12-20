@@ -45,7 +45,7 @@ let loginP = null;
 function login() {
   if (loginP) return loginP;
   loginP = (async () => {
-    if (pass) { try { await call('POST', '/api/login'); return } catch (e) { pass = '' } }
+    try { await call('POST', '/api/login'); return } catch (e) { pass = '' }
     await new Promise(res => { const go = () => { if (document.body) res(); else setTimeout(go, 30) }; go() });
     return new Promise(res => {
       const w = document.createElement('div');
