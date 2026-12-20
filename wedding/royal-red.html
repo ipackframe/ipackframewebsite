@@ -41,7 +41,7 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellips
 .divider{display:block;margin:0 auto;width:calc(var(--u)*34);height:calc(var(--u)*3)}
 
 /* hero */
-.hero .pre{font-style:italic;font-size:calc(var(--u)*3.9);color:#7a1a22;letter-spacing:.04em}
+.hero .pre{font-style:italic;font-size:calc(var(--u)*3.9);color:#7a1a22;letter-spacing:.04em;white-space:normal;max-width:calc(var(--u)*62);margin:0 auto;line-height:1.3}
 .hero .gold{background:linear-gradient(170deg,#5e3a0a 0%,#a8781f 30%,#e2bb62 48%,#9c6c17 66%,#6b450c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(255,250,235,.9)) drop-shadow(0 2px 6px rgba(120,70,10,.25))}
 .hero .name{font-family:'Cinzel',serif;font-weight:500;font-size:calc(var(--u)*10.5);letter-spacing:.06em;line-height:1.05}
 .hero .amp{font-size:calc(var(--u)*12);margin:calc(var(--u)*-1) 0 calc(var(--u)*-1.5)}
@@ -222,7 +222,7 @@ body:not(.reveal) #app *{animation-play-state:paused!important}
         <div class="glint" style="left:50%;top:18%"></div><div class="glint" style="left:44%;top:14%;animation-delay:1.1s"></div><div class="glint" style="left:57%;top:15.5%;animation-delay:2s"></div>
         <div class="fountain"></div>
         <div class="abs" style="top:30%">
-          <div class="rv pre">Together with their families</div>
+          <div class="rv pre" data-k="welcome"></div>
           <div class="rv name gold" data-k="groom"></div>
           <div class="rv hfam" data-k="gfam"></div>
           <div class="rv amp script gold">weds</div>
@@ -308,6 +308,7 @@ body:not(.reveal) #app *{animation-play-state:paused!important}
           <div class="rv v-title script">The Venue</div>
           <div class="rv v-name" data-k="venueName"></div>
           <div class="rv v-addr" data-k="venueAddr"></div>
+          <div class="rv v-addr nt" data-k="note" style="font-style:italic;margin-top:calc(var(--u)*2)"></div>
           <div class="rv"><a class="btn" id="maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>GOOGLE MAPS</a></div>
         </div>
       </div>
@@ -356,6 +357,8 @@ const CONFIG = {
   hashtag: "#ANNAWEDSJOSEPH",
   gfam: "Son of George Varghese & Mary\nPuthenpurackal, Kottayam",
   bfam: "Daughter of Thomas Mathew & Elsy\nKizhakkethil, Pathanamthitta",
+  welcome: "Together with their families",
+  note: "",
   coupleNames: "Anna & Joseph",
   coupleLine: "Two souls, one beautiful forever",
   couplePhoto: ""            // transparent PNG of the couple, e.g. "couple.png" (leave "" to show the empty slot)
@@ -404,9 +407,9 @@ function render(d,o){
   const venue=(d.nvenue||d.wvenue||'').trim(),city=(d.city||'').trim();
   if(venue)CONFIG.venueName=venue;
   CONFIG.venueAddr=city||'';
+  CONFIG.welcome=(d.welcome||'').trim()||'Together with their families';CONFIG.note=(d.note||'').trim();
   CONFIG.mapsUrl=(okUrl(d.map)&&/^https:/.test(d.map))?d.map:'https://maps.google.com/?q='+encodeURIComponent((venue+' '+city).trim()||CONFIG.venueName);
   if(d.wa)CONFIG.whatsapp=String(d.wa).replace(/\D/g,'')||CONFIG.whatsapp;
-  if(d.story)CONFIG.welcomeText=d.story;
   const fam=[d.gpar,d.bpar].map(x=>(x||'').trim()).filter(Boolean);
   if(fam.length)CONFIG.families=fam.join('\n').toUpperCase();
   const t=k=>(d[k]||'').trim(),line=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n');

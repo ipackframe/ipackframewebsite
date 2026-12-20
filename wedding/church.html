@@ -159,6 +159,7 @@ a.b.full{background:var(--ivory);border-color:var(--ivory);color:var(--pale)}
 #hall{width:min(74vw,330px);aspect-ratio:320/190;margin:34px 0 16px}
 #s5 .v{font-size:29px;line-height:1.15;font-weight:600}
 #s5 dl{margin:14px 0 22px;display:grid;grid-template-columns:auto auto;gap:2px 18px;text-align:start}
+#s5 .nt{white-space:pre-line;max-width:20em;margin-top:14px;font-style:italic}#s5 .nt:empty{display:none}
 #s5 dt{color:var(--soft)}#s5 dd{margin:0;font-weight:600}
 </style>
 <section id="s5">
@@ -166,9 +167,10 @@ a.b.full{background:var(--ivory);border-color:var(--ivory);color:var(--pale)}
   <h2 id="dt" class="st" data-t="dateNumber"></h2>
   <p class="d f" data-t="monthYear"></p>
   <div id="hall" aria-hidden="true"></div>
+  <dl class="f"><dt data-r="ceremony">Wedding</dt><dd data-r="ceremony" data-t="ceremony"></dd><dt data-r="reception">Reception</dt><dd data-r="reception" data-t="reception"></dd></dl>
   <p class="v f" data-t="venue"></p>
   <p class="f" data-t="place"></p>
-  <dl class="f"><dt data-r="ceremony">Wedding</dt><dd data-r="ceremony" data-t="ceremony"></dd><dt data-r="reception">Reception</dt><dd data-r="reception" data-t="reception"></dd></dl>
+  <p class="f nt" data-t="note"></p>
   <p class="f" data-t="receptionAt" data-r="receptionAt"></p>
   <a class="b f" id="map" target="_blank" rel="noopener">Open in Google Maps</a>
 </section>
@@ -462,7 +464,8 @@ const tm=t=>{const v=hm(t);if(!v)return '';const[h,mi]=v;return h===12&&!mi?'12 
 const iso=(ds,t)=>`${ds}T${t||'10:30'}:00+05:30`;
 const dmo=s=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return a?`${+a[3]} ${M[a[2]-1]}`:''};
 window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'),groom=s('groom');
-  Object.assign(C,DEF);C.receptionAt='';
+  Object.assign(C,DEF);
+  if(s('welcome'))C.invite=s('welcome');C.note=s('note');C.receptionAt='';
   if(bride)C.bride=bride;if(groom)C.groom=groom;
   if(bride||groom){C.sample=false;C.monogram=`${[...C.bride][0]||''} & ${[...C.groom][0]||''}`.toUpperCase();
     const fam=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n');

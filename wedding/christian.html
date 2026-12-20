@@ -103,6 +103,7 @@ body.lock{overflow:hidden}
 .hero h1 em{display:block;font:italic 500 26px 'Cormorant Garamond',serif;color:var(--gold);margin:16px 0 6px}
 .hero h1 .fm{display:block;font:500 18px/1.45 'Cormorant Garamond',serif;color:var(--ink);white-space:pre-line;margin:10px auto 0;max-width:24em}.hero h1 .fm:empty{display:none}
 .hero h1>span{display:block}
+.hero .tl{margin:0 0 6px;font-size:13px}.hero .nt{font-size:18px;margin:12px auto 0;max-width:30em;white-space:pre-line}.hero .nt:empty{display:none}
 .hero .dt{display:flex;align-items:center;justify-content:center;gap:18px;margin:28px 0 8px}
 .hero .dt b{font:400 56px/1 'Cormorant Garamond',serif;color:var(--sdk)}
 .hero .dt span{border-block:1px solid var(--line);padding:6px 16px}
@@ -126,10 +127,12 @@ body.lock{overflow:hidden}
   <div class="inner">
     <svg class="sprig" data-r="b"><use href="#sprig"/></svg>
     <p class="bis" lang="en" data-r style="--d:.1s">“Two are better than one.”</p>
-    <p class="cap" data-r style="--d:.25s">Together with their families<br>request the honour of your presence at the marriage of</p>
+    <p class="cap" data-r style="--d:.25s" data-k="welcome">Together with their families<br>request the honour of your presence at the marriage of</p>
     <h1 data-r="z" style="--d:.45s"><span data-k="groom">Joel</span><small class="fm" data-k="gfam"></small><em>weds</em><span data-k="bride">Anna</span><small class="fm" data-k="bfam"></small></h1>
     <div class="dt" data-r style="--d:.7s"><span class="cap" data-k="dday">Sunday</span><b data-k="dnum">21</b><span class="cap" data-k="dmy">March 2027</span></div>
+    <p class="cap tl" data-r style="--d:.8s" data-k="tline">Holy Matrimony · 11:00 AM</p>
     <p class="it" data-r style="font-size:21px;margin:0;--d:.85s" data-k="vline">Lakeview Convention Centre · Kozhikode</p>
+    <p class="it nt" data-k="note"></p>
     <p id="smp" style="font-size:13px;opacity:.6;margin:10px 0 0" data-r>Sample details — every name, date and photo is a placeholder</p>
     <div class="scrl"><span class="cap" style="font-size:10px">Scroll</span><i></i></div>
   </div>
@@ -148,8 +151,7 @@ body.lock{overflow:hidden}
 .q .hd{width:30px;height:28px;margin:0 auto;display:block}
 </style>
 <div class="q"><div class="g">
-  <a href="#story" data-r style="--d:0s"><svg class="hd" viewBox="0 0 92 84"><path d="M46 80C20 62 2 46 2 26 2 12 13 2 26 2c9 0 16 5 20 12C50 7 57 2 66 2c13 0 24 10 24 24 0 20-18 36-44 54z" fill="#e9dcb8"/></svg><h3>Our Story</h3><span class="cap" style="font-size:10px">Click here</span></a>
-  <a href="#details" data-r style="--d:.12s"><svg class="hd" viewBox="0 0 92 84"><path d="M46 80C20 62 2 46 2 26 2 12 13 2 26 2c9 0 16 5 20 12C50 7 57 2 66 2c13 0 24 10 24 24 0 20-18 36-44 54z" fill="#e9dcb8"/></svg><h3>The Details</h3><span class="cap" style="font-size:10px">Click here</span></a>
+  <a href="#details" data-r style="--d:0s"><svg class="hd" viewBox="0 0 92 84"><path d="M46 80C20 62 2 46 2 26 2 12 13 2 26 2c9 0 16 5 20 12C50 7 57 2 66 2c13 0 24 10 24 24 0 20-18 36-44 54z" fill="#e9dcb8"/></svg><h3>The Details</h3><span class="cap" style="font-size:10px">Click here</span></a>
   <a href="#rsvp" data-r style="--d:.24s"><svg class="hd" viewBox="0 0 92 84"><path d="M46 80C20 62 2 46 2 26 2 12 13 2 26 2c9 0 16 5 20 12C50 7 57 2 66 2c13 0 24 10 24 24 0 20-18 36-44 54z" fill="#e9dcb8"/></svg><h3>Kindly RSVP</h3><span class="cap" style="font-size:10px">Click here</span></a>
 </div></div>
 
@@ -168,15 +170,7 @@ body.lock{overflow:hidden}
 </style>
 <section id="story"><div class="shade" data-shade style="position:absolute"></div><div class="w">
   <svg class="sprig" style="color:var(--ivory)" data-r="b"><use href="#sprig"/></svg>
-  <h2 data-r>Our Love Story</h2>
   <div class="lace" data-r="z"><div class="ph" data-p=".08" data-ph="couple">COUPLE PHOTO</div></div>
-  <p class="it" style="font-size:22px" data-r data-k="story">What began as a chance meeting at a friend’s wedding turned into long conversations, shared duas and a quiet certainty that this was written.</p>
-  <p data-r id="story2">Two families met over chai, blessings were given, and Alhamdulillah, the rest is our story still being written. We would love for you to witness its next chapter.</p>
-  <div class="mil" id="mil">
-    <div data-r style="--d:0s"><b>2023</b><span class="cap" style="font-size:11px">First met</span></div>
-    <div data-r style="--d:.15s"><b>2025</b><span class="cap" style="font-size:11px">Families met</span></div>
-    <div data-r style="--d:.3s"><b>2026</b><span class="cap" style="font-size:11px">Engaged</span></div>
-  </div>
   <div class="sig" data-r data-k="names">Joel &amp; Anna</div>
 </div></section>
 
@@ -390,10 +384,11 @@ function render(d,o){
  }
  const city=(d.city||'').trim();setK('city',city);
  const mainV=(d.wvenue||d.nvenue||'').trim();setK('vline',[mainV,city].filter(Boolean).join(' · '));
- setK('ntime',fmtT(d.ntime));setK('nvenue',d.nvenue||'');setK('wtime',fmtT(d.wtime));setK('wvenue',d.wvenue||'');
+ setK('tline','Holy Matrimony · '+fmtT(d.ntime||'11:00'));setK('note',(d.note||'').trim());if((d.welcome||'').trim())setK('welcome',d.welcome.trim());
+ setK('vline',[(d.nvenue||d.wvenue||'').trim(),city].filter(Boolean).join(' · '));setK('ntime',fmtT(d.ntime));setK('nvenue',d.nvenue||'');setK('wtime',fmtT(d.wtime));setK('wvenue',d.wvenue||'');
  setK('dress',d.dress||'Modest formal');
  const rb=pDate(d.rsvpBy);setK('rsvpby',rb?rb.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'the wedding');
- if(d.story){setK('story',d.story);document.getElementById('story2').hidden=true;document.getElementById('mil').hidden=true}
+
  const ml=document.getElementById('maplink');if(okUrl(d.map)&&/^https:/.test(d.map))ml.href=d.map;else if(mainV)ml.href='https://maps.google.com/?q='+encodeURIComponent(mainV+' '+city);
  const ph=d.photos||{};
  document.querySelectorAll('[data-ph]').forEach(el=>{const u=ph[el.dataset.ph];if(okUrl(u)){el.style.background=`center/cover no-repeat url("${u.replace(/"/g,'%22')}")`;el.textContent=''}});

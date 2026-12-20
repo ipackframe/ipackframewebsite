@@ -182,7 +182,7 @@ main{background:#e9cdf7}
 @keyframes tw{from{opacity:.1;transform:scale(.5)}to{opacity:1;transform:scale(1.25)}}
 </style>
 <section id="s6"><div id="md"><img src="oj/img/6-mandapam.webp" alt="An open-air mandapam covered in lavender flowers"></div>
-  <div class="txt hd"><h3 class="r" data-c="venueTitle"></h3><h2 class="r" style="--d:.2s"><span class="gl" data-c="venue"></span></h2><svg class="or r" style="--d:.5s" viewBox="0 0 150 16" aria-hidden="true"><use href="#orn"/></svg><p class="r" style="--d:.35s" data-c="place"></p></div>
+  <div class="txt hd"><h3 class="r" data-c="venueTitle"></h3><h2 class="r" style="--d:.2s"><span class="gl" data-c="venue"></span></h2><svg class="or r" style="--d:.5s" viewBox="0 0 150 16" aria-hidden="true"><use href="#orn"/></svg><p class="r" style="--d:.35s" data-c="place"></p><p class="r nt" style="--d:.45s;font-style:italic;margin-top:8px" data-c="note"></p></div>
   <div class="txt"><div id="ev"></div><nav><a class="b" id="map" target="_blank" rel="noopener">Open in Maps</a><a class="b" id="cal" target="_blank" rel="noopener">Add to calendar</a></nav></div></section>
 
 <style>
@@ -463,6 +463,7 @@ window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'
   const gp=s('gpar'),bp=s('bpar'),gf=s('gfrom'),bf=s('bfrom');
   C.groomFamily=[s('groomFull')!==C.groom&&s('groomFull'),gp&&'Son of '+gp,gf].filter(Boolean);C.brideFamily=[s('brideFull')!==C.bride&&s('brideFull'),bp&&'Daughter of '+bp,bf].filter(Boolean);
   C.hosts=gp;C.hostsHome=gf;if(!gp)C.invite="We cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our wedding."}
+ C.note=s('note');if(s('welcome'))C.invite=s('welcome');
  const ds=/^\d{4}-\d\d-\d\d$/.test(s('date'))&&!isNaN(new Date(s('date')))?s('date'):'';
  const nv=s('nvenue'),wv=s('wvenue'),city=s('city'),nt=hm(s('ntime'))?s('ntime'):'',wt=hm(s('wtime'))?s('wtime'):'';
  if(ds){const[y,mo,da]=ds.split('-').map(Number),dt=new Date(Date.UTC(y,mo-1,da));C.dayText=WD[dt.getUTCDay()];C.dateText=da+' '+M[mo-1];C.yearText=String(y);
@@ -478,7 +479,7 @@ window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'
  C.phones=C.whatsapp?[C.whatsapp]:[];
  const bc=(Array.isArray(d.bc)?d.bc:String(d.bc||'').split(/\n/)).map(x=>String(x).trim()).filter(Boolean).slice(0,8);
  if(bc.length)C.wishes='With best compliments, '+bc.join(', ');
- if(s('story'))C.invite=s('story');
+
  const P=d.photos||{},ph=[['couple','cloth'],['p1','garden'],['p2','cloth']].filter(([k])=>okUrl(P[k])).map(([k,f])=>({src:P[k],surface:f,focus:'50% 30%'}));
  if(ph.length)C.photos=ph;
  apply();

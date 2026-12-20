@@ -78,20 +78,28 @@ body.lock{overflow:hidden}
 .bism{font:400 clamp(26px,6vw,36px)/1.6 Amiri,serif;color:var(--gold2);direction:rtl;margin:0}
 .hero .inv{font:italic 400 19px 'Cormorant Garamond',serif;margin:18px 0 6px;opacity:.9}
 .hero h1{font:400 clamp(64px,15vw,112px)/.95 'Pinyon Script',cursive;color:var(--gold2);margin:12px 0}
-.hero h1 i{display:block;font:italic 400 .32em 'Cormorant Garamond',serif;color:#efe6d2;margin:4px 0 8px}
+.hero h1 i{display:block;font:italic 500 26px 'Cormorant Garamond',serif;color:var(--gold2);margin:16px 0 6px}
 .hero .d{font:500 14px Jost,sans-serif;letter-spacing:.22em;margin:20px 0 4px}
 .hero .v{font:italic 400 20px 'Cormorant Garamond',serif;opacity:.85;margin:0 0 28px}
+.hero .tl{margin:6px 0 10px;font-size:13px}.hero .nt{margin:-16px auto 28px;max-width:30em;white-space:pre-line;font-size:18px}.hero .nt:empty{display:none}
+.hero h1>span{display:block}.hero h1 .fm{display:block;font:400 18px/1.45 'Cormorant Garamond',serif;color:#efe6d2;white-space:pre-line;margin:10px auto 0;max-width:24em}.hero h1 .fm:empty{display:none}
 .note{font-size:13px;opacity:.6;margin:18px 0 0}
 </style>
 <header class="hero">
   <svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#geo)"/></svg>
   <div class="arch">
     <p class="bism" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-    <p class="inv">In the name of Allah, the Most Gracious, the Most Merciful,<br>together with our families we invite you to the Nikah of</p>
-    <h1><span data-k="groom">Aman</span> <i>&amp;</i> <span data-k="bride">Hiba</span></h1>
+    <p class="inv" data-k="welcome">In the name of Allah, the Most Gracious, the Most Merciful,<br>together with our families we invite you to the Nikah of</p>
+    <h1><span data-k="groom">Aman</span><small class="fm" data-k="gfam">Muhammed Aman
+Son of Abdul Rahman &amp; Safiya
+Puthiyaveettil, Kozhikode</small><i>weds</i><span data-k="bride">Hiba</span><small class="fm" data-k="bfam">Fathima Hiba
+Daughter of Ismail &amp; Rahmath
+Kunnathu House, Malappuram</small></h1>
     <svg class="orn"><use href="#orn"/></svg>
     <p class="d" data-k="dcaps">SUNDAY · 21 · MARCH · 2027</p>
+    <p class="d tl" data-k="tline">NIKAH · 11:00 AM</p>
     <p class="v">Insha Allah, at <span data-k="vline">Al Noor Convention Centre, Kozhikode</span></p>
+    <p class="v nt" data-k="note"></p>
     <a class="btn" href="#rsvp">KINDLY RSVP</a>
     <p class="note" id="smp">Sample details — names, dates and venue are placeholders</p>
   </div>
@@ -120,9 +128,9 @@ body.lock{overflow:hidden}
 <section id="couple"><div class="w">
   <h2>The Groom &amp; Bride</h2><p class="sub">by the grace of Almighty Allah</p>
   <div class="g">
-    <div><div class="p"><div data-k="gi">A</div></div><h3 data-k="groomFull">Muhammed Aman</h3><p class="fam"><span data-k="gpar">Son of Mr. Abdul Rahman &amp; Mrs. Safiya</span><br><span data-k="gfrom">Puthiyaveettil, Kozhikode</span></p></div>
+    <div><div class="p"><div data-k="gi">A</div></div><h3 data-k="groomFull">Muhammed Aman</h3></div>
     <div class="amp">weds</div>
-    <div><div class="p"><div data-k="bi">H</div></div><h3 data-k="brideFull">Fathima Hiba</h3><p class="fam"><span data-k="bpar">Daughter of Mr. Ismail &amp; Mrs. Rahmath</span><br><span data-k="bfrom">Kunnathu House, Malappuram</span></p></div>
+    <div><div class="p"><div data-k="bi">H</div></div><h3 data-k="brideFull">Fathima Hiba</h3></div>
   </div>
 </div></section>
 
@@ -275,7 +283,9 @@ function render(d,o){
  d=d||{};o=o||{};
  const g=(d.groom||'').trim()||'Groom',b=(d.bride||'').trim()||'Bride';
  NAMES=g+' & '+b;document.title=NAMES+' — Nikah';
- setK('names',NAMES);setK('groom',g);setK('bride',b);setK('init',g[0].toUpperCase()+'·'+b[0].toUpperCase());
+ setK('names',NAMES);setK('groom',g);setK('bride',b);
+ const fam=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n'),t=k=>(d[k]||'').trim();
+ setK('gfam',fam(g,t('groomFull'),'Son of ',t('gpar'),t('gfrom')));setK('bfam',fam(b,t('brideFull'),'Daughter of ',t('bpar'),t('bfrom')));setK('note',t('note'));if(t('welcome'))setK('welcome',t('welcome'));setK('tline','NIKAH · '+fmtT(d.ntime||'11:00').toUpperCase());setK('init',g[0].toUpperCase()+'·'+b[0].toUpperCase());
  setK('groomFull',d.groomFull||g);setK('brideFull',d.brideFull||b);setK('gi',g[0].toUpperCase());setK('bi',b[0].toUpperCase());
  setK('gpar',d.gpar?'Son of '+d.gpar:'');setK('bpar',d.bpar?'Daughter of '+d.bpar:'');setK('gfrom',d.gfrom||'');setK('bfrom',d.bfrom||'');
  const dt=pDate(d.date);let wd='',dl='';
@@ -286,7 +296,7 @@ function render(d,o){
   T=new Date(y,dt.getMonth(),dd,h,m).getTime();tick();
  }
  const city=(d.city||'').trim(),mainV=(d.wvenue||d.nvenue||'').trim();
- setK('vline',[mainV,city].filter(Boolean).join(', '));setK('wvenue',mainV);setK('city',city);
+ setK('vline',[(d.nvenue||mainV||'').trim(),city].filter(Boolean).join(', '));setK('wvenue',mainV);setK('city',city);
  const rb=pDate(d.rsvpBy);setK('rsvpby',rb?rb.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'the wedding');
  const ml=document.getElementById('maplink');if(/^https:\/\//.test(d.map||''))ml.href=d.map;else if(mainV)ml.href='https://maps.google.com/?q='+encodeURIComponent(mainV+' '+city);
  ev=[];

@@ -39,6 +39,7 @@ button{cursor:pointer}
 </style></head><body>
 <style>
 #s2 .tx{color:#123a2f;left:18%;width:64%;top:19%}
+#s3 .nt{margin-top:.8cqw;font-style:italic;font-size:3.6cqw}
 #s3 .tx{color:#123a2f;left:23%;width:54%;top:15.5%}#s3 .rule{margin:1.8cqw auto}
 #s3 .cpl .cn{font-size:5cqw;font-weight:600;line-height:1.2}#s3 .cpl .s{font-size:3.55cqw;line-height:1.32;margin-top:.6cqw}#s3 .cpl .wd{font-size:7cqw;line-height:1;margin:2cqw 0 1.2cqw;color:#8a6a2c}
 #s4 .tx{color:#3d2a12;left:48%;width:43%;top:16.5%}
@@ -108,8 +109,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 <button id="nx" aria-label="Next scene"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div><div class="art"><div class="in">
 <div id="w"><img src="pl/p0.jpg" alt="" style="top:0.0000%;height:12.5243%"><img src="pl/p1.jpg" alt="" style="top:12.4951%;height:12.5243%"><img src="pl/p2.jpg" alt="" style="top:24.9903%;height:12.5243%"><img src="pl/p3.jpg" alt="" style="top:37.4854%;height:12.5243%"><img src="pl/p4.jpg" alt="" style="top:49.9806%;height:12.5243%"><img src="pl/p5.jpg" alt="" style="top:62.4757%;height:12.5243%"><img src="pl/p6.jpg" alt="" style="top:74.9709%;height:12.5243%"><img src="pl/p7.jpg" alt="" style="top:87.4660%;height:12.5340%">
 <section class="sc" id="s2" aria-label="Garden and lotus pool at dawn" style="top:0.0000%"><div class="tx">
-<p class="s">Together with their families</p><div class="rule"></div>
-<span class="fit n" data-b="groom" data-z="18"></span><p class="m">&amp;</p><span class="fit n" data-b="bride" data-z="18"></span>
+<p class="s" data-b="welcome"></p><div class="rule"></div>
+<span class="fit n" data-b="groom" data-z="18"></span><p class="m" style="font-style:italic">weds</p><span class="fit n" data-b="bride" data-z="18"></span>
 <div class="rule"></div><p class="m" data-b="dlong"></p></div></section>
 <section class="sc" id="sC" aria-label="The couple" style="top:14.3024%"><div class="win" id="wg" style="left:10.426%;top:14.773%;width:34.894%;height:44.079%"><b class="n"></b><img hidden alt="Groom"></div><div class="win" id="wb" style="left:55.638%;top:14.773%;width:34.468%;height:44.079%"><b class="n"></b><img hidden alt="Bride"></div>
 <div class="tx cg"><span class="fit n" data-one data-b="groom" data-z="11"></span></div>
@@ -118,9 +119,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 <section class="sc" id="s3" aria-label="Sunlit marble arch" style="top:28.6047%"><div class="tx">
 <div class="cpl"><p class="cn" data-b="lg"></p><p class="s" data-b="gp"></p><p class="wd n">Weds</p><p class="cn" data-b="lb"></p><p class="s" data-b="bp"></p></div><div class="rule"></div>
 <span class="fit" data-b="event" data-z="8"></span>
-<p style="font-size:11.5cqw;line-height:1.05;margin-top:.6cqw" data-b="day"></p><p class="m" data-b="my"></p><p class="s" data-b="wt"></p>
+<p class="s" data-b="my" style="margin-top:.8cqw"></p><p class="m" data-b="wt" style="font-weight:600"></p>
 <p class="m" data-b="venue" style="margin-top:2.2cqw"></p><p class="s" data-b="left" hidden></p>
-<a class="btn" id="map" target="_blank" rel="noopener" style="margin-top:2.4cqw">View map</a></div></section>
+<p class="s nt" data-b="note"></p><a class="btn" id="map" target="_blank" rel="noopener" style="margin-top:2cqw">View map</a></div></section>
 <section class="sc" id="s4" aria-label="Three gold frames at sunset" style="top:41.9355%"><div id="phs"></div><div class="tx">
 <p class="n" style="font-size:7.4cqw">Counting down</p><p class="s" data-b="story" style="margin-top:1cqw;font-size:4.2cqw"></p></div><p class="tx m" id="sec"></p></section>
 <section class="sc" id="sM" aria-label="The couple under the moon" style="top:60.3187%"><div class="win" id="wm" style="left:8.723%;top:8.194%;width:81.170%;height:45.455%"><b class="n"></b><img hidden alt="The couple"></div><img class="cl" id="c1" src="pl/c1.webp" alt=""><img class="cl" id="c2" src="pl/c2.webp" alt="">
@@ -169,12 +170,12 @@ const letters=(n,dt)=>{const H=innerHeight,k=1-Math.exp(-dt*7),Y0=scrollY,left=G
   let a=e._v+(v-e._v)*k,c=e._o+(o-e._o)*k;if(Math.abs(v-a)<.001)a=v;if(Math.abs(o-c)<.001)c=o;
   if(a!==e._v||c!==e._o){e._v=a;e._o=c;pose(e)}})};
 const fit=()=>{st.classList.add('meas');for(const e of document.querySelectorAll('.fit')){const z=+e.dataset.z;e.style.whiteSpace='';e.style.fontSize=z+'cqw';let w=e.scrollWidth,c=e.clientWidth;if(e.dataset.one===undefined&&c/w<.62&&/\s/.test(e.textContent)){e.style.whiteSpace='normal';e.style.fontSize=z*.62+'cqw';continue}if(w>c)e.style.fontSize=Math.max(3,z*c/w*.98)+'cqw'}st.classList.remove('meas');if(G.ok)measure()};
-const V={groom:'Adil',bride:'Sana',event:'Nikah',date:'2027-01-24',time:'11:00',venue:'Green Palace Auditorium, Kozhikode',maplink:'',gl:'Muhammed Adil',bl:'Fathima Sana',gp:'Son of Kareem & Ayisha\nPuthiyaveettil, Kozhikode',bp:'Daughter of Ibrahim & Safiya\nKunnathu House, Malappuram',moon:'Written in the stars',story:'Two families, one beautiful day',rtitle:'Walima',rtimei:'19:00',rvenue:'Green Palace Garden, Kozhikode',rmaplink:'',extra:'',from:'Abdul Kareem & Ayisha\nNihal, Nihala & Zayan\nCousins, friends & family'};
+const V={welcome:'Together with their families',note:'',groom:'Adil',bride:'Sana',event:'Nikah',date:'2027-01-24',time:'11:00',venue:'Green Palace Auditorium, Kozhikode',maplink:'',gl:'Muhammed Adil',bl:'Fathima Sana',gp:'Son of Kareem & Ayisha\nPuthiyaveettil, Kozhikode',bp:'Daughter of Ibrahim & Safiya\nKunnathu House, Malappuram',moon:'Written in the stars',story:'Two families, one beautiful day',rtitle:'Walima',rtimei:'19:00',rvenue:'Green Palace Garden, Kozhikode',rmaplink:'',extra:'',from:'Abdul Kareem & Ayisha\nNihal, Nihala & Zayan\nCousins, friends & family'};
 const draw=()=>{
- const v=i=>String(V[i]||'').trim(),o={rtitle:v('rtitle'),extra:v('extra'),groom:v('groom')||'Groom',bride:v('bride')||'Bride',event:v('event')||'Wedding',venue:v('venue'),story:v('story'),rvenue:v('rvenue'),lg:v('gl')||'Groom',lb:v('bl')||'Bride',gp:v('gp'),bp:v('bp'),moon:v('moon'),both:'',from:v('from').split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,8).join('\n'),rtime:tm(v('rtimei')),dlong:'',day:'',my:'',wt:tm(v('time')),left:''};
+ const v=i=>String(V[i]||'').trim(),o={welcome:v('welcome')||'Together with their families',note:v('note'),rtitle:v('rtitle'),extra:v('extra'),groom:v('groom')||'Groom',bride:v('bride')||'Bride',event:v('event')||'Wedding',venue:v('venue'),story:v('story'),rvenue:v('rvenue'),lg:v('gl')||'Groom',lb:v('bl')||'Bride',gp:v('gp'),bp:v('bp'),moon:v('moon'),both:'',from:v('from').split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,8).join('\n'),rtime:tm(v('rtimei')),dlong:'',day:'',my:'',wt:tm(v('time')),left:''};
  const a=v('date').split('-').map(Number);
  if(a.length===3){const d=new Date(a[0],a[1]-1,a[2]),n=new Date(),k=Math.round((d-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
-  o.dlong=`${a[2]} ${M[a[1]-1]} ${a[0]}`;o.day=a[2];o.my=`${M[a[1]-1]} ${a[0]}`;o.wt=[D[d.getDay()],o.wt].filter(Boolean).join(', ');
+  o.dlong=`${a[2]} ${M[a[1]-1]} ${a[0]}`;o.day=a[2];o.my=`${D[d.getDay()]}, ${a[2]} ${M[a[1]-1]} ${a[0]}`;
   o.left=k>1?`${k} days to go`:k===1?'Tomorrow':k===0?'Today is the day':''}
  o.both=o.groom+' & '+o.bride;
  $('wg').firstChild.textContent=ini(o.groom);$('wb').firstChild.textContent=ini(o.bride);$('wm').firstChild.textContent=ini(o.groom)+' & '+ini(o.bride);
@@ -271,8 +272,8 @@ const PI=[...document.querySelectorAll('#w>img,.cl')];Promise.all(PI.map(i=>i.de
 /* iFrame builder: fill in the couple's details sent by the wedding website builder */
 const okUrl=u=>typeof u==='string'&&(/^(blob:|https:\/\/|\/_blob\/)/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 const t1=(d,k)=>String(d[k]||'').trim(),joinC=(...a)=>a.filter(Boolean).join(', '),dmo=s=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return a?`${+a[3]} ${M[a[2]-1]}`:''};
-window.render=(d,o)=>{d=d||{};const s=k=>t1(d,k),city=s('city'),nv=s('nvenue'),wv=s('wvenue'),map=/^https:\/\//i.test(s('map'))?s('map'):'',story=s('story'),long=story.length>70;
- Object.assign(V,{groom:s('groom')||'Groom',bride:s('bride')||'Bride',date:s('date'),time:s('ntime'),venue:joinC(nv||wv||'Venue to be announced',city),maplink:nv&&wv&&nv!==wv?'':map,
+window.render=(d,o)=>{d=d||{};const s=k=>t1(d,k),city=s('city'),nv=s('nvenue'),wv=s('wvenue'),map=/^https:\/\//i.test(s('map'))?s('map'):'',story='',long=false;
+ Object.assign(V,{welcome:s('welcome'),note:s('note'),groom:s('groom')||'Groom',bride:s('bride')||'Bride',date:s('date'),time:s('ntime'),venue:joinC(nv||wv||'Venue to be announced',city),maplink:nv&&wv&&nv!==wv?'':map,
   gl:s('groomFull')||s('groom')||'Groom',bl:s('brideFull')||s('bride')||'Bride',gp:s('gpar')?'Son of '+[s('gpar'),s('gfrom')].filter(Boolean).join('\n'):s('gfrom'),bp:s('bpar')?'Daughter of '+[s('bpar'),s('bfrom')].filter(Boolean).join('\n'):s('bfrom'),
   moon:'Written in the stars',story:long?'Two families, one beautiful day':story||'Two families, one beautiful day',
   rtitle:s('wtime')||wv?'Walima':'Celebrate with us',rtimei:s('wtime'),rvenue:joinC(wv||nv,city),rmaplink:map,
