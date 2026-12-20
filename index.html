@@ -336,6 +336,7 @@ h2.t{font-family:Poppins,Inter,sans-serif;font-weight:700}
 @media(max-width:700px){.slide{grid-template-columns:1fr}.slide .deco{display:none}}
 /* shops switched off in the dashboard (Shops on / off) */
 html[data-off~=ipack] [data-go=ipack],html[data-off~=iframe] [data-go=iframe],html[data-off~=wallpapers] [data-go=wallpapers],html[data-off~=wallpapers] .v-home .hwall{display:none!important}
+html[data-solo] [data-go=home]:not([data-sec]){display:none!important}
 html[data-off~=ipack] .door,html[data-off~=iframe] .door{grid-template-columns:minmax(0,1fr)!important}
 </style>
 
@@ -1465,9 +1466,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#qvs').hidden)closeQ(
 const VIEWS=['home','ipack','iframe','wallpapers'],TITLES={home:'Pack & Frame',ipack:'iPack · Pack & Frame',iframe:'iFrame · Pack & Frame',wallpapers:'Wallpapers · Pack & Frame'};
 let curV='';
 const OFF=new Set((document.documentElement.dataset.off||'').split(/\s+/).filter(x=>VIEWS.includes(x)&&x!=='home'));
+const SOLO=(()=>{const m=/^\/(ipack|iframe|wallpapers)\/?$/.exec(location.pathname),x=document.documentElement.dataset.solo||(m&&m[1])||'';if(!VIEWS.includes(x)||x==='home')return '';document.documentElement.dataset.solo=x;return x})();
 const setShops=o=>{OFF.clear();['ipack','iframe','wallpapers'].forEach(k=>{if(o[k]===false)OFF.add(k)});const d=[...OFF].join(' ');if(d)document.documentElement.dataset.off=d;else delete document.documentElement.dataset.off;curV='';show()};
 const closeMenus=()=>document.querySelectorAll('.hdr.open').forEach(h=>{h.classList.remove('open');h.querySelector('.mb')?.setAttribute('aria-expanded',false)});
-const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,v=VIEWS.includes(h)&&!OFF.has(h)?h:'home';closeMenus();if(v===curV)return;curV=v;
+const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,v=SOLO||(VIEWS.includes(h)&&!OFF.has(h)?h:'home');closeMenus();if(v===curV)return;curV=v;
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.v!==v);document.title=TITLES[v];scrollTo(0,0)};
 addEventListener('hashchange',show);
 const jump=id=>{const el=document.getElementById(id);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))};
