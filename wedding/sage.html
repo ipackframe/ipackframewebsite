@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding invitation</title>
-<meta name="claude:search" content="A sample sage green and ivory wedding website for a Nikah and Walima. It opens with an envelope sealed by a heart wax seal that you tap to open, then scrolls through an invitation with polaroid photos, a love story in a lace frame, event details, dress code, a day timeline with line icons, gifts and an RSVP form, all with smooth scroll-triggered animations. Also called a digital wedding invitation, e-invite or wedding microsite.">
+<meta name="claude:search" content="A sample sage green and ivory wedding website for a Nikah and Walima. It opens with an envelope sealed by a heart wax seal that you tap to open, then scrolls through an invitation with polaroid photos, a love story in a lace frame, event details, a day timeline with line icons, gifts and an RSVP form, all with smooth scroll-triggered animations. Also called a digital wedding invitation, e-invite or wedding microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Amiri&display=swap" rel="stylesheet">
 <style>
@@ -101,9 +101,9 @@ body.lock{overflow:hidden}
 :root[data-theme=dark] .hero h1{color:#b7c6a4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#b7c6a4}}
 .hero h1 em{display:block;font:italic 500 26px 'Cormorant Garamond',serif;color:var(--gold);margin:16px 0 6px}
-.hero h1 .fm{display:block;font:500 18px/1.45 'Cormorant Garamond',serif;color:var(--ink);white-space:pre-line;margin:10px auto 0;max-width:24em}.hero h1 .fm:empty{display:none}
+.hero h1 .fm{display:block;font:600 18px/1.4 'Cormorant Garamond',serif;color:var(--ink);white-space:pre-line;margin:10px auto 0;max-width:24em}.hero h1 .fm:empty{display:none}
 .hero h1>span{display:block}
-.hero .tl{margin:0 0 6px;font-size:13px}.hero .nt{font-size:18px;margin:12px auto 0;max-width:30em;white-space:pre-line}.hero .nt:empty{display:none}
+.hero .tl{margin:0 0 6px;font-size:13px}.hero .nt{font-size:18px;font-weight:600;margin:12px auto 0;max-width:30em;white-space:pre-line}.hero .nt:empty{display:none}
 .hero .dt{display:flex;align-items:center;justify-content:center;gap:18px;margin:28px 0 8px}
 .hero .dt b{font:400 56px/1 'Cormorant Garamond',serif;color:var(--sdk)}
 .hero .dt span{border-block:1px solid var(--line);padding:6px 16px}
@@ -206,7 +206,6 @@ body.lock{overflow:hidden}
   <div class="dg">
     <article data-r style="--d:0s"><h3>Nikah</h3><p class="cap" data-k="dlong">Sunday · 21 March 2027</p><p class="it" style="font-size:20px" data-k="ntime">11:00 in the morning</p><p data-k="nvenue">Al Noor Masjid, Kozhikode</p></article>
     <article data-r style="--d:.12s"><h3>Walima</h3><p class="cap" data-k="dlong">Sunday · 21 March 2027</p><p class="it" style="font-size:20px" data-k="wtime">12:30 in the afternoon</p><p data-k="wvenue">Al Noor Convention Centre</p><a class="btn" id="maplink" href="https://maps.google.com/?q=Kozhikode+Kerala">Directions</a></article>
-    <article data-r style="--d:.24s"><h3>Dress Code</h3><p class="it" style="font-size:20px" data-k="dress">Modest formal</p><p>We’d love to see soft, earthy tones</p><div class="dots"><i style="background:#8f9f7c"></i><i style="background:#e9dcb8"></i><i style="background:#c7a7a0"></i><i style="background:#5f6e50"></i><i style="background:#fbf8f1"></i></div></article>
   </div>
 </div></section>
 
@@ -386,7 +385,6 @@ function render(d,o){
  const mainV=(d.wvenue||d.nvenue||'').trim();setK('vline',[mainV,city].filter(Boolean).join(' · '));
  setK('tline','Nikah · '+fmtT(d.ntime||'11:00'));setK('note',(d.note||'').trim());if((d.welcome||'').trim())setK('welcome',d.welcome.trim());
  setK('vline',[(d.nvenue||d.wvenue||'').trim(),city].filter(Boolean).join(' · '));setK('ntime',fmtT(d.ntime));setK('nvenue',d.nvenue||'');setK('wtime',fmtT(d.wtime));setK('wvenue',d.wvenue||'');
- setK('dress',d.dress||'Modest formal');
  const rb=pDate(d.rsvpBy);setK('rsvpby',rb?rb.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'the wedding');
 
  const ml=document.getElementById('maplink');if(okUrl(d.map)&&/^https:/.test(d.map))ml.href=d.map;else if(mainV)ml.href='https://maps.google.com/?q='+encodeURIComponent(mainV+' '+city);
