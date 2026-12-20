@@ -91,6 +91,17 @@ async function api(req, env, url) {
   }
   return bad('not found', 404);
 }
+// Home page: mark the shops switched off in the dashboard (catalog.shops) on <html data-off>, so they are hidden before the page paints.
+async function home(req, env) {
+  const h = new Headers(req.headers); h.delete('if-none-match'); h.delete('if-modified-since');
+  const r = await env.ASSETS.fetch(new Request(req.url, { method: 'GET', headers: h }));
+  if (!r.ok || !(r.headers.get('content-type') || '').includes('text/html')) return r;
+  let off = '';
+  try { await init(env); const row = await getDoc(env, 'site', 'catalog'); const s = row && JSON.parse(row.data).shops; if (s && typeof s === 'object') off = ['ipack', 'iframe', 'wallpapers'].filter(k => s[k] === false).join(' '); } catch (e) {}
+  const out = new Headers(r.headers); out.delete('etag'); out.set('cache-control', 'no-cache');
+  const res = new Response(r.body, { status: r.status, headers: out });
+  return off ? new HTMLRewriter().on('html', { element(e) { e.setAttribute('data-off', off) } }).transform(res) : res;
+}
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -117,6 +128,7 @@ export default {
         return new Response(r.body, { status: r.status, headers: h });
       }
       if (ap && (p === '/admin' || p === '/admin.html')) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
+      if (req.method === 'GET' && (p === '/' || p === '/index' || p === '/index.html') && env.DB) { try { return await home(req, env) } catch (e) { return env.ASSETS.fetch(req) } }
       return env.ASSETS.fetch(req);
     } catch (e) { return bad('server error', 500); }
   }

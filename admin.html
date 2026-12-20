@@ -58,6 +58,13 @@ main{padding:28px clamp(16px,3vw,40px);display:grid;gap:22px;align-content:start
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
 .box .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;z-index:5}.side .logo{padding:6px 10px;font-size:22px}.side a.t{flex:none}.side .back{margin:0;flex:none;align-self:center}}
+.shl{display:grid;gap:10px;margin-top:14px}
+.sh{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;border:1px solid var(--line,#e5e2de);border-radius:14px;padding:14px 16px;cursor:pointer;position:relative}
+.sh b{font:800 20px Poppins,Inter,sans-serif;display:block}.sh small{color:#666;font-weight:500}
+.sh em{font:700 13px Inter,sans-serif;font-style:normal;color:#999}.sh:has(input:checked) em{color:#0a7a3b}
+.sh input{position:absolute;opacity:0;width:1px;height:1px}.sh i{width:54px;height:30px;border-radius:15px;background:#ccc;position:relative;transition:background .2s}
+.sh i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.sh input:checked+i{background:#0a7a3b}.sh input:checked+i::after{left:27px}.sh input:focus-visible+i{outline:3px solid #7a1230;outline-offset:2px}
 </style>
 <div class="app">
 <nav class="side" aria-label="Dashboard">
@@ -72,6 +79,7 @@ main{padding:28px clamp(16px,3vw,40px);display:grid;gap:22px;align-content:start
 <a class="t" href="#walls" data-v="walls">Wallpapers</a>
 <a class="t" href="#banners" data-v="banners">Banners &amp; offers</a>
 <a class="t" href="#reviews" data-v="reviews">Reviews &amp; our work</a>
+<a class="t" href="#shops" data-v="shops">Shops on / off</a>
 <a class="t" href="#settings" data-v="settings">Shop details</a>
 <button type="button" class="instb" hidden style="margin-top:auto;min-height:44px;border-radius:12px;border:1px solid #ff2e6388;background:#ffffff12;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 12px">Install as desktop app</button>
 <a class="back" href="index.html" style="margin-top:8px">← View website</a>
@@ -205,6 +213,16 @@ label.btn{position:relative;color:var(--ink)}
 <div class="save"><button class="btn" id="svR" type="button">Save reviews &amp; photos</button><span class="note" id="mR" role="status"></span></div>
 </div></section>
 
+<section id="v-shops" data-view hidden><div class="box" style="max-width:760px">
+<h2>Shops on the website</h2><p class="note" style="margin:0">Switch a shop off to hide it from customers: its home page box, menu links, banners and page. Nothing is deleted, so switching it on again brings it back as it was.</p>
+<div class="shl" id="pSh">
+<label class="sh"><span><b>i<span style="color:#ff2e63">Pack</span></b><small>Bags, boxes, labels, stickers</small></span><em></em><input type="checkbox" data-sh="ipack" role="switch"><i></i></label>
+<label class="sh"><span><b>i<span style="color:#b8860b">Frame</span></b><small>Frames, acrylic, wedding cards, digital wedding</small></span><em></em><input type="checkbox" data-sh="iframe" role="switch"><i></i></label>
+<label class="sh"><span><b>Wallpapers</b><small>Wallpaper designs and printing</small></span><em></em><input type="checkbox" data-sh="wallpapers" role="switch"><i></i></label>
+</div>
+<div class="save"><button class="btn" id="svSh" type="button">Save shops</button><span class="note" id="mSh" role="status"></span></div>
+</div></section>
+
 <section id="v-settings" data-view hidden><div class="box" style="max-width:760px">
 <h2>Shop details</h2><p class="note" style="margin:0">Shown in the website footer.</p>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px" id="pInfo">
@@ -257,7 +275,7 @@ W.frames=Array.isArray(c.frames)?c.frames.map(o=>({...o})):D.frames.map(([id,n,k
 W.walls=Array.isArray(c.wallsList)?c.wallsList.map(o=>({...o})):D.wps.map(([id,n,p,k])=>({id,n,k,p:+(c.wps&&c.wps[id]&&c.wps[id].p)||p,img:''}));W.banners=(Array.isArray(c.banners)?c.banners:DB).map(b=>({...b}));W.reviews=(Array.isArray(c.reviews)?c.reviews:[]).map(o=>({...o}));W.work=(Array.isArray(c.work)?c.work:[]).map(o=>({...o}))};
 
 /* ---------- views ---------- */
-const titles={overview:'Overview',orders:'Orders',quotes:'Quote requests',products:'Products & prices',designs:'Wedding website designs',frames:'Frame & acrylic designs',walls:'Wallpapers',banners:'Banners & offers',track:'Order tracking',reviews:'Reviews & our work',settings:'Shop details'};
+const titles={overview:'Overview',orders:'Orders',quotes:'Quote requests',products:'Products & prices',designs:'Wedding website designs',frames:'Frame & acrylic designs',walls:'Wallpapers',banners:'Banners & offers',track:'Order tracking',reviews:'Reviews & our work',settings:'Shop details',shops:'Shops on / off'};
 const route=()=>{const v=titles[location.hash.slice(1)]?location.hash.slice(1):'overview';
 document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+v);
 document.querySelectorAll('.side a.t').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -377,6 +395,9 @@ $('#addBn').onclick=()=>{if(W.banners.length>=8){$('#mB').textContent='Up to 8 b
 $('#svB').onclick=()=>saveCat({banners:W.banners.map(b=>({on:b.on!==false,tag:String(b.tag||'').trim(),t:String(b.t||'').trim(),s:String(b.s||'').trim(),b:String(b.b||'').trim(),go:b.go,th:b.th,img:idOk(b.img),imgM:idOk(b.imgM)})).filter(b=>b.t||b.img)},$('#mB'));
 
 /* ---------- settings ---------- */
+const drawSh=()=>{const o=(cat&&cat.shops)||{};document.querySelectorAll('#pSh [data-sh]').forEach(i=>{i.checked=o[i.dataset.sh]!==false;i.closest('.sh').querySelector('em').textContent=i.checked?'ON':'OFF'})};
+$('#pSh').addEventListener('change',e=>{const i=e.target;if(i.dataset.sh){i.closest('.sh').querySelector('em').textContent=i.checked?'ON':'OFF';$('#mSh').textContent='Unsaved changes'}});
+$('#svSh').onclick=()=>{const o={};document.querySelectorAll('#pSh [data-sh]').forEach(i=>o[i.dataset.sh]=i.checked);saveCat({shops:o},$('#mSh'))};
 const drawInfo=()=>document.querySelectorAll('#pInfo [data-k]').forEach(i=>{if(document.activeElement!==i)i.value=W.info[i.dataset.k]||''});
 $('#pInfo').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){W.info[k]=e.target.value;$('#mS').textContent='Unsaved changes'}});
 
@@ -410,7 +431,7 @@ const drawCb=()=>{const c=(cat&&cat.combo)||{};$('#cbOn').checked=c.on!==false;$
 $('#svC').onclick=()=>saveCat({combo:{on:$('#cbOn').checked,tag:$('#cbTag').value.trim(),t:$('#cbT').value.trim()||'Wedding Combo',price:+$('#cbP').value||0,was:+$('#cbW').value||0,ends:$('#cbE').value,items:$('#cbI').value.split('\n').map(x=>x.trim()).filter(Boolean)}},$('#mC'));
 
 const drawAll=()=>{drawOver();drawOrders();drawQuotes();drawTk()};
-fromCat();drawProducts();drawDesigns();drawFrames();drawWalls();drawBn();drawRv();drawWk();drawCb();drawInfo();drawAll();route();
+fromCat();drawProducts();drawDesigns();drawFrames();drawWalls();drawBn();drawRv();drawWk();drawCb();drawSh();drawInfo();drawAll();route();
 
 /* ---------- connect ---------- */
 (async()=>{const tm=setTimeout(()=>{$('#st').textContent='Data can\'t be reached yet.'},10000);
@@ -419,7 +440,7 @@ try{assets=db?await window.claude.use('assets'):null}catch(e){assets=null}
 if(!db){clearTimeout(tm);$('#st').textContent='Offline';$('#off').hidden=false;return}
 const live=()=>{clearTimeout(tm);$('#st').innerHTML='<b>●</b> Live'};
 db.doc('site/catalog').onSnapshot(sn=>{if(!sn.metadata.fromCache){catReady=true;live()}cat=sn.exists?sn.data():null;
-const dirty=['#mP','#mD','#mS','#mB','#mF','#mW','#mR','#mC'].some(m=>/^(Unsaved|Uploaded|Uploading)/.test($(m).textContent));if(!dirty){fromCat();drawProducts();drawDesigns();drawFrames();drawWalls();drawBn();drawRv();drawWk();drawCb();drawInfo()}drawOver()},()=>{clearTimeout(tm);$('#st').textContent='Could not load the shop data.'});
+const dirty=['#mP','#mD','#mS','#mB','#mF','#mW','#mR','#mC','#mSh'].some(m=>/^(Unsaved|Uploaded|Uploading)/.test($(m).textContent));if(!dirty){fromCat();drawProducts();drawDesigns();drawFrames();drawWalls();drawBn();drawRv();drawWk();drawCb();drawSh();drawInfo()}drawOver()},()=>{clearTimeout(tm);$('#st').textContent='Could not load the shop data.'});
 const sub=(k,set)=>db.collection(k).orderBy('at','desc').limit(500).onSnapshot(sn=>{if(!sn.metadata.fromCache)live();set(sn.docs.map(d=>({id:d.id,...d.data()})));drawAll()},()=>{});
 sub('orders',l=>orders=l);sub('quotes',l=>quotes=l);db.collection('track').orderBy('upd','desc').limit(500).onSnapshot(sn=>{tracks=sn.docs.map(d=>({id:d.id,...d.data()}));drawTk()},()=>{})})();
 }

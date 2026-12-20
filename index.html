@@ -334,6 +334,9 @@ h2.t{font-family:Poppins,Inter,sans-serif;font-weight:700}
 .dots{display:flex;gap:6px}.dots button{width:10px;height:10px;border-radius:5px;border:0;background:#d6d4d1;padding:0;cursor:pointer;transition:width .2s}.dots button[aria-current=true]{width:28px;background:#7a1230}
 .arw{display:flex;gap:8px}.arw button{width:44px;height:44px;border-radius:50%;border:1px solid #d6d4d1;background:#fff;cursor:pointer;font-size:18px;color:var(--ink)}
 @media(max-width:700px){.slide{grid-template-columns:1fr}.slide .deco{display:none}}
+/* shops switched off in the dashboard (Shops on / off) */
+html[data-off~=ipack] [data-go=ipack],html[data-off~=iframe] [data-go=iframe],html[data-off~=wallpapers] [data-go=wallpapers],html[data-off~=wallpapers] .v-home .hwall{display:none!important}
+html[data-off~=ipack] .door,html[data-off~=iframe] .door{grid-template-columns:minmax(0,1fr)!important}
 </style>
 
 <!-- ===================== HOME ===================== -->
@@ -1461,8 +1464,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#qvs').hidden)closeQ(
 /* ---------- views: home, ipack, iframe, wallpapers ---------- */
 const VIEWS=['home','ipack','iframe','wallpapers'],TITLES={home:'Pack & Frame',ipack:'iPack · Pack & Frame',iframe:'iFrame · Pack & Frame',wallpapers:'Wallpapers · Pack & Frame'};
 let curV='';
+const OFF=new Set((document.documentElement.dataset.off||'').split(/\s+/).filter(x=>VIEWS.includes(x)&&x!=='home'));
+const setShops=o=>{OFF.clear();['ipack','iframe','wallpapers'].forEach(k=>{if(o[k]===false)OFF.add(k)});const d=[...OFF].join(' ');if(d)document.documentElement.dataset.off=d;else delete document.documentElement.dataset.off;curV='';show()};
 const closeMenus=()=>document.querySelectorAll('.hdr.open').forEach(h=>{h.classList.remove('open');h.querySelector('.mb')?.setAttribute('aria-expanded',false)});
-const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,v=VIEWS.includes(h)?h:'home';closeMenus();if(v===curV)return;curV=v;
+const show=()=>{const h0=location.hash.slice(1),h=h0==='wedding'?'iframe':h0,v=VIEWS.includes(h)&&!OFF.has(h)?h:'home';closeMenus();if(v===curV)return;curV=v;
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.v!==v);document.title=TITLES[v];scrollTo(0,0)};
 addEventListener('hashchange',show);
 const jump=id=>{const el=document.getElementById(id);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))};
@@ -1500,7 +1505,7 @@ const BDECO={ipack:'<path d="M20 70l60-24 60 24v70l-60 24-60-24z" fill="#c98a55"
 let banners=[{on:true,tag:'Wedding season',t:'Your whole wedding, from one place',s:'Printed cards, a digital wedding website, a couple photo frame and return-gift bags in one package.',b:'Ask about the package',go:'iframe',th:'maroon'},{on:true,tag:'For shops',t:'Shop Starter Kit',s:'Labels, boxes and printed bags with your logo. Free design mockup before printing.',b:'Get a quote',go:'ipack',th:'black'},{on:true,tag:'New designs',t:'Fresh wallpaper designs',s:'See each one on a wall before you buy. Download the HD file or get it printed.',b:'Browse wallpapers',go:'wallpapers',th:'gold'}];
 const BSEC={iframe:'wedding',ipack:'kit',wallpapers:'walls',home:''};
 let bi=0,btimer=null;
-const drawBanners=()=>{const l=banners.filter(b=>b.on!==false);$('#bnr').closest('section').hidden=!l.length;
+const drawBanners=()=>{const l=banners.filter(b=>b.on!==false&&!OFF.has(b.go));$('#bnr').closest('section').hidden=!l.length;
 $('#btrack').innerHTML=l.map((b,i)=>{const th=BTH[b.th]||BTH.maroon,go=BSEC.hasOwnProperty(b.go)?b.go:'home';if(b.img){const m=b.imgM||b.img,pic=`<picture><source media="(max-width:700px)" srcset="${m}"><img src="${b.img}" alt="${esc(b.t||b.tag||'Offer banner')}"></picture>`;if(b.t)return `<div class="slide simg stxt" role="group" aria-label="Offer ${i+1} of ${l.length}">${pic}<div class="ov"><div>${b.tag?`<span class="pill" style="--acc:${th[2]};--accink:${th[3]}">${esc(b.tag)}</span>`:''}<h3>${esc(b.t)}</h3>${b.s?`<p>${esc(b.s)}</p>`:''}<a class="btn" href="#${go}" data-go="${go}"${BSEC[go]?` data-sec="${BSEC[go]}"`:''} style="background:${th[2]};color:${th[3]};border-color:${th[2]}">${esc(b.b||'See more')} →</a></div></div></div>`;return `<a class="slide simg" href="#${go}" data-go="${go}"${BSEC[go]?` data-sec="${BSEC[go]}"`:''} aria-label="${esc(b.t||b.tag||'Offer')} (offer ${i+1} of ${l.length})">${pic}</a>`}return `<div class="slide" style="background:${th[0]};color:${th[1]}" role="group" aria-label="Offer ${i+1} of ${l.length}"><div><span class="pill" style="--acc:${th[2]};--accink:${th[3]}">${esc(b.tag||'Offer')}</span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p><a class="btn" href="#${go}" data-go="${go}"${BSEC[go]?` data-sec="${BSEC[go]}"`:''} style="background:${th[2]};color:${th[3]};border-color:${th[2]}">${esc(b.b||'See more')} →</a></div><svg class="deco" viewBox="0 0 260 180" aria-hidden="true">${BDECO[go]}</svg></div>`}).join('');
 $('#bdots').innerHTML=l.map((b,i)=>`<button type="button" aria-label="Show offer ${i+1}" aria-current="${i===0}" data-i="${i}"></button>`).join('');bi=0;
 $('#bnr').querySelector('.bnav').hidden=l.length<2};
@@ -1691,6 +1696,7 @@ if(Array.isArray(c.weds)&&c.weds.length)c.weds.forEach((w,i)=>{if(weds[i])weds[i
 if(Array.isArray(c.tplList)){const nt=c.tplList.slice(0,80).map(o=>({...(TBASE[o.id]||TNEW),id:String(o.id),n:String(o.n||'Design'),s:String(o.s||'Other'),p:+o.p||0,hide:!!o.hide,img:bl(o.img),demo:/^https:\/\/[^\s"'<>]+$/.test(o.demo||'')?String(o.demo):''}));if(nt.some(t=>!t.hide)){tpls.splice(0,tpls.length,...nt);if(!tpls[tp]||tpls[tp].hide)tp=Math.max(0,tpls.findIndex(t=>!t.hide))}}
 if(Array.isArray(c.frames)&&c.frames.length){frd.splice(0,frd.length,...c.frames.slice(0,300).map(o=>({...(FBASE[o.id]||{bg:'#e6e2dc'}),id:String(o.id),n:String(o.n||''),k:String(o.k||'Other'),img:bl(o.img)})));if(!['All',...frd.map(d=>d.k)].includes(dcat))dcat='All'}
 if(Array.isArray(c.wallsList)&&c.wallsList.length){wps.splice(0,wps.length,...c.wallsList.slice(0,300).map(o=>({...(WBASE[o.id]||{bg:'#e6e2dc',sz:'auto'}),id:String(o.id),n:String(o.n||''),k:String(o.k||'Other'),p:+o.p||0,img:bl(o.img)})));if(!['All',...wps.map(w=>w.k)].includes(wf))wf='All'}
+if(c.shops&&typeof c.shops==='object')setShops(c.shops);
 drawBags();drawGal();drawWeb();drawWeds();drawWp();drawF();drawC();drawBanners()};
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db');if(!db)return;site.db=db;
 db.doc('site/catalog').onSnapshot(sn=>{if(sn.exists)applyCat(sn.data())},()=>{})}catch(e){}})();
