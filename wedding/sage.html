@@ -100,7 +100,9 @@ body.lock{overflow:hidden}
 .hero h1{font:400 clamp(70px,16vw,140px)/.9 'Pinyon Script',cursive;color:var(--sdk)}
 :root[data-theme=dark] .hero h1{color:#b7c6a4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#b7c6a4}}
-.hero h1 em{display:block;font:italic 400 .3em 'Cormorant Garamond',serif;color:var(--gold);margin:6px 0}
+.hero h1 em{display:block;font:italic 500 26px 'Cormorant Garamond',serif;color:var(--gold);margin:16px 0 6px}
+.hero h1 .fm{display:block;font:500 18px/1.45 'Cormorant Garamond',serif;color:var(--ink);white-space:pre-line;margin:10px auto 0;max-width:24em}.hero h1 .fm:empty{display:none}
+.hero h1>span{display:block}
 .hero .dt{display:flex;align-items:center;justify-content:center;gap:18px;margin:28px 0 8px}
 .hero .dt b{font:400 56px/1 'Cormorant Garamond',serif;color:var(--sdk)}
 .hero .dt span{border-block:1px solid var(--line);padding:6px 16px}
@@ -125,7 +127,7 @@ body.lock{overflow:hidden}
     <svg class="sprig" data-r="b"><use href="#sprig"/></svg>
     <p class="bis" lang="ar" data-r style="--d:.1s">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
     <p class="cap" data-r style="--d:.25s">Together with their families<br>request the honour of your presence at the nikah of</p>
-    <h1 data-r="z" style="--d:.45s"><span data-k="groom">Aman</span> <em>and</em> <span data-k="bride">Hiba</span></h1>
+    <h1 data-r="z" style="--d:.45s"><span data-k="groom">Aman</span><small class="fm" data-k="gfam"></small><em>weds</em><span data-k="bride">Hiba</span><small class="fm" data-k="bfam"></small></h1>
     <div class="dt" data-r style="--d:.7s"><span class="cap" data-k="dday">Sunday</span><b data-k="dnum">21</b><span class="cap" data-k="dmy">March 2027</span></div>
     <p class="it" data-r style="font-size:21px;margin:0;--d:.85s" data-k="vline">Al Noor Convention Centre · Kozhikode</p>
     <p id="smp" style="font-size:13px;opacity:.6;margin:10px 0 0" data-r>Sample details — every name, date and photo is a placeholder</p>
@@ -376,7 +378,9 @@ function render(d,o){
  d=d||{};o=o||{};
  const g=(d.groom||'').trim()||'Groom',b=(d.bride||'').trim()||'Bride';
  NAMES=g+' & '+b;document.title=NAMES+' — Wedding';
- setK('names',NAMES);setK('groom',g);setK('bride',b);setK('init',g[0].toUpperCase()+'&'+b[0].toUpperCase());
+ setK('names',NAMES);setK('groom',g);setK('bride',b);
+ const fam=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n'),t=k=>(d[k]||'').trim();
+ setK('gfam',fam(g,t('groomFull'),'Son of ',t('gpar'),t('gfrom')));setK('bfam',fam(b,t('brideFull'),'Daughter of ',t('bpar'),t('bfrom')));setK('init',g[0].toUpperCase()+'&'+b[0].toUpperCase());
  const dt=pDate(d.date);
  if(dt){
   const wd=dt.toLocaleDateString('en-GB',{weekday:'long'}),mo=dt.toLocaleDateString('en-GB',{month:'long'}),dd=dt.getDate(),y=dt.getFullYear();

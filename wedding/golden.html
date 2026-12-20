@@ -12,8 +12,8 @@
 const CONFIG = {
   bride: "Ayisha",
   groom: "Nihal",
-  brideParents: "Daughter of Kareem & Safiya",
-  groomParents: "Son of Basheer & Rukhiya",
+  brideParents: "Daughter of Kareem & Safiya\nKunnathu House, Malappuram",
+  groomParents: "Son of Basheer & Rukhiya\nPuthiyaveettil, Kozhikode",
   monogram: "A & N",
   invite: "With the blessings of Allah, our families invite you to share the joy of our children's wedding.",
   inviteMl: "ഞങ്ങളുടെ മക്കളുടെ വിവാഹത്തിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.",
@@ -100,14 +100,15 @@ a.b.full{text-shadow:none;background:var(--gold);color:#08271f}
 <style>
 #s3{gap:8px}
 #n1,#n2{font-size:104px;line-height:1.1}
-#s3 .and{font-size:34px;color:var(--gold);line-height:1;padding:34px 0 22px}
+#s3 .and{font-size:34px;color:var(--gold);line-height:1;padding:30px 0 18px;font-style:italic}
+#s3 .fam{white-space:pre-line;max-width:19em;line-height:1.4;font-size:18px}
 </style>
 <section id="s3">
-  <h2 id="n1" class="st" data-t="bride"></h2>
-  <p class="f" data-t="brideParents"></p>
-  <p class="and f">and</p>
-  <h2 id="n2" class="st" data-t="groom"></h2>
-  <p class="f" data-t="groomParents"></p>
+  <h2 id="n1" class="st" data-t="groom"></h2>
+  <p class="f fam" data-t="groomParents"></p>
+  <p class="and f">weds</p>
+  <h2 id="n2" class="st" data-t="bride"></h2>
+  <p class="f fam" data-t="brideParents"></p>
 </section>
 
 <style>
@@ -457,8 +458,9 @@ window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'
   Object.assign(C,DEF);
   if(bride)C.bride=bride;if(groom)C.groom=groom;
   if(bride||groom){C.sample=false;C.monogram=`${[...C.bride][0]||''} & ${[...C.groom][0]||''}`.toUpperCase();
-    C.brideParents=s('bpar')?'Daughter of '+[s('bpar'),s('bfrom')].filter(Boolean).join(', '):s('bfrom');
-    C.groomParents=s('gpar')?'Son of '+[s('gpar'),s('gfrom')].filter(Boolean).join(', '):s('gfrom')}
+    const fam=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n');
+    C.groomParents=fam(C.groom,s('groomFull'),'Son of ',s('gpar'),s('gfrom'));
+    C.brideParents=fam(C.bride,s('brideFull'),'Daughter of ',s('bpar'),s('bfrom'))}
   const ds=/^\d{4}-\d\d-\d\d$/.test(s('date'))?s('date'):'';
   if(ds){const[y,mo,da]=ds.split('-').map(Number),dt=new Date(Date.UTC(y,mo-1,da));C.day=WD[dt.getUTCDay()];C.dateNumber=String(da);C.monthYear=M[mo-1]+' '+y;
     C.start=iso(ds,hm(s('ntime'))?s('ntime'):'');const w0=hm(s('wtime'))?new Date(iso(ds,s('wtime'))):new Date(C.start);C.end=new Date(Math.max(+w0,+new Date(C.start))+3*3600e3).toISOString()}

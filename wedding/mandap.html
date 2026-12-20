@@ -181,6 +181,7 @@ body:not(.open) .hero .stage{transform:scale(1.12)}
 .floorline{position:absolute;left:6%;right:6%;bottom:3.2%;height:1px;background:linear-gradient(90deg,transparent,#e8c27a,transparent);opacity:.8}
 .ph{position:absolute;left:12%;right:12%;top:22%;bottom:6%;border:1.5px dashed rgba(240,205,140,.7);border-radius:calc(var(--u)*25) calc(var(--u)*25) calc(var(--u)*2) calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);color:#f0d29a;font-family:'Cinzel',serif;font-size:calc(var(--u)*2.8);letter-spacing:.18em;text-align:center;line-height:1.6;background:rgba(255,220,160,.05)}
 .ph svg{width:calc(var(--u)*16);opacity:.85}
+.hero .hfam{font-size:calc(var(--u)*3.4);line-height:1.4;margin:calc(var(--u)*1.2) auto 0;max-width:calc(var(--u)*62);opacity:.92}.hero .hfam:empty{display:none}
 .couple .c-names{font-size:calc(var(--u)*12);line-height:1.1}
 .couple .c-line{font-style:italic;font-size:calc(var(--u)*4.2);color:#f3dcb0;margin-top:calc(var(--u)*1)}
 /* fullscreen button */
@@ -311,9 +312,11 @@ body.open #sndbtn{display:flex}
 
   <div class="blk hero" style="top:calc(var(--u)*59.3)">
     <div class="rv pre">Together with their families</div>
-    <div class="rv name gold" data-k="bride"></div>
-    <div class="rv amp script gold">&amp;</div>
     <div class="rv name gold" data-k="groom"></div>
+    <div class="rv hfam" data-k="gfam"></div>
+    <div class="rv amp script gold">weds</div>
+    <div class="rv name gold" data-k="bride"></div>
+    <div class="rv hfam" data-k="bfam"></div>
     <div class="rv"><svg class="divider" viewBox="0 0 200 18"><path d="M0 9h80M120 9h80" stroke="#b0832e" stroke-width="1"/><path d="M100 2l7 7-7 7-7-7z" fill="none" stroke="#b0832e"/><circle cx="100" cy="9" r="2" fill="#b0832e"/></svg></div>
     <div class="rv date" data-k="dateText"></div>
   </div>
@@ -379,8 +382,8 @@ body.open #sndbtn{display:flex}
 <script>
 /* ======== EDIT THESE DETAILS FOR EACH CLIENT ======== */
 const CONFIG = {
-  bride: "Arjun",
-  groom: "Meera",
+  bride: "Meera",
+  groom: "Arjun",
   initials: "A&M",
   date: "2027-04-24T11:00:00+05:30",          // ceremony start, with timezone
   dateText: "24 · APRIL · 2027",
@@ -397,6 +400,8 @@ const CONFIG = {
   rsvpText: "Your blessings and presence mean the world to us. Kindly let us know if you can join the celebration.",
   families: "MR. & MRS. RAMAN NAIR\nMR. & MRS. GOPINATHAN MENON",
   hashtag: "#ARJUNWEDSMEERA",
+  gfam: "Son of Raman Nair & Sarojini\nSreepadam, Thrissur",
+  bfam: "Daughter of Gopinathan Menon & Usha\nNandanam, Palakkad",
   coupleNames: "Arjun & Meera",
   coupleLine: "Two souls, one beautiful forever",
   couplePhoto: ""            // transparent PNG of the couple, e.g. "couple.png" (leave "" to show the empty slot)
@@ -426,7 +431,7 @@ function okUrl(u){return typeof u==='string'&&(/^(blob:|https:\/\/|\/_blob\/)/.t
 function render(d,o){
   d=d||{};o=o||{};
   const g=(d.groom||'').trim()||'Groom',b=(d.bride||'').trim()||'Bride';
-  CONFIG.bride=g;CONFIG.groom=b;
+  CONFIG.groom=g;CONFIG.bride=b;
   CONFIG.initials=g[0].toUpperCase()+'&'+b[0].toUpperCase();
   CONFIG.coupleNames=g+' & '+b;
   CONFIG.hashtag='#'+(g+'WEDS'+b).toUpperCase().replace(/\s+/g,'');
@@ -450,6 +455,8 @@ function render(d,o){
   if(d.story)CONFIG.welcomeText=d.story;
   const fam=[d.gpar,d.bpar].map(x=>(x||'').trim()).filter(Boolean);
   if(fam.length)CONFIG.families=fam.join('\n').toUpperCase();
+  const t=k=>(d[k]||'').trim(),line=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n');
+  if(t('groom')||t('bride')){CONFIG.gfam=line(t('groom'),t('groomFull'),'Son of ',t('gpar'),t('gfrom'));CONFIG.bfam=line(t('bride'),t('brideFull'),'Daughter of ',t('bpar'),t('bfrom'))}
   const ph=d.photos||{};CONFIG.couplePhoto=okUrl(ph.couple)?ph.couple:'';
   fillAll();tick();
   if(o.open&&!document.body.classList.contains('open')){const e=document.getElementById('env');e.classList.add('gone');document.body.classList.add('open','reveal');secs.forEach(s=>io.observe(s))}

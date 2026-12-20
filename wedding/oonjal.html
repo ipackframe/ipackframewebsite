@@ -96,7 +96,7 @@ a.b::after{content:"";position:absolute;inset:0;background:linear-gradient(105de
 .nm i{display:block;font:italic 500 21px/1 Corm,serif;color:var(--wine)}
 </style>
 <section id="s2"><div class="sc"><img src="oj/img/2-garden.webp" width="941" height="1672" alt="A misty garden under a wisteria branch"><i class="rays"></i><img id="sh" src="oj/img/2-shadow.webp" alt=""><img id="sw" src="oj/img/2-swing.webp" width="941" height="1460" alt="A wooden wedding swing with flowers on its chains"></div>
-  <h1 class="nm glow"><span class="gd" data-c="groom"></span><i class="r" style="--d:1.1s">with</i><span class="gd" style="--d:1.3s" data-c="bride"></span></h1></section>
+  <h1 class="nm glow"><span class="gd" data-c="groom"></span><i class="r" style="--d:1.1s">weds</i><span class="gd" style="--d:1.3s" data-c="bride"></span></h1></section>
 
 <style>
 #s3{height:calc(var(--w)*1.777);margin-top:calc(var(--w)*-.2);background:linear-gradient(transparent,#f6dfe0 calc(var(--w)*.22),#e9cdf7)}
@@ -107,13 +107,14 @@ a.b::after{content:"";position:absolute;inset:0;background:linear-gradient(105de
 #kc{position:absolute;z-index:2;left:0;top:calc(var(--w)*-.1);width:100%;height:calc(var(--w)*2.05);pointer-events:none;display:none}#s3.live #kc{display:block}
 #s3 .txt>*{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .8s cubic-bezier(.2,1.3,.4,1)}#s3 .txt>.on{opacity:1;transform:none}
 #s3 .txt{width:76%;padding:calc(var(--w)*.4) 0 0 calc(var(--w)*.06)}
-#s3 .txt{width:74%;padding:calc(var(--w)*.27) 0 0 calc(var(--w)*.045)}
+#s3 .txt{width:74%;padding:calc(var(--w)*.24) 0 0 calc(var(--w)*.045)}
 #s3 p{text-wrap:balance}#s3 .ho{font-size:clamp(19px,calc(var(--w)*.055),26px);line-height:1.2}#s3 .sm{font-size:clamp(15.5px,calc(var(--w)*.0425),20px);line-height:1.28}
 #s3 .i{font:italic 500 clamp(17.5px,calc(var(--w)*.049),23px)/1.28 Corm,Manj,serif;margin-top:calc(var(--w)*.035)}#s3 .or{margin:calc(var(--w)*.03) auto calc(var(--w)*.012)}
-#s3 .nn{font:400 clamp(34px,calc(var(--w)*.108),52px)/1.05 Ital,Manj,cursive;color:#8a560c}#s3 .wi{font:italic 500 19px/1.15 Corm,serif}
+#s3 .nn{font:400 clamp(34px,calc(var(--w)*.108),52px)/1.05 Ital,Manj,cursive;color:#8a560c}#s3 .wi{font:italic 500 19px/1.15 Corm,serif;margin:4px 0 2px}
+#s3 #gf,#s3 #bf{font-size:clamp(14px,calc(var(--w)*.038),18px);line-height:1.25}
 </style>
 <section id="s3"><div class="pic"><img src="oj/img/3-kasavu.webp" alt="Ivory kasavu cloth with a gold border"></div><canvas id="kc" aria-hidden="true"></canvas>
-  <div class="txt"><div><p class="ho" data-c="hosts"></p><p class="sm" data-c="hostsHome"></p></div><p class="i" data-c="invite"></p><svg class="or" viewBox="0 0 150 16" aria-hidden="true"><use href="#orn"/></svg><div><p class="nn" data-c="groom"></p><p class="sm" id="gf"></p></div><p class="wi">with</p><div><p class="nn" data-c="bride"></p><p class="sm" id="bf"></p></div></div></section>
+  <div class="txt"><div><p class="ho" data-c="hosts"></p><p class="sm" data-c="hostsHome"></p></div><p class="i" data-c="invite"></p><svg class="or" viewBox="0 0 150 16" aria-hidden="true"><use href="#orn"/></svg><div><p class="nn" data-c="groom"></p><p class="sm" id="gf"></p></div><p class="wi">weds</p><div><p class="nn" data-c="bride"></p><p class="sm" id="bf"></p></div></div></section>
 
 <style>
 main{background:#e9cdf7}
@@ -213,8 +214,8 @@ window.CONFIG = {
   hosts: "Mr. Krishnan & Mrs. Latha",
   hostsHome: "Sreepadam, Thrissur",
   invite: "We cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our son's wedding.",
-  groomFamily: ["S/o. Mr. Krishnan & Mrs. Latha", "Sreepadam, Thrissur"],
-  brideFamily: ["D/o. Mr. Suresh Nair & Mrs. Geetha", "Nandanam, Palakkad"],
+  groomFamily: ["Son of Mr. Krishnan & Mrs. Latha", "Sreepadam, Thrissur"],
+  brideFamily: ["Daughter of Mr. Suresh Nair & Mrs. Geetha", "Nandanam, Palakkad"],
   photos: [
     { src: "oj/photos/1.jpg", surface: "cloth", focus: "50% 35%" },
     { src: "oj/photos/2.jpg", surface: "garden" }
@@ -460,7 +461,7 @@ window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'
  if(groom)C.groom=groom;if(bride)C.bride=bride;
  if(bride||groom){C.rsvpText=`We will be there! Our warm wishes to ${C.groom} and ${C.bride}.`;
   const gp=s('gpar'),bp=s('bpar'),gf=s('gfrom'),bf=s('bfrom');
-  C.groomFamily=[s('groomFull'),gp&&'S/o. '+gp,gf].filter(Boolean);C.brideFamily=[s('brideFull'),bp&&'D/o. '+bp,bf].filter(Boolean);
+  C.groomFamily=[s('groomFull')!==C.groom&&s('groomFull'),gp&&'Son of '+gp,gf].filter(Boolean);C.brideFamily=[s('brideFull')!==C.bride&&s('brideFull'),bp&&'Daughter of '+bp,bf].filter(Boolean);
   C.hosts=gp;C.hostsHome=gf;if(!gp)C.invite="We cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our wedding."}
  const ds=/^\d{4}-\d\d-\d\d$/.test(s('date'))&&!isNaN(new Date(s('date')))?s('date'):'';
  const nv=s('nvenue'),wv=s('wvenue'),city=s('city'),nt=hm(s('ntime'))?s('ntime'):'',wt=hm(s('wtime'))?s('wtime'):'';
