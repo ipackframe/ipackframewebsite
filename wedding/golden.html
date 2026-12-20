@@ -16,6 +16,7 @@ const CONFIG = {
   groomParents: "Son of Basheer & Rukhiya\nPuthiyaveettil, Kozhikode",
   monogram: "A & N",
   invite: "With the blessings of Allah, our families invite you to share the joy of our children's wedding.",
+  invmsg: "We cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our children’s wedding.",
   inviteMl: "ഞങ്ങളുടെ മക്കളുടെ വിവാഹത്തിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.",
   start: "2027-04-25T11:00:00+05:30",
   end:   "2027-04-25T15:30:00+05:30",
@@ -89,11 +90,13 @@ a.b.full{text-shadow:none;background:var(--gold);color:#08271f}
 #s2{gap:34px}
 #bis{font-size:46px;font-weight:700;line-height:1.9}
 #s2 p{max-width:19em}
-#s2 .in1{font-size:23px;line-height:1.4}
+#s2 .in1{font-size:23px;line-height:1.4;font-weight:600}
+#s2 .in2{font-size:20px;line-height:1.42;font-weight:600}
 </style>
 <section id="s2">
   <h2 id="bis" class="st ar" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</h2>
   <p class="in1 f" data-t="invite"></p>
+  <p class="in2 f" data-t="invmsg"></p>
   <p class="ml f" lang="ml" data-t="inviteMl"></p>
 </section>
 
@@ -458,7 +461,7 @@ const iso=(ds,t)=>`${ds}T${t||'11:00'}:00+05:30`;
 const dmo=s=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return a?`${+a[3]} ${M[a[2]-1]}`:''};
 window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'),groom=s('groom');
   Object.assign(C,DEF);
-  if(s('welcome'))C.invite=s('welcome');C.note=s('note');
+  if(s('welcome'))C.invite=s('welcome');if(s('invite'))C.invmsg=s('invite');C.note=s('note');
   if(bride)C.bride=bride;if(groom)C.groom=groom;
   if(bride||groom){C.sample=false;C.monogram=`${[...C.bride][0]||''} & ${[...C.groom][0]||''}`.toUpperCase();
     const fam=(n,full,of,par,from)=>[full&&full!==n?full:'',par?of+par:'',from].filter(Boolean).join('\n');
