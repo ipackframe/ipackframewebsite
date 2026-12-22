@@ -45,7 +45,8 @@ let loginP = null;
 function login() {
   if (loginP) return loginP;
   loginP = (async () => {
-    try { await call('POST', '/api/login'); return } catch (e) { pass = '' }
+    let down = false;
+    try { await call('POST', '/api/login'); return } catch (e) { pass = ''; down = e.code === 'unavailable' }
     await new Promise(res => { const go = () => { if (document.body) res(); else setTimeout(go, 30) }; go() });
     return new Promise(res => {
       const w = document.createElement('div');
@@ -53,6 +54,7 @@ function login() {
       w.innerHTML = '<form style="background:#fff;color:#1a1a1a;border-radius:16px;padding:28px;width:min(360px,100%);display:grid;gap:12px;box-shadow:0 20px 60px #0006"><h1 style="margin:0;font:800 22px Poppins,Inter,sans-serif">Pack <span style="color:#ff2e63">&amp;</span> Frame dashboard</h1><label style="display:grid;gap:6px;font-weight:600">Password<input type="password" autocomplete="current-password" required style="font:inherit;padding:12px;border:1px solid #ccc;border-radius:10px"></label><button style="font:inherit;font-weight:700;padding:12px;border:0;border-radius:10px;background:#ff2e63;color:#fff;cursor:pointer">Open dashboard</button><p role="alert" style="margin:0;color:#b00020;min-height:1.2em"></p></form>';
       document.body.appendChild(w);
       const f = w.querySelector('form'), i = w.querySelector('input'), m = w.querySelector('p'); i.focus();
+      if (down) m.textContent = 'The database is not connected to this site yet (Cloudflare: Settings → Bindings → DB).';
       f.onsubmit = async (e) => { e.preventDefault(); m.textContent = 'Checking…'; pass = i.value; try { await call('POST', '/api/login'); try { sessionStorage.setItem('pfAdmin', pass) } catch (x) {} w.remove(); res() } catch (x) { pass = ''; m.textContent = x.code === 'permission_denied' ? 'Wrong password.' : 'Could not reach the server.' } };
     });
   })();
