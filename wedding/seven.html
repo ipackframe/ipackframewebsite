@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Threads wedding invitation</title>
+<style>
+@font-face{font-family:"Pinyon Script";font-weight:400;font-display:swap;src:url(sv/pinyon-script.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:500;font-display:swap;src:url(sv/eb-garamond-500.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:600 700;font-display:swap;src:url(sv/eb-garamond-600.woff2) format("woff2")}
+:root{color-scheme:light;--wine:#4a0a18;--silk:#f3e6d0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#36060f}
+body{margin:0;background:#36060f;color:var(--wine);font:600 19px/1.4 "EB Garamond",Georgia,serif;font-variant-numeric:lining-nums;overflow-wrap:break-word;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.shut{overflow:hidden}
+#app{position:relative;width:min(100%,480px);margin:auto;background:var(--silk);overflow:clip}
+h1,h2,p{margin:0;text-wrap:balance}
+h1,h2,.nm{font:400 46px/1.1 "Pinyon Script",cursive}
+.fit{display:block;max-width:100%;padding-inline:.12em}
+button,.btn{font:600 18px/1.2 "EB Garamond",Georgia,serif;min-height:48px;padding:13px 24px;border:0;border-radius:4px;background:var(--wine);color:#fbeed6;text-decoration:none;display:inline-block;cursor:pointer}
+.btn.alt{background:#fbf1df;color:var(--wine)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* the door */
+#cover{position:fixed;inset:0;width:min(100%,480px);margin:auto;z-index:9;overflow:hidden;background:#2a1406}
+#door{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 40%}
+#glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fffaf0,#fff1d6 60%,#fbe6c0);opacity:0;pointer-events:none}
+#open{position:absolute;inset:0;z-index:2;width:100%;background:none;border-radius:0;padding:0;display:flex;align-items:flex-end;justify-content:center;color:var(--wine);font-size:21px}
+#open span{margin-bottom:max(6vh,24px);padding:12px 26px;background:#fbf1dfe8;border-radius:4px;box-shadow:0 2px 12px #0006}
+#open:focus-visible{outline-offset:-6px}
+
+/* scenes */
+section{position:relative;isolation:isolate;margin-top:-90px;min-height:max(calc(100svh + 90px),min(177.7vw,853px));width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:140px 42px 60px}
+section>*{max-width:100%}
+#s1{margin-top:0;padding-top:clamp(26px,5.5svh,64px);padding-bottom:108%;min-height:max(100svh,min(177.7vw,853px))}
+section>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-1;-webkit-mask-image:linear-gradient(transparent,#000 88px);mask-image:linear-gradient(transparent,#000 88px)}
+#s1>img{-webkit-mask-image:none;mask-image:none}
+.lit::before{content:"";position:absolute;z-index:-1;inset:80px 0 auto;height:64%;background:radial-gradient(closest-side,#fff3dcd9,#fff3dc00)}
+#thread{position:sticky;top:0;height:0;z-index:3;pointer-events:none}#thread canvas{display:block;width:100%}
+
+#s1 .vs{font-size:20px;line-height:1.25}#s1 .vs small{display:block;font-size:16px}
+#s1 .wl{margin-top:14px;font-size:20px;line-height:1.3;max-width:16em}
+#s1 h1{margin-top:14px;width:100%;font-size:clamp(40px,min(15vw,7.6svh),68px);line-height:1}
+#s1 h1 .and{display:block;font-size:.5em;line-height:1}
+#s2{padding-top:clamp(150px,24svh,210px)}
+#s2 p{font-size:23px;line-height:1.42;max-width:15em}
+#s3{padding-top:122px;padding-bottom:90%}
+#s3 .fam{width:100%;line-height:1.32}#s3 .nm{font-size:42px;padding-block:2px}
+#s3 .weds{font:400 32px/1 "Pinyon Script",cursive;margin:12px 0 8px}
+#when{position:absolute;top:41%;left:0;right:0;padding:26px 42px;background:radial-gradient(closest-side,#ffe9c4e6,#ffe9c400)}
+.big{font-size:26px;line-height:1.25}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;margin:16px 0 20px}
+#count b{display:block;font-size:36px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}#count span{font-size:16px}
+#s5 h2{margin:6px 0;width:100%}#s5 .nt{white-space:pre-line;margin-top:12px;max-width:17em}
+#s5 .btn,#s6 .btn{margin-top:auto}#s5 .btn{margin-bottom:6svh}
+#party{width:calc(100% + 24px);max-width:none;min-height:min(62vw,300px);padding:34px 54px 48px;margin:-14px -12px 24px;display:grid;place-content:center;justify-items:center;background:url(sv/card.webp) center/100% 100%;filter:drop-shadow(0 6px 10px #3a1a0866)}
+#party p{line-height:1.3}
+#mem{min-height:0;margin-top:0;padding:64px 42px 130px;background:var(--silk)}
+#pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:22px 0 0}
+#pics img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+#pics img:first-child,#pics img:nth-child(2):last-child{grid-column:1/3;aspect-ratio:4/5}
+#s7{padding-bottom:calc(125% + 110px)}#s7 p{margin-top:8px;max-width:17em}
+#yes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+footer{position:relative;background:var(--wine);color:#f6e3c0;text-align:center;padding:30px 24px 34px;font-size:17px}
+#bc{white-space:pre-line;margin-bottom:22px}#bc b{display:block;font:400 30px/1.2 "Pinyon Script",cursive;margin-bottom:6px}
+footer a{display:inline-block;padding:10px 18px;color:inherit;text-decoration:none}footer u{display:block;font-size:16px;text-underline-offset:3px}
+footer button{background:none;text-decoration:underline;text-underline-offset:4px;color:inherit;font-size:17px}
+@media (max-width:330px){#s1 .vs,#s1 .wl{font-size:17px}#s1 .vs small{font-size:15px}#s1 .wl{margin-top:8px}#s1 h1{margin-top:8px;font-size:38px}#s1{padding-top:22px;padding-bottom:112%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="shut">
+<div id="cover"><video id="door" src="sv/door.mp4" poster="sv/door.jpg" muted playsinline preload="none"></video><div id="glow"></div><button id="open" type="button"><span>Tap to open the door</span></button></div>
+
+<main id="app">
+<div id="thread" aria-hidden="true"><canvas></canvas></div>
+
+<section id="s1"><img src="sv/1-church.webp" alt="An old Kerala church at sunrise">
+  <p class="vs"><span data-t="verse"></span><small data-t="verseRef"></small></p>
+  <p class="wl" data-t="welcome"></p>
+  <h1><span class="fit" data-t="groom"></span><span class="and">&amp;</span><span class="fit" data-t="bride"></span></h1></section>
+
+<section id="s2" class="lit"><img src="sv/3-bible.webp" alt="An open Bible with white lilies and roses">
+  <p data-t="invite"></p></section>
+
+<section id="s3" class="lit"><img src="sv/2-manthrakodi.webp" alt="The folded manthrakodi, ivory silk with a gold border">
+  <div class="fam"><span class="nm fit" data-t="groomFull"></span><p data-t="groomParents"></p><p data-t="groomHome"></p></div>
+  <p class="weds">weds</p>
+  <div class="fam"><span class="nm fit" data-t="brideFull"></span><p data-t="brideParents"></p><p data-t="brideHome"></p></div></section>
+
+<section id="s4"><img src="sv/4-window.webp" alt="Light falling through a stained glass window">
+  <div id="when"><p class="big">Holy Matrimony</p><p class="big" data-t="date"></p><p class="big" data-t="time"></p>
+  <div id="count" role="timer"></div><a class="btn" id="cal" target="_blank" rel="noopener">Add to calendar</a></div></section>
+
+<section id="s5"><img src="sv/5-aisle.webp" alt="The church aisle, lined with white roses and candles">
+  <p>The wedding will be held at</p><h2 class="fit" data-t="church"></h2><p data-t="place"></p><p class="nt" data-t="note"></p>
+  <a class="btn" id="map1" target="_blank" rel="noopener">Open in Google Maps</a></section>
+
+<section id="s6"><img src="sv/6-reception.webp" alt="A garden reception at dusk with a three tier cake">
+  <div id="party"><h2>Reception</h2><p class="big" data-t="hall"></p><p data-t="hallPlace"></p><p data-t="hallTime"></p></div>
+  <a class="btn" id="map2" target="_blank" rel="noopener">Open in Google Maps</a></section>
+
+<section id="mem"><h2>Moments</h2><div id="pics"></div></section>
+
+<section id="s7"><img src="sv/7-minnu.webp" alt="The gold minnu strung on a cord of seven threads">
+  <h2>Will you join us?</h2><p>Your presence and prayers are the finest gift.</p><p data-t="replyBy"></p>
+  <div id="yes"><a class="btn" id="r1" target="_blank" rel="noopener">We will be there</a><a class="btn alt" id="r2" target="_blank" rel="noopener">Sorry, we can't come</a></div></section>
+
+<footer>
+  <p id="bc"><b>With best compliments from</b><span data-t="bc"></span></p>
+  <a href="../index.html#wedding" target="_blank" rel="noopener">Made by iFrame<u>Get your own wedding website</u></a>
+  <p id="smp">Demo design. Names, date and venue are samples.</p>
+  <button id="again" type="button">Open the door again</button></footer>
+</main>
+
+<script>
+{
+/* Sample details. The iFrame builder replaces them with the couple's own through window.render(). */
+const DEF={
+  groom:'Alan',bride:'Merin',groomFull:'Alan Thomas',brideFull:'Merin Joseph',
+  groomParents:'Son of Thomas & Mary',groomHome:'Puthenpurackal, Kottayam',
+  brideParents:'Daughter of Joseph & Elizabeth',brideHome:'Kizhakkedathu, Pala',
+  verse:'Love never fails',verseRef:'1 Corinthians 13:8',
+  welcome:'By the grace of God, you are invited',
+  invite:'We cordially invite your esteemed presence and blessings with family & friends on the auspicious occasion of our children’s wedding.',
+  start:'2027-04-10T11:00:00+05:30',end:'2027-04-10T14:00:00+05:30',date:'Saturday, 10 April 2027',time:'11:00 am',
+  church:'St. Mary’s Church',place:'Kottayam, Kerala',note:'',map:'',
+  hall:'Riverside Garden',hallPlace:'Kottayam, Kerala',hallTime:'6:30 pm',party:true,
+  photos:['sv/2-manthrakodi.webp','sv/5-aisle.webp','sv/6-reception.webp'],
+  whatsapp:'',replyBy:'',bc:'',sample:true
+};
+const C={...DEF},$=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(p,tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;p.append(e);return e};
+
+/* ---- details ---- */
+const search=(...a)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.filter(Boolean).join(', '));
+const stamp=s=>new Date(s).toISOString().replace(/[-:]|\.\d+/g,'');
+const wa=t=>'https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(t);
+const cells=['Days','Hours','Minutes','Seconds'].map(n=>{const d=el($('count'),'div',''),b=el(d,'b','');el(d,'span',n);return b});
+const tick=()=>{const s=Math.max(0,(new Date(C.start)-Date.now())/1e3|0);[s/86400|0,s/3600%24|0,s/60%60|0,s%60].forEach((v,i)=>cells[i].textContent=v)};
+/* names stay on one line and shrink a little; only a very long one wraps */
+const fit=()=>{for(const e of $$('.fit')){e.style.fontSize='';e.style.whiteSpace='nowrap';if(!e.clientWidth)continue;
+  const f=parseFloat(getComputedStyle(e).fontSize),k=(e.clientWidth-2)/e.scrollWidth;
+  if(e.scrollWidth>e.clientWidth){e.style.fontSize=f*Math.max(.5,k)+'px';if(k<.5)e.style.whiteSpace='normal'}}};
+let shown='';
+const apply=()=>{
+  for(const e of $$('[data-t]')){const v=C[e.dataset.t]||'';e.textContent=v;e.hidden=!v}
+  $('smp').hidden=!C.sample;$('bc').hidden=!C.bc;$('s6').hidden=!C.party;
+  $('map1').href=C.map||search(C.church,C.place);$('map2').href=search(C.hall,C.hallPlace);$('map2').hidden=!C.hall;
+  $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Wedding of ${C.groom} and ${C.bride}`)+`&dates=${stamp(C.start)}/${stamp(C.end)}&location=`+encodeURIComponent([C.church,C.place].filter(Boolean).join(', '));
+  $('r1').href=wa(`We will be there for the wedding of ${C.groom} and ${C.bride}. Number of guests: `);
+  $('r2').href=wa(`We are sorry we can't come to the wedding of ${C.groom} and ${C.bride}. Our prayers are with them.`);
+  if(shown!==C.photos.join()){shown=C.photos.join();$('pics').replaceChildren();for(const u of C.photos){const i=el($('pics'),'img','');i.src=u;i.alt='';i.loading='lazy'}}
+  $('mem').hidden=!C.photos.length;
+  document.title=C.groom+' & '+C.bride+' | Wedding';
+  tick();fit();if(S)measure()};
+
+/* ---- the door ---- */
+const door=$('door'),glow=$('glow');
+let busy=false,fin=false,acts=[],guard;
+const done=()=>{clearTimeout(guard);$('cover').style.visibility='hidden';document.body.classList.remove('shut');busy=false;door.pause();draw()};
+const finale=()=>{
+  if(fin)return;fin=true;clearTimeout(guard);
+  acts.push(door.animate([{transform:'scale(1)'},{transform:'scale(1.6)'}],{duration:1400,easing:'ease-in',fill:'both'}));
+  acts.push(glow.animate([{opacity:0},{opacity:1}],{duration:1100,easing:'ease-in',fill:'both'}));
+  const out=$('cover').animate([{opacity:1},{opacity:0}],{delay:1300,duration:700,fill:'both'});
+  acts.push(out);out.onfinish=done};
+door.addEventListener('timeupdate',()=>{if(!busy)return;if(door.currentTime>=6.6)finale();else if(door.currentTime>0)watch()});
+door.addEventListener('ended',()=>busy&&finale());
+/* on a slow connection the door must never keep a guest waiting */
+const watch=()=>{clearTimeout(guard);guard=setTimeout(()=>busy&&finale(),4000)};
+$('open').onclick=()=>{
+  if(busy){if(door.currentTime>1)finale();return}
+  busy=true;fin=false;scrollTo(0,0);
+  acts.push($('open').animate([{opacity:1},{opacity:0}],{duration:300,fill:'both'}));
+  if(calm)return done();
+  watch();door.play().catch(()=>busy&&finale())};
+$('again').onclick=()=>{
+  acts.forEach(a=>a.cancel());acts=[];door.pause();door.currentTime=0;busy=fin=false;
+  $('cover').style.visibility='';document.body.classList.add('shut');scrollTo(0,0);$('open').focus({preventScroll:true})};
+/* the video loads early only for someone looking at the invitation, not for the small gallery previews */
+let thumb=false;try{thumb=!!(window.frameElement&&frameElement.closest('.tthumb'))}catch(e){}
+if(!thumb&&!calm)door.preload='auto';
+
+/* ---- seven gold threads that gather scene by scene into the cord of the minnu ---- */
+const app=$('app'),cv=document.querySelector('#thread canvas'),g=cv.getContext('2d');
+let w,h,S,F,endY;
+const ease=t=>(t=Math.min(1,Math.max(0,t)))*t*(3-2*t);
+const measure=()=>{
+  const d=Math.min(2,devicePixelRatio||1);w=app.clientWidth;h=innerHeight;
+  cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';g.setTransform(d,0,0,d,0,0);
+  S=$$('section').filter(s=>!s.hidden).map((s,i)=>({y:s.offsetTop,side:i%2,mem:s.id==='mem'}));
+  S[S.length-1].side=1;F=S.filter(s=>!s.mem);
+  const e=$('s7'),eh=e.offsetHeight,k=Math.max(w/942,eh/1670);
+  endY=e.offsetTop+eh-(1670-868)*k;/* where the cord leaves the picture on the left */
+  draw()};
+const base=y=>{let x=S[0].side;
+  for(let i=1;i<S.length;i++)x+=(S[i].side-S[i-1].side)*ease((y-S[i].y+60)/190);
+  const m=20+5*Math.sin(y/170);return m+x*(w-2*m)};
+const tone=['#e9c46a','#d9a441','#f3d98b','#c98f2e','#eccb74','#dcae4e','#f6e0a0'];
+const draw=()=>{
+  if(!S)return;
+  const top=Math.max(0,scrollY),tip=calm?endY:Math.min(endY,top+h*(.62+.5*ease(top/500)));
+  g.clearRect(0,0,w,h);g.lineCap=g.lineJoin='round';
+  for(let k=0;k<7;k++){
+    const s=F[Math.min(k,F.length-1)],y0=s.y+(k?70:h*.3),a=Math.max(y0,top-10),b=Math.min(tip,top+h+10);
+    if(b<=a)continue;
+    const p=new Path2D();
+    for(let y=a,first=1;;y=Math.min(b,y+6)){
+      const j=ease((y-y0)/200),z=ease((endY-y)/90);
+      let x=base(y)+7*Math.sin(y/34+k*.8976);
+      x=(s.side?w+6:-6)*(1-j)+x*j;x=x*z-3*(1-z);
+      first?p.moveTo(x,y-top):p.lineTo(x,y-top);first=0;if(y>=b)break}
+    g.strokeStyle='#5c350b99';g.lineWidth=2.6;g.stroke(p);
+    g.strokeStyle=tone[k];g.lineWidth=1.5;g.stroke(p)}};
+let q=0;
+addEventListener('scroll',()=>q||=requestAnimationFrame(()=>{q=0;draw()}),{passive:true});
+apply();setInterval(tick,1000);measure();
+new ResizeObserver(()=>{fit();measure()}).observe(app);addEventListener('resize',()=>{fit();measure()});
+document.fonts.ready.then(()=>{fit();measure()});
+
+/* ---- iFrame builder: fill in the couple's details ---- */
+const M=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const okUrl=u=>typeof u==='string'&&(/^(blob:|https:\/\/|\/_blob\/)/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
+const hm=t=>{const m=/^(\d\d):(\d\d)$/.exec(t||'');return m?[+m[1],+m[2]]:null};
+const tm=t=>{const v=hm(t);if(!v)return '';const[a,b]=v;return a===12&&!b?'12 noon':`${a%12||12}:${String(b).padStart(2,'0')} ${a<12?'am':'pm'}`};
+const ymd=s=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return a?[+a[1],+a[2],+a[3]]:null};
+window.render=(d,o)=>{d=d||{};const s=k=>String(d[k]||'').trim(),bride=s('bride'),groom=s('groom');
+  Object.assign(C,DEF);
+  if(s('welcome'))C.welcome=s('welcome');if(s('invite'))C.invite=s('invite');
+  C.note=s('note');C.bc=s('bc');
+  if(groom)C.groom=C.groomFull=groom;if(bride)C.bride=C.brideFull=bride;
+  if(bride||groom){C.sample=false;
+    if(s('groomFull'))C.groomFull=s('groomFull');if(s('brideFull'))C.brideFull=s('brideFull');
+    C.groomParents=s('gpar')?'Son of '+s('gpar'):'';C.groomHome=s('gfrom');
+    C.brideParents=s('bpar')?'Daughter of '+s('bpar'):'';C.brideHome=s('bfrom')}
+  const a=ymd(s('date')),nt=s('ntime'),wt=s('wtime');
+  if(a){const iso=t=>new Date(`${s('date')}T${hm(t)?t:'10:30'}:00+05:30`);
+    C.date=`${WD[new Date(Date.UTC(a[0],a[1]-1,a[2])).getUTCDay()]}, ${a[2]} ${M[a[1]-1]} ${a[0]}`;
+    C.start=iso(nt).toISOString();C.end=new Date(+iso(nt)+3*3600e3).toISOString()}
+  if(bride||groom||a){C.time=tm(nt);C.hallTime=tm(wt)}
+  const nv=s('nvenue'),wv=s('wvenue'),city=s('city');
+  if(bride||groom||nv||wv||city){C.church=nv||wv||'Venue to be announced';C.place=city;
+    C.hall=wv||nv;C.hallPlace=C.hall?city:'';C.party=!!(wv||hm(wt))}
+  C.map=/^https:\/\//i.test(s('map'))?s('map'):'';
+  C.whatsapp=s('wa').replace(/\D/g,'');
+  const r=ymd(s('rsvpBy'));C.replyBy=r?`Kindly reply by ${r[2]} ${M[r[1]-1]}`:'';
+  const P=d.photos||{},ph=[P.couple,P.p1,P.p2].filter(okUrl);if(ph.length||!C.sample)C.photos=ph;
+  apply();
+  if(o&&o.open&&!busy)done()};
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data;if(m&&m.type==='wed')window.render(m.data,m.opts)});
+try{parent!==window&&parent.postMessage({type:'wed-ready'},location.origin)}catch(e){}
+}
+</script>
+</body>
+</html>
