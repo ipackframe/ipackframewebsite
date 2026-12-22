@@ -71,7 +71,7 @@ footer button{background:none;text-decoration:underline;text-underline-offset:4p
 </style>
 </head>
 <body class="shut">
-<div id="cover"><video id="door" src="sv/door.mp4" poster="sv/door.jpg" muted playsinline preload="none"></video><div id="glow"></div><button id="open" type="button"><span>Tap to open the door</span></button></div>
+<div id="cover"><video id="door" poster="sv/door.jpg" muted playsinline preload="none"></video><div id="glow"></div><button id="open" type="button"><span>Tap to open the door</span></button></div>
 
 <main id="app">
 <div id="thread" aria-hidden="true"><canvas></canvas></div>
@@ -170,19 +170,21 @@ const finale=()=>{
 door.addEventListener('timeupdate',()=>{if(!busy)return;if(door.currentTime>=6.6)finale();else if(door.currentTime>0)watch()});
 door.addEventListener('ended',()=>busy&&finale());
 /* on a slow connection the door must never keep a guest waiting */
-const watch=()=>{clearTimeout(guard);guard=setTimeout(()=>busy&&finale(),4000)};
+const watch=(ms=4000)=>{clearTimeout(guard);guard=setTimeout(()=>busy&&finale(),ms)};
+/* the host sends videos whole, without byte ranges, which iPhones refuse to play; so fetch it first and play the copy */
+let film;const load=()=>film||=fetch('sv/door.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{door.src=URL.createObjectURL(b)}).catch(()=>{door.src='sv/door.mp4'});
 $('open').onclick=()=>{
   if(busy){if(door.currentTime>1)finale();return}
   busy=true;fin=false;scrollTo(0,0);
   acts.push($('open').animate([{opacity:1},{opacity:0}],{duration:300,fill:'both'}));
   if(calm)return done();
-  watch();door.play().catch(()=>busy&&finale())};
+  watch(8000);load().then(()=>{if(busy&&!fin)return door.play()}).catch(()=>busy&&finale())};
 $('again').onclick=()=>{
   acts.forEach(a=>a.cancel());acts=[];door.pause();door.currentTime=0;busy=fin=false;
   $('cover').style.visibility='';document.body.classList.add('shut');scrollTo(0,0);$('open').focus({preventScroll:true})};
 /* the video loads early only for someone looking at the invitation, not for the small gallery previews */
 let thumb=false;try{thumb=!!(window.frameElement&&frameElement.closest('.tthumb'))}catch(e){}
-if(!thumb&&!calm)door.preload='auto';
+if(!thumb&&!calm)load();
 
 /* ---- seven gold threads that gather scene by scene into the cord of the minnu ---- */
 const app=$('app'),cv=document.querySelector('#thread canvas'),g=cv.getContext('2d');
